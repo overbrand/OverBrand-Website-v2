@@ -10,7 +10,10 @@
     "careers": "Careers",
     "login": "Login",
     "dashboard": "My Space",
-    "quote": "Free Quote"
+    "quote": "Free Quote",
+    "open_menu": "Open menu",
+    "close_menu": "Close menu",
+    "logo_alt": "OverBrand logo"
   },
   "hero": {
     "badge": "Creative Digital Agency",
@@ -26,7 +29,17 @@
     "stat_years": "Yrs of exp.",
     "stat_services": "Services",
     "badge_premium": "Premium Design",
-    "badge_custom": "100% Custom"
+    "badge_custom": "100% Custom",
+    "marquee": [
+      "BRANDING",
+      "DESIGN",
+      "VISUAL IDENTITY",
+      "WEBSITES",
+      "SEO",
+      "MOTION",
+      "ADVERTISING",
+      "APPLICATIONS"
+    ]
   },
   "services": {
     "eyebrow": "What we do",
@@ -64,7 +77,8 @@
         "title": "Content Creation",
         "description": "Visuals, graphics, motion design for impactful communication."
       }
-    }
+    },
+    "schema_name": "Our Services"
   },
   "projects": {
     "eyebrow": "Our work",
@@ -74,7 +88,9 @@
     "view_all": "View all projects",
     "view_project": "View project",
     "cta_text": "Ready to launch your next project?",
-    "cta_button": "Start now"
+    "cta_button": "Start now",
+    "video_badge": "Video",
+    "video_badge_short": "VID"
   },
   "about": {
     "eyebrow": "Who we are",
@@ -96,7 +112,40 @@
     "value_reliability_title": "Reliability",
     "value_reliability_desc": "Robust, secure and maintainable solutions for the long term.",
     "value_performance_title": "Performance",
-    "value_performance_desc": "Measurable results and optimal return on investment."
+    "value_performance_desc": "Measurable results and optimal return on investment.",
+    "timeline_eyebrow": "Our story",
+    "timeline": {
+      "2019": {
+        "label": "Founded",
+        "desc": "The agency is born — first identity, first clients, first ambitions.",
+        "stat": "3 clients"
+      },
+      "2020": {
+        "label": "First projects",
+        "desc": "Branding, websites and a reputation built one project at a time.",
+        "stat": "10 projects"
+      },
+      "2021": {
+        "label": "Expansion",
+        "desc": "The team triples. First international clients. The studio scales up.",
+        "stat": "3× the team"
+      },
+      "2022": {
+        "label": "360° Digital",
+        "desc": "SEO & Ads launch. OverBrand becomes an end-to-end full-service agency.",
+        "stat": "7 services"
+      },
+      "2023": {
+        "label": "Applications",
+        "desc": "Mobile development & custom software. Tech becomes part of our creative DNA.",
+        "stat": "20+ apps"
+      },
+      "2024": {
+        "label": "OverBrand Pro",
+        "desc": "50+ projects delivered, client dashboard launched. A new era, the same creative standards.",
+        "stat": "50+ projects"
+      }
+    }
   },
   "stats": {
     "eyebrow": "By the numbers",
@@ -239,7 +288,11 @@
     "hq_title": "Head office",
     "hq_address": "Akwa, Douala",
     "hq_country": "Cameroon",
-    "contact_title": "Contact"
+    "contact_title": "Contact",
+    "phone_regions": {
+      "CM": "Cameroon",
+      "CH": "Europe"
+    }
   },
   "auth": {
     "back": "Back to site",
@@ -273,7 +326,12 @@
     "go_to_login": "Go to login",
     "or_continue_with": "Or continue with",
     "google_button": "Continue with Google",
-    "google_loading": "Redirecting..."
+    "google_loading": "Redirecting...",
+    "error_invalid_credentials": "Incorrect email or password.",
+    "error_email_not_confirmed": "Please confirm your email address before signing in.",
+    "error_user_already_exists": "An account already exists with this email.",
+    "error_weak_password": "Password is too weak.",
+    "error_rate_limit": "Too many attempts. Please try again in a moment."
   },
   "contact": {
     "eyebrow": "Contact us",
@@ -297,11 +355,31 @@
     "send_another": "Send another message",
     "error_required": "This field is required",
     "error_email": "Invalid email",
-    "error_send": "An error occurred. Please try again."
+    "error_send": "An error occurred. Please try again.",
+    "info_email": "Email",
+    "budgets": [
+      "< €1,000",
+      "€1,000 – €3,000",
+      "€3,000 – €8,000",
+      "€8,000 – €20,000",
+      "> €20,000"
+    ]
   },
   "metadata": {
     "title": "OverBrand — Creative Digital Agency",
-    "description": "OverBrand is your digital partner for website creation, mobile apps, branding, SEO and online advertising."
+    "description": "OverBrand is your digital partner for website creation, mobile apps, branding, SEO and online advertising.",
+    "keywords": [
+      "digital agency",
+      "website creation",
+      "mobile app",
+      "branding",
+      "SEO",
+      "online advertising",
+      "web agency Cameroon",
+      "visual identity",
+      "graphic design",
+      "digital transformation"
+    ]
   },
   "servicesPage": {
     "meta_title": "Expertise — Websites, applications, SEO & branding",
@@ -368,7 +446,12 @@
     "related_link": "Explore →",
     "bottom_title": "LET'S TALK.",
     "bottom_lead": "Ready to get started with <service>{name}</service>?",
-    "bottom_button": "Request a free quote"
+    "bottom_button": "Request a free quote",
+    "meta_title": "{title} — Douala & Yaoundé",
+    "tier_launch_name": "LAUNCH",
+    "tier_signature_name": "SIGNATURE",
+    "tier_signature_price": "€3,500",
+    "tier_enterprise_name": "ENTERPRISE"
   },
   "projectsHub": {
     "meta_title": "Work — Products in production",
@@ -422,7 +505,14 @@
     "visual": "Visual",
     "similar_body": "Let's discuss your project and see how we can help you.",
     "breadcrumb_home": "Home",
-    "breadcrumb_projects": "Work"
+    "breadcrumb_projects": "Work",
+    "label_tags": "Tags",
+    "gallery_enlarge": "Enlarge",
+    "gallery_image": "Image {n}",
+    "gallery_close": "Close",
+    "gallery_prev": "Previous image",
+    "gallery_next": "Next image",
+    "gallery_goto": "Show image {n}"
   },
   "caseStudy": {
     "chapter": "Chapter",
@@ -455,7 +545,7 @@
   },
   "aboutPage": {
     "meta_title": "About — Digital agency in Douala & Yaoundé",
-    "meta_description": "OverBrand is a Cameroonian digital agency founded in 2019, based in Douala (Akwa) and Yaoundé (Bastos). A team of 12 working with ambitious brands.",
+    "meta_description": "OverBrand is a Cameroonian digital agency founded in 2019, based in Douala (Akwa) and Yaoundé (Mimboman). A team of 12 working with ambitious brands.",
     "eyebrow": "About — since 2019",
     "title_1": "An agency",
     "title_2": "for the new",
@@ -549,7 +639,9 @@
     "team_link": "Meet the team",
     "cta_title_1": "Let's",
     "cta_title_2": "meet",
-    "cta_button": "Schedule a call"
+    "cta_button": "Schedule a call",
+    "quote_open": "“",
+    "quote_close": "”"
   },
   "teamPage": {
     "meta_title": "Team — The co-founders of OverBrand",
@@ -565,7 +657,31 @@
     "default_role": "Founder",
     "hiring_title": "WE'RE HIRING.",
     "hiring_lead": "Senior React Developer · Brand Designer · Growth Lead — three roles open today.",
-    "hiring_button": "See all openings"
+    "hiring_button": "See all openings",
+    "full_team_title": "The full team.",
+    "founder_tag": "Co-founder",
+    "social_website": "Website",
+    "fallback_members": {
+      "cedric-tefoye": {
+        "role": "Founder & CEO"
+      },
+      "brice-banfack": {
+        "role": "Vice President",
+        "bio": "Vice President of Cœurs Braves and senior Azure Cloud engineer. Secure cloud architecture for regulated environments — identity, networking and governance."
+      },
+      "yvan-kana": {
+        "role": "Chief Technology Officer",
+        "bio": "Software engineer passionate about building innovative solutions."
+      },
+      "franck-djoya": {
+        "role": "Marketing Director",
+        "bio": "Digital marketing specialist with more than 8 years of experience."
+      },
+      "yannick-noussi": {
+        "role": "Head of Operations",
+        "bio": "Expert in event management and customer experience."
+      }
+    }
   },
   "careersPage": {
     "meta_title": "Careers — Join OverBrand in Douala",
@@ -680,7 +796,7 @@
   },
   "contactPage": {
     "meta_title": "Contact — Digital agency Douala & Yaoundé",
-    "meta_description": "Let us talk about your project. Offices in Douala (Boulevard de la Liberté, Akwa) and Yaoundé (Bastos). A reply within 24 working hours — +237 652 761 931.",
+    "meta_description": "Let us talk about your project. Offices in Douala (Boulevard de la Liberté, Akwa) and Yaoundé (Mimboman Carrefour Onembele). A reply within 24 working hours — +237 652 761 931.",
     "eyebrow": "Contact — Reply within 24h",
     "title_1": "Let's start",
     "title_2": "something",
@@ -702,13 +818,19 @@
     "offices_title": "Studios.",
     "office_douala_address": "Boulevard de la Liberté, Akwa — PO Box 1541",
     "office_douala_hours": "Mon–Fri · 08:00 — 18:00",
-    "office_yaounde_address": "Bastos district, Rue 1.839",
+    "office_yaounde_address": "Mimboman Carrefour Onembele",
     "office_yaounde_hours": "By appointment — technical operations",
     "country": "Cameroon",
     "metric_response_time": "Average reply time",
     "metric_response_rate": "Reply rate",
     "metric_free_consult": "Free consultation",
-    "metric_detailed_quote": "Detailed quote"
+    "metric_detailed_quote": "Detailed quote",
+    "shortcut_email": "Email",
+    "phone_regions": {
+      "CM": "Cameroon",
+      "CH": "Europe"
+    },
+    "hq_badge": "HQ"
   },
   "insightsPage": {
     "meta_title": "Insights — Essays, analysis, inspiration",
@@ -730,7 +852,9 @@
     "newsletter_eyebrow": "Weekly archive",
     "newsletter_title_1": "The newsletter that saves you",
     "newsletter_highlight": "30 minutes",
-    "newsletter_title_2": "a week."
+    "newsletter_title_2": "a week.",
+    "read_essay": "Read the essay",
+    "read_time": "{minutes} min"
   },
   "contactForm": {
     "budget_label": "Estimated budget",
@@ -769,6 +893,592 @@
       "Brand identity",
       "SEO strategy",
       "Other"
-    ]
+    ],
+    "budgets": [
+      "< €2,000",
+      "€2,000 — €5,000",
+      "€5,000 — €15,000",
+      "€15,000 — €50,000",
+      "> €50,000"
+    ],
+    "error_gdpr": "Please agree to the processing of your data (GDPR).",
+    "error_missing_fields": "Please fill in your name, email and message.",
+    "error_server": "Something went wrong while sending. Please try again.",
+    "error_network": "Network error.",
+    "email_project_types": "Project type: {types}",
+    "email_deadline": "Preferred deadline: {deadline}"
+  },
+  "admin": {
+    "common": {
+      "cancel": "Cancel",
+      "save": "Save",
+      "delete": "Delete",
+      "edit": "Edit",
+      "hide": "Hide",
+      "show": "Show",
+      "back": "Back",
+      "preview": "Preview",
+      "framing": "Framing"
+    },
+    "positions": {
+      "topLeft": "Top left",
+      "topCenter": "Top center",
+      "topRight": "Top right",
+      "centerLeft": "Center left",
+      "center": "Center",
+      "centerRight": "Center right",
+      "bottomLeft": "Bottom left",
+      "bottomCenter": "Bottom center",
+      "bottomRight": "Bottom right"
+    },
+    "quoteStatus": {
+      "pending": "Pending",
+      "reviewed": "Reviewed",
+      "accepted": "Accepted",
+      "rejected": "Rejected"
+    },
+    "projectStatus": {
+      "not_started": "Not started",
+      "in_progress": "In progress",
+      "review": "In review",
+      "completed": "Completed"
+    },
+    "sidebar": {
+      "badge": "Admin",
+      "section": "Administration",
+      "nav": {
+        "overview": "Overview",
+        "showcase": "Showcase",
+        "team": "Team",
+        "quotes": "Quotes",
+        "projects": "Projects",
+        "users": "Users",
+        "contacts": "Contacts"
+      },
+      "backToSite": "Back to site",
+      "clientArea": "Client area",
+      "theme": "Theme",
+      "logout": "Log out"
+    },
+    "logoutButton": "Log out",
+    "dashboard": {
+      "title": "OVERVIEW",
+      "subtitle": "OverBrand admin dashboard",
+      "stats": {
+        "totalQuotes": "Total quotes",
+        "pendingQuotes": "Pending quotes",
+        "activeProjects": "Active projects",
+        "users": "Users"
+      },
+      "recentQuotes": "Latest quotes",
+      "recentProjects": "Latest projects",
+      "viewAll": "View all →",
+      "noDescription": "No description",
+      "noQuotes": "No quotes",
+      "noProjects": "No projects"
+    },
+    "projects": {
+      "title": "PROJECTS",
+      "count": "{count, plural, one {# project} other {# projects}} in total",
+      "progress": "Progress",
+      "deadline": "Deadline: {date}",
+      "empty": "No projects created"
+    },
+    "projectDetail": {
+      "notFound": "Project not found.",
+      "backToProjects": "Back to projects",
+      "title": "EDIT PROJECT",
+      "info": "Details",
+      "fieldTitle": "Title",
+      "fieldDescription": "Description",
+      "fieldStatus": "Status",
+      "fieldProgress": "Progress — {progress}%",
+      "fieldStartDate": "Start date",
+      "fieldDeadline": "Deadline",
+      "saved": "Saved",
+      "saving": "Saving...",
+      "addUpdate": "Add an update",
+      "updateTitlePlaceholder": "Update title",
+      "updateDescriptionPlaceholder": "Description (optional)",
+      "publish": "Publish",
+      "noUpdates": "No updates published"
+    },
+    "quotes": {
+      "title": "QUOTES",
+      "count": "{count, plural, one {# request} other {# requests}} in total",
+      "columns": {
+        "date": "Date",
+        "description": "Description",
+        "services": "Services",
+        "budget": "Budget",
+        "status": "Status"
+      },
+      "empty": "No quotes received"
+    },
+    "users": {
+      "title": "USERS",
+      "count": "{count, plural, one {# registered account} other {# registered accounts}}",
+      "columns": {
+        "user": "User",
+        "role": "Role",
+        "registeredAt": "Registered on",
+        "id": "ID"
+      },
+      "roles": {
+        "admin": "Admin",
+        "client": "Client"
+      },
+      "empty": "No users found",
+      "promoteTitle": "Promote a user to admin",
+      "promoteHint": "In the Supabase SQL Editor, run:",
+      "uuidPlaceholder": "UUID-HERE"
+    },
+    "contacts": {
+      "title": "CONTACTS",
+      "count": "{count, plural, one {# message} other {# messages}} in total",
+      "unread": "{count, plural, one {# unread} other {# unread}}",
+      "empty": "No messages received yet.",
+      "reply": "Reply",
+      "markUnread": "Mark as unread",
+      "markRead": "Mark as read",
+      "confirmDelete": "Delete this message?",
+      "replySubject": "Re: OverBrand - Your message",
+      "replyBody": "Hello {name},"
+    },
+    "team": {
+      "title": "TEAM",
+      "subtitle": "Members shown on the /team page",
+      "addMember": "Add a member",
+      "newMember": "New member",
+      "photo": "Photo",
+      "optional": "(optional)",
+      "uploadPhoto": "Upload a photo",
+      "name": "Name *",
+      "role": "Role *",
+      "rolePlaceholder": "Creative Director, Lead Dev…",
+      "tag": "Tag / Badge",
+      "tagPlaceholder": "Founder, Tech, Design…",
+      "bio": "Bio",
+      "linkedin": "LinkedIn URL",
+      "twitter": "X / Twitter URL",
+      "website": "Website URL",
+      "submitAdd": "Add member",
+      "editTitle": "Edit — {name}",
+      "change": "Change",
+      "removePhoto": "Remove",
+      "empty": "No members yet — click “Add a member”."
+    },
+    "showcase": {
+      "title": "SHOWCASE",
+      "subtitle": "Projects shown on the home page",
+      "add": "Add",
+      "formTitleAdd": "ADD A PROJECT",
+      "formTitleEdit": "EDIT A PROJECT",
+      "mainInfo": "Main information",
+      "fieldTitle": "Title *",
+      "fieldCategory": "Category *",
+      "categoryPlaceholder": "Branding, Website…",
+      "shortDescription": "Short description",
+      "longDescription": "Long description",
+      "longDescriptionHint": "(detail page)",
+      "client": "Client",
+      "clientPlaceholder": "Client name",
+      "year": "Year",
+      "projectUrl": "Project URL",
+      "projectUrlHint": "(external link)",
+      "video": "Video",
+      "videoHint": "(YouTube, Vimeo or .mp4)",
+      "tags": "Tags",
+      "tagsHint": "(comma-separated)",
+      "size": "Size",
+      "sizes": {
+        "large": "Large (2 columns)",
+        "medium": "Medium",
+        "small": "Small"
+      },
+      "sizeShort": {
+        "large": "large",
+        "medium": "medium",
+        "small": "small"
+      },
+      "accentColor": "Accent color",
+      "visuals": "Visuals",
+      "mainImage": "Main image",
+      "mainImageHint": "(replaces the gradient)",
+      "clickToUpload": "Click to upload an image",
+      "additionalImages": "Additional images",
+      "additionalImagesHint": "(detail page gallery)",
+      "additionalImageAlt": "Additional image {index}",
+      "addImages": "Add images (multiple selection allowed)",
+      "gradient": "Background gradient",
+      "gradientHint": "(shown when there is no image)",
+      "videoColumnMissing": "⚠ The \"video_url\" column does not exist in the database yet. The project was saved without the video. Add the column in Supabase to enable this feature.",
+      "errorPrefix": "Error: {error}",
+      "genericError": "An error occurred",
+      "saveChanges": "Save changes",
+      "addProject": "Add project",
+      "badgeImage": "Image",
+      "badgeGradient": "Gradient",
+      "badgeVideo": "Video",
+      "editProject": "Edit project",
+      "editShort": "Edit",
+      "confirmDelete": "Delete this project?",
+      "empty": "No showcase projects — click Add."
+    }
+  },
+  "dashboard": {
+    "default_user_name": "Client",
+    "sidebar": {
+      "dashboard": "Dashboard",
+      "quotes": "Quote request",
+      "projects": "My projects",
+      "profile": "My profile",
+      "navigation": "Navigation",
+      "back_to_site": "Back to site",
+      "admin_panel": "Admin panel",
+      "theme": "Theme",
+      "logout": "Log out"
+    },
+    "home": {
+      "eyebrow": "Client area",
+      "greeting": "Hello, {name}",
+      "new_quote": "New quote",
+      "stat_quotes": "Quotes submitted",
+      "stat_active": "Active projects",
+      "stat_completed": "Completed",
+      "stat_total": "Total projects",
+      "recent_quotes": "Recent quotes",
+      "view_all": "View all",
+      "quote_no_description": "Quote without description",
+      "no_quotes": "No quotes submitted",
+      "request_quote": "Request a quote",
+      "my_projects": "My projects",
+      "no_projects": "No projects in progress",
+      "cta_title": "Got a new project in mind?",
+      "cta_text": "Submit a request and get a response within 24 hours."
+    },
+    "projects": {
+      "title": "My projects",
+      "subtitle": "Track the progress of all your projects in real time.",
+      "progress": "Progress",
+      "delivery": "Delivery: {date}",
+      "details": "Details",
+      "empty_title": "No projects yet",
+      "empty_text": "Your projects will appear here once a quote has been accepted.",
+      "request_quote": "Request a quote"
+    },
+    "project_detail": {
+      "back": "All projects",
+      "overall_progress": "Overall progress",
+      "start_date": "Start date",
+      "delivery_date": "Delivery date",
+      "updates_title": "Update history",
+      "no_updates": "No updates yet. Updates will appear here as the project progresses."
+    },
+    "profile": {
+      "title": "My profile",
+      "subtitle": "Manage your personal information.",
+      "full_name": "Full name",
+      "company": "Company",
+      "email": "Email",
+      "email_readonly": "Email cannot be changed.",
+      "phone": "Phone",
+      "saving": "Saving...",
+      "saved": "Saved!",
+      "save": "Save"
+    },
+    "quotes": {
+      "error_no_service": "Please select at least one service.",
+      "error_not_logged_in": "Not signed in.",
+      "error_prefix": "Error: {message}",
+      "success_title": "Quote submitted successfully!",
+      "success_text": "We have received your request. Our team will contact you within <strong>24 hours</strong> to discuss your project.",
+      "dashboard_button": "Dashboard",
+      "new_quote": "New quote",
+      "back": "Back",
+      "title": "Quote request",
+      "subtitle": "Describe your project and we will prepare a tailored quote within 24 hours.",
+      "step1_title": "Choose your services",
+      "step1_subtitle": "Select one or more services",
+      "step2_title": "Describe your project",
+      "step2_subtitle": "More details = a more accurate quote",
+      "description_label": "Project description *",
+      "description_placeholder": "Describe your project, your goals, your audience, your design preferences...",
+      "budget_label": "Estimated budget",
+      "budget_placeholder": "Select a budget",
+      "budget_tbd": "To be defined together",
+      "deadline_label": "Desired deadline",
+      "submitting": "Sending...",
+      "submit": "Submit my quote request"
+    }
+  },
+  "statuses": {
+    "project": {
+      "not_started": "Not started",
+      "in_progress": "In progress",
+      "review": "In review",
+      "completed": "Completed"
+    },
+    "quote": {
+      "pending": "Pending",
+      "reviewed": "Reviewed",
+      "accepted": "Accepted",
+      "rejected": "Rejected"
+    }
+  },
+  "processPage": {
+    "meta_title": "Process — A clear, measurable method",
+    "meta_description": "OverBrand's 6 steps to turn an idea into a digital product, in full transparency: scoping, design, development, testing, launch, follow-up.",
+    "eyebrow": "Process — 6 steps",
+    "hero_title_1": "A clear,",
+    "hero_title_2": "measurable",
+    "hero_title_3": "method",
+    "hero_lead": "Every step has its deliverables, its dates, its price. No black box, no last-minute surprises. Here's how we work.",
+    "manifesto_1": "No black box. No surprises.",
+    "manifesto_2": "Every step has its deliverables, its dates, its price.",
+    "steps_long": [
+      "We never start in the dark. First, we listen. An initial 30- to 60-minute conversation to understand your context, your goals and your constraints. We talk budget openly, check technical feasibility and identify the risks. You leave with a written brief and a preliminary estimate — whether or not you go ahead with us.",
+      "A clear document that acts as a moral contract. Detailed scope, phasing, milestones, transparent pricing, schedule. No hidden surprises, no unexpected fees halfway through. You know exactly what you're buying, when, and for how much.",
+      "We design with you, not for you. A visual scoping workshop, a moodboard approved together, co-created wireframes. HD mockups delivered in Figma with view access for your team. A clickable interactive prototype. Two rounds of revisions included — we settle disagreements with arguments, not out of politeness.",
+      "Robust, documented, maintainable code. A stack chosen to last 3 to 5 years, not 6 months. Continuous deployments to preview environments. Systematic internal code review. Automated tests on critical user journeys. You get real-time access to the previews and to our commits.",
+      "We don't ship what we wouldn't use ourselves. Rigorous QA across 5 browsers, performance audit (Core Web Vitals), full SEO audit, WCAG 2.2 accessibility audit, load testing where relevant. You receive a written report before anything goes live.",
+      "We stay by your side after delivery. Go-live, team training (2-hour training sessions), personalised video documentation, 30 days of support included. Optional monthly maintenance plan from €49/month."
+    ],
+    "step_meta": "Deliverable: written document · Duration: depends on scope",
+    "pricing_title_1": "And how much does it",
+    "pricing_title_2": "cost",
+    "tiers": [
+      {
+        "name": "STARTER",
+        "price": "€800",
+        "desc": "2–4 weeks · 5-page showcase website"
+      },
+      {
+        "name": "SIGNATURE",
+        "price": "€3,500",
+        "desc": "5–10 weeks · custom build, CMS, SEO"
+      },
+      {
+        "name": "ENTERPRISE",
+        "price": "On quote",
+        "desc": "10+ weeks · apps, integrations"
+      }
+    ],
+    "question_mark": "?",
+    "cta_title_1": "Ready to start",
+    "cta_title_2": "your",
+    "cta_highlight": "free consultation",
+    "cta_button": "Book a call"
+  },
+  "newsletter": {
+    "placeholder": "address@email.com",
+    "email_label": "Email address",
+    "submit": "Subscribe",
+    "thanks": "Thanks",
+    "done": "You're subscribed",
+    "frequency": "One issue a week"
+  },
+  "legal": {
+    "last_updated": "Last updated: March 2025"
+  },
+  "legalNotice": {
+    "meta_title": "Legal Notice",
+    "meta_description": "OverBrand legal notice — creative digital agency. Information about the publisher, the hosting provider and the terms of use of the website.",
+    "title": "LEGAL NOTICE",
+    "publisher": {
+      "title": "1. Website publisher",
+      "intro": "The website <strong>overbrand.net</strong> is published by OverBrand, a creative digital agency.",
+      "name_label": "Company name:",
+      "hq_label": "Registered office:",
+      "hq_value": "Douala, Cameroon",
+      "email_label": "Email:",
+      "phone_label": "Phone:",
+      "phone_value": "{cameroon} (Cameroon) · {europe} (Europe)"
+    },
+    "director": {
+      "title": "2. Publication director",
+      "body": "The publication director is the legal representative of OverBrand."
+    },
+    "hosting": {
+      "title": "3. Hosting",
+      "body": "This website is hosted by <strong>Vercel Inc.</strong>, 340 Pine Street, Suite 900, San Francisco, CA 94104, United States."
+    },
+    "ip": {
+      "title": "4. Intellectual property",
+      "body": "All content on this website (text, images, graphics, logo, icons, sounds, software) is the exclusive property of OverBrand or its partners. Any reproduction, distribution, modification, adaptation, retransmission or publication, even in part, is strictly prohibited without the written consent of OverBrand."
+    },
+    "liability": {
+      "title": "5. Liability",
+      "body": "OverBrand strives to ensure that the information published on this website is accurate and up to date. However, OverBrand cannot guarantee the accuracy, completeness or timeliness of the information published on this website. Consequently, users acknowledge that they use this information under their sole responsibility."
+    },
+    "links": {
+      "title": "6. Hyperlinks",
+      "body": "Hyperlinks placed on this website that lead to other resources on the Internet do not engage the liability of OverBrand."
+    },
+    "law": {
+      "title": "7. Applicable law",
+      "body": "This website and its content are governed by the law in force. Any dispute relating to the use of the website will be submitted to the competent court."
+    }
+  },
+  "privacy": {
+    "meta_title": "Privacy Policy",
+    "meta_description": "OverBrand privacy policy — how we collect, use and protect your personal data.",
+    "title": "PRIVACY POLICY",
+    "controller": {
+      "title": "1. Data controller",
+      "body": "OverBrand is the controller of your personal data collected through the overbrand.net website. Contact: <mail>{email}</mail>"
+    },
+    "data": {
+      "title": "2. Data collected",
+      "intro": "We collect the following data:",
+      "items": [
+        "First and last name",
+        "Email address",
+        "Phone number (optional)",
+        "Your company name (optional)",
+        "Content of messages sent through the contact form",
+        "Browsing data (technical cookies)"
+      ]
+    },
+    "purposes": {
+      "title": "3. Purposes of processing",
+      "intro": "Your data is used to:",
+      "items": [
+        "Respond to your contact and quote requests",
+        "Manage your client area",
+        "Follow up on your projects",
+        "Improve our website and services"
+      ]
+    },
+    "basis": {
+      "title": "4. Legal basis",
+      "body": "The processing of your data is based on your consent (contact form) and on the performance of a contract (client area, project follow-up)."
+    },
+    "retention": {
+      "title": "5. Retention period",
+      "body": "Your data is kept for as long as necessary for the purpose for which it was collected, and for no more than 3 years after our last contact."
+    },
+    "sharing": {
+      "title": "6. Data sharing",
+      "body": "Your data is never sold to third parties. It may be shared with our technical service providers (Vercel hosting, Supabase database) strictly for the purpose of providing the service."
+    },
+    "rights": {
+      "title": "7. Your rights",
+      "intro": "In accordance with applicable regulations, you have the following rights:",
+      "items": [
+        "Right of access to your data",
+        "Right to rectification",
+        "Right to erasure (\"right to be forgotten\")",
+        "Right to object",
+        "Right to data portability"
+      ],
+      "contact": "To exercise these rights, contact us at <mail>{email}</mail>."
+    },
+    "cookies": {
+      "title": "8. Cookies",
+      "body": "This website uses technical cookies that are essential for it to function properly (theme and language preferences). No third-party advertising cookies are used."
+    }
+  },
+  "terms": {
+    "meta_title": "Terms and Conditions of Sale",
+    "meta_description": "OverBrand terms and conditions of sale — ordering, payment and delivery terms for digital services.",
+    "title": "TERMS AND CONDITIONS OF SALE",
+    "purpose": {
+      "title": "1. Purpose",
+      "body": "These Terms and Conditions of Sale (T&Cs) govern the contractual relationship between OverBrand and its clients for the provision of digital services (website creation, application development, branding, SEO, online advertising)."
+    },
+    "formation": {
+      "title": "2. Formation of the contract",
+      "body": "Every project begins with a free consultation, followed by the issuing of a detailed quote. The contract is formed upon signature of the quote and payment of the agreed deposit. Any order constitutes acceptance of these T&Cs."
+    },
+    "pricing": {
+      "title": "3. Prices and payment terms",
+      "intro": "Prices are stated in the quotes in euros, excluding taxes. The standard payment terms are:",
+      "deposit": "<strong>40%</strong> upon order (deposit)",
+      "mockup": "<strong>40%</strong> upon delivery of the approved mockup",
+      "final": "<strong>20%</strong> upon final delivery",
+      "methods": "Payments can be made by bank transfer or by any other method agreed in writing. Any late payment incurs penalties of 1.5% per month."
+    },
+    "delivery": {
+      "title": "4. Delivery times",
+      "body": "Timelines are set out in the quote and run from receipt of the deposit and of all elements required to carry out the project. OverBrand undertakes to meet the agreed timelines, except in cases of force majeure or delays attributable to the client."
+    },
+    "client": {
+      "title": "5. Client obligations",
+      "intro": "The client undertakes to:",
+      "items": [
+        "Provide all necessary elements within the agreed timelines",
+        "Approve or reject deliverables within 7 business days",
+        "Appoint a single point of contact for all communications",
+        "Pay invoices within the agreed deadlines"
+      ]
+    },
+    "ip": {
+      "title": "6. Intellectual property",
+      "body": "Intellectual property rights to the creations produced are transferred to the client upon receipt of the final balance. Until payment in full, OverBrand remains the owner of all creations.",
+      "portfolio": "OverBrand reserves the right to mention the work in its portfolio, unless the client explicitly states otherwise."
+    },
+    "revisions": {
+      "title": "7. Revisions and changes",
+      "body": "Each quote includes a defined number of revisions. Any substantial change to the specifications during the project will be subject to a pricing amendment."
+    },
+    "termination": {
+      "title": "8. Termination",
+      "body": "If the client terminates the contract after signature, the deposit paid is retained by OverBrand. Work carried out up to the termination date will be invoiced pro rata."
+    },
+    "liability": {
+      "title": "9. Limitation of liability",
+      "body": "OverBrand's liability is limited to the amount of the contract. OverBrand cannot be held liable for indirect damages, operating losses or loss of profit."
+    },
+    "law": {
+      "title": "10. Applicable law and disputes",
+      "body": "These T&Cs are subject to the applicable law. In the event of a dispute, the parties undertake to seek an amicable solution before taking any legal action."
+    },
+    "contact": {
+      "title": "11. Contact",
+      "body": "For any questions about these T&Cs: <mail>{email}</mail>"
+    }
+  },
+  "common": {
+    "back_to_top": "Back to top",
+    "whatsapp_label": "Chat on WhatsApp",
+    "whatsapp_message": "Hello OverBrand, I'd like to discuss a project."
+  },
+  "notFound": {
+    "title": "SIGNAL LOST",
+    "description_1": "The page you're looking for doesn't exist or has been moved.",
+    "description_2": "The loop goes on — find your way back.",
+    "back_home": "Back to home",
+    "contact": "Contact us"
+  },
+  "theme": {
+    "toggle": "Toggle theme",
+    "change_colors": "Change colors",
+    "primary_color": "Primary color",
+    "colors": {
+      "Indigo": "Indigo (default)",
+      "Blue": "Royal blue",
+      "Violet": "Violet",
+      "Rose": "Pink",
+      "Emerald": "Emerald",
+      "Orange": "Orange",
+      "Cyan": "Cyan"
+    }
+  },
+  "booking": {
+    "button": "Book a free call",
+    "button_short": "Book a call",
+    "floating_label": "Book a free 30-minute consultation",
+    "inline_eyebrow": "Free consultation — 30 min",
+    "inline_title_1": "Rather",
+    "inline_title_2": "talk it through?",
+    "inline_lead": "Pick a 30-minute video call slot with our team. No commitment: we listen to your project and tell you honestly how we can help.",
+    "inline_points": [
+      "30-minute video call",
+      "With our team",
+      "No commitment"
+    ],
+    "shortcut_meta": "Video",
+    "fallback_link": "Open the calendar in a new tab"
   }
 }

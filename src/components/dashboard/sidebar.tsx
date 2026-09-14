@@ -11,11 +11,12 @@ import Image from 'next/image'
 import { ThemeToggle } from '@/components/theme/theme-toggle'
 import { useTheme } from 'next-themes'
 import { createClient } from '@/lib/supabase/client'
-import { useLocale } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import type { User as SupabaseUser } from '@supabase/supabase-js'
 
 export function DashboardSidebar({ user, isAdmin }: { user: SupabaseUser; isAdmin?: boolean }) {
   const locale = useLocale()
+  const t = useTranslations('dashboard')
   const pathname = usePathname()
   const router = useRouter()
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -23,10 +24,10 @@ export function DashboardSidebar({ user, isAdmin }: { user: SupabaseUser; isAdmi
   const logoSrc = resolvedTheme === 'dark' ? '/logo-bg.png' : '/logo.png'
 
   const NAV_ITEMS = [
-    { label: 'Tableau de bord', href: `/${locale}/dashboard`,         icon: LayoutDashboard },
-    { label: 'Demande de devis', href: `/${locale}/dashboard/devis`,   icon: FileText },
-    { label: 'Mes projets',      href: `/${locale}/dashboard/projets`, icon: FolderOpen },
-    { label: 'Mon profil',       href: `/${locale}/dashboard/profil`,  icon: User },
+    { label: t('sidebar.dashboard'), href: `/${locale}/dashboard`,         icon: LayoutDashboard },
+    { label: t('sidebar.quotes'), href: `/${locale}/dashboard/quotes`,   icon: FileText },
+    { label: t('sidebar.projects'), href: `/${locale}/dashboard/projects`, icon: FolderOpen },
+    { label: t('sidebar.profile'), href: `/${locale}/dashboard/profile`,  icon: User },
   ]
 
   async function handleLogout() {
@@ -36,7 +37,7 @@ export function DashboardSidebar({ user, isAdmin }: { user: SupabaseUser; isAdmi
     router.refresh()
   }
 
-  const userName = user.user_metadata?.full_name || user.email?.split('@')[0] || 'Client'
+  const userName = user.user_metadata?.full_name || user.email?.split('@')[0] || t('default_user_name')
   const initials = userName.split(' ').map((n: string) => n[0]).join('').toUpperCase().slice(0, 2)
 
   const SidebarContent = () => (
@@ -90,7 +91,7 @@ export function DashboardSidebar({ user, isAdmin }: { user: SupabaseUser; isAdmi
       {/* Section label */}
       <div className="px-5 pb-2">
         <span className="text-xs font-bold uppercase tracking-[0.18em]" style={{ color: 'var(--text-subtle)', fontSize: '0.6rem' }}>
-          Navigation
+          {t('sidebar.navigation')}
         </span>
       </div>
 
@@ -134,7 +135,7 @@ export function DashboardSidebar({ user, isAdmin }: { user: SupabaseUser; isAdmi
           style={{ color: 'var(--text-muted)', letterSpacing: '0.08em' }}
         >
           <Home size={15} />
-          Retour au site
+          {t('sidebar.back_to_site')}
         </Link>
 
         {/* Admin panel */}
@@ -145,7 +146,7 @@ export function DashboardSidebar({ user, isAdmin }: { user: SupabaseUser; isAdmi
             style={{ color: 'var(--primary)', background: 'var(--primary-glow)', letterSpacing: '0.08em' }}
           >
             <Shield size={15} />
-            Panneau Admin
+            {t('sidebar.admin_panel')}
           </Link>
         )}
 
@@ -153,7 +154,7 @@ export function DashboardSidebar({ user, isAdmin }: { user: SupabaseUser; isAdmi
         <div className="flex items-center justify-between px-3 pt-2">
           <div className="flex items-center gap-2">
             <ThemeToggle />
-            <span className="text-xs" style={{ color: 'var(--text-subtle)', fontSize: '0.65rem' }}>Thème</span>
+            <span className="text-xs" style={{ color: 'var(--text-subtle)', fontSize: '0.65rem' }}>{t('sidebar.theme')}</span>
           </div>
           <button
             onClick={handleLogout}
@@ -161,7 +162,7 @@ export function DashboardSidebar({ user, isAdmin }: { user: SupabaseUser; isAdmi
             style={{ color: 'var(--text-subtle)', letterSpacing: '0.08em' }}
           >
             <LogOut size={13} />
-            Quitter
+            {t('sidebar.logout')}
           </button>
         </div>
       </div>

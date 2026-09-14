@@ -26,7 +26,7 @@ export type Service = Resolved<LocalizedService>
 
 export const LOCALIZED_SERVICES: LocalizedService[] = [
   {
-    slug: 'creation-sites-web',
+    slug: 'website-design',
     index: 1,
     title: {
       fr: 'Création de Sites Web',
@@ -77,7 +77,7 @@ export const LOCALIZED_SERVICES: LocalizedService[] = [
     accent: 'blue',
   },
   {
-    slug: 'logiciels-applications',
+    slug: 'software-applications',
     index: 2,
     title: {
       fr: 'Logiciels & Applications',
@@ -128,7 +128,7 @@ export const LOCALIZED_SERVICES: LocalizedService[] = [
     accent: 'orange',
   },
   {
-    slug: 'hebergement-gestion',
+    slug: 'hosting-management',
     index: 3,
     title: {
       fr: 'Hébergement & Gestion',
@@ -187,7 +187,7 @@ export const LOCALIZED_SERVICES: LocalizedService[] = [
     accent: 'blue',
   },
   {
-    slug: 'publicite-en-ligne',
+    slug: 'online-advertising',
     index: 4,
     title: {
       fr: 'Publicité en Ligne',
@@ -246,7 +246,7 @@ export const LOCALIZED_SERVICES: LocalizedService[] = [
     accent: 'orange',
   },
   {
-    slug: 'visibilite-google',
+    slug: 'seo',
     index: 5,
     title: {
       fr: 'Visibilité Google (SEO)',
@@ -305,7 +305,7 @@ export const LOCALIZED_SERVICES: LocalizedService[] = [
     accent: 'ink',
   },
   {
-    slug: 'logo-identite-marque',
+    slug: 'brand-identity',
     index: 6,
     title: {
       fr: 'Logo & Identité de Marque',
@@ -356,7 +356,7 @@ export const LOCALIZED_SERVICES: LocalizedService[] = [
     accent: 'orange',
   },
   {
-    slug: 'creation-contenus',
+    slug: 'content-creation',
     index: 7,
     title: {
       fr: 'Création de Contenus',

@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { requireAdmin } from '@/lib/supabase/admin'
 import { FileText, FolderOpen, Users, Clock } from 'lucide-react'
+import { getTranslations } from 'next-intl/server'
 
 export default async function AdminPage({
   params,
@@ -10,6 +11,7 @@ export default async function AdminPage({
   const { locale } = await params
   await requireAdmin()
   const supabase = await createClient()
+  const t = await getTranslations({ locale, namespace: 'admin' })
 
   const [
     { count: totalQuotes },
@@ -38,21 +40,21 @@ export default async function AdminPage({
     .limit(5)
 
   const stats = [
-    { label: 'Devis total', value: totalQuotes ?? 0, icon: FileText, color: 'var(--primary)' },
-    { label: 'Devis en attente', value: pendingQuotes ?? 0, icon: Clock, color: '#f59e0b' },
-    { label: 'Projets actifs', value: activeProjects ?? 0, icon: FolderOpen, color: '#22c55e' },
-    { label: 'Utilisateurs', value: totalUsers ?? 0, icon: Users, color: '#a855f7' },
+    { label: t('dashboard.stats.totalQuotes'), value: totalQuotes ?? 0, icon: FileText, color: 'var(--primary)' },
+    { label: t('dashboard.stats.pendingQuotes'), value: pendingQuotes ?? 0, icon: Clock, color: '#f59e0b' },
+    { label: t('dashboard.stats.activeProjects'), value: activeProjects ?? 0, icon: FolderOpen, color: '#22c55e' },
+    { label: t('dashboard.stats.users'), value: totalUsers ?? 0, icon: Users, color: '#a855f7' },
   ]
 
   const statusLabel: Record<string, { label: string; color: string }> = {
-    pending:     { label: 'En attente', color: '#f59e0b' },
-    reviewed:    { label: 'Examiné',    color: 'var(--primary)' },
-    accepted:    { label: 'Accepté',    color: '#22c55e' },
-    rejected:    { label: 'Refusé',     color: '#ef4444' },
-    not_started: { label: 'Non commencé', color: '#6b7280' },
-    in_progress: { label: 'En cours',   color: 'var(--primary)' },
-    review:      { label: 'En révision', color: '#f59e0b' },
-    completed:   { label: 'Terminé',    color: '#22c55e' },
+    pending:     { label: t('quoteStatus.pending'),       color: '#f59e0b' },
+    reviewed:    { label: t('quoteStatus.reviewed'),      color: 'var(--primary)' },
+    accepted:    { label: t('quoteStatus.accepted'),      color: '#22c55e' },
+    rejected:    { label: t('quoteStatus.rejected'),      color: '#ef4444' },
+    not_started: { label: t('projectStatus.not_started'), color: '#6b7280' },
+    in_progress: { label: t('projectStatus.in_progress'), color: 'var(--primary)' },
+    review:      { label: t('projectStatus.review'),      color: '#f59e0b' },
+    completed:   { label: t('projectStatus.completed'),   color: '#22c55e' },
   }
 
   return (
@@ -62,10 +64,10 @@ export default async function AdminPage({
           className="leading-none mb-1"
           style={{ fontFamily: 'var(--font-display)', fontSize: '3rem', color: 'var(--text)' }}
         >
-          VUE D&apos;ENSEMBLE
+          {t('dashboard.title')}
         </h1>
         <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-          Tableau de bord administrateur OverBrand
+          {t('dashboard.subtitle')}
         </p>
       </div>
 
@@ -91,10 +93,10 @@ export default async function AdminPage({
         <div className="card p-6">
           <div className="flex items-center justify-between mb-5">
             <h2 className="font-bold text-sm uppercase tracking-widest" style={{ color: 'var(--text)' }}>
-              Derniers devis
+              {t('dashboard.recentQuotes')}
             </h2>
-            <a href={`/${locale}/admin/devis`} className="text-xs font-bold uppercase tracking-widest hover:opacity-70" style={{ color: 'var(--primary)' }}>
-              Tout voir →
+            <a href={`/${locale}/admin/quotes`} className="text-xs font-bold uppercase tracking-widest hover:opacity-70" style={{ color: 'var(--primary)' }}>
+              {t('dashboard.viewAll')}
             </a>
           </div>
           <div className="space-y-3">
@@ -104,10 +106,10 @@ export default async function AdminPage({
                 <div key={q.id} className="flex items-center justify-between gap-3 py-2" style={{ borderBottom: '1px solid var(--border)' }}>
                   <div className="flex-1 min-w-0">
                     <div className="text-xs font-medium truncate" style={{ color: 'var(--text)' }}>
-                      {q.description?.slice(0, 45) || 'Sans description'}
+                      {q.description?.slice(0, 45) || t('dashboard.noDescription')}
                     </div>
                     <div className="text-xs mt-0.5" style={{ color: 'var(--text-subtle)' }}>
-                      {new Date(q.created_at).toLocaleDateString('fr-FR')}
+                      {new Date(q.created_at).toLocaleDateString(locale)}
                     </div>
                   </div>
                   <span className="text-xs font-bold px-2 py-0.5 flex-shrink-0" style={{ color: s?.color, background: `${s?.color}18`, clipPath: 'polygon(4px 0%,100% 0%,calc(100% - 4px) 100%,0% 100%)' }}>
@@ -117,7 +119,7 @@ export default async function AdminPage({
               )
             })}
             {!recentQuotes?.length && (
-              <p className="text-sm text-center py-4" style={{ color: 'var(--text-subtle)' }}>Aucun devis</p>
+              <p className="text-sm text-center py-4" style={{ color: 'var(--text-subtle)' }}>{t('dashboard.noQuotes')}</p>
             )}
           </div>
         </div>
@@ -126,10 +128,10 @@ export default async function AdminPage({
         <div className="card p-6">
           <div className="flex items-center justify-between mb-5">
             <h2 className="font-bold text-sm uppercase tracking-widest" style={{ color: 'var(--text)' }}>
-              Derniers projets
+              {t('dashboard.recentProjects')}
             </h2>
-            <a href={`/${locale}/admin/projets`} className="text-xs font-bold uppercase tracking-widest hover:opacity-70" style={{ color: 'var(--primary)' }}>
-              Tout voir →
+            <a href={`/${locale}/admin/projects`} className="text-xs font-bold uppercase tracking-widest hover:opacity-70" style={{ color: 'var(--primary)' }}>
+              {t('dashboard.viewAll')}
             </a>
           </div>
           <div className="space-y-3">
@@ -150,7 +152,7 @@ export default async function AdminPage({
               )
             })}
             {!recentProjects?.length && (
-              <p className="text-sm text-center py-4" style={{ color: 'var(--text-subtle)' }}>Aucun projet</p>
+              <p className="text-sm text-center py-4" style={{ color: 'var(--text-subtle)' }}>{t('dashboard.noProjects')}</p>
             )}
           </div>
         </div>

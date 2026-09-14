@@ -58,9 +58,9 @@ export function Footer() {
 
   const legalLinks = t.raw('legal_links') as string[]
   const legalHrefs = [
-    '/legal/mentions-legales',
-    '/legal/confidentialite',
-    '/legal/cgv',
+    '/legal/legal-notice',
+    '/legal/privacy',
+    '/legal/terms',
   ]
 
   // Labels come from `footer.company_items` / `footer.services_items`, keyed by
@@ -69,9 +69,9 @@ export function Footer() {
     {
       title: t('company_title'),
       items: [
-        { label: t('company_items.about'),    href: '/a-propos' },
-        { label: t('company_items.team'),     href: '/equipe' },
-        { label: t('company_items.careers'),  href: '/carrieres' },
+        { label: t('company_items.about'),    href: '/about' },
+        { label: t('company_items.team'),     href: '/team' },
+        { label: t('company_items.careers'),  href: '/careers' },
         { label: t('company_items.insights'), href: '/insights' },
         { label: t('company_items.contact'),  href: '/contact' },
       ],
@@ -79,13 +79,13 @@ export function Footer() {
     {
       title: t('services_title'),
       items: [
-        { label: t('services_items.website'),  href: '/services/creation-sites-web' },
-        { label: t('services_items.software'), href: '/services/logiciels-applications' },
-        { label: t('services_items.hosting'),  href: '/services/hebergement-gestion' },
-        { label: t('services_items.ads'),      href: '/services/publicite-en-ligne' },
-        { label: t('services_items.seo'),      href: '/services/visibilite-google' },
-        { label: t('services_items.branding'), href: '/services/logo-identite-marque' },
-        { label: t('services_items.content'),  href: '/services/creation-contenus' },
+        { label: t('services_items.website'),  href: '/services/website-design' },
+        { label: t('services_items.software'), href: '/services/software-applications' },
+        { label: t('services_items.hosting'),  href: '/services/hosting-management' },
+        { label: t('services_items.ads'),      href: '/services/online-advertising' },
+        { label: t('services_items.seo'),      href: '/services/seo' },
+        { label: t('services_items.branding'), href: '/services/brand-identity' },
+        { label: t('services_items.content'),  href: '/services/content-creation' },
       ],
     },
     {
@@ -155,7 +155,7 @@ export function Footer() {
                 >
                   <Phone size={13} style={{ color: 'var(--primary)', flexShrink: 0 }} />
                   {p.display}
-                  <span className="text-xs" style={{ color: 'var(--text-subtle)' }}>{p.region}</span>
+                  <span className="text-xs" style={{ color: 'var(--text-subtle)' }}>{t(`phone_regions.${p.areaServed}`)}</span>
                 </a>
               ))}
               <div className="flex items-center gap-3 text-sm" style={{ color: 'var(--text-muted)' }}>

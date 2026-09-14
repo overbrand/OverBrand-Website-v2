@@ -18,8 +18,6 @@ interface FormData {
   budget: string
 }
 
-const BUDGETS = ['< 1 000€', '1 000 – 3 000€', '3 000 – 8 000€', '8 000 – 20 000€', '> 20 000€']
-
 function FloatingInput({
   name,
   label,
@@ -126,6 +124,7 @@ function FloatingInput({
 
 export function ContactSection() {
   const t = useTranslations('contact')
+  const budgets = t.raw('budgets') as string[]
   const [form, setForm] = useState<FormData>({ name: '', email: '', phone: '', company: '', message: '', budget: '' })
   const [errors, setErrors] = useState<Partial<FormData>>({})
   const [state, setState] = useState<FormState>('idle')
@@ -212,7 +211,7 @@ export function ContactSection() {
               </div>
               <div className="space-y-6">
                 {[
-                  { icon: Mail, label: 'Email', value: 'contact@overbrand.net' },
+                  { icon: Mail, label: t('info_email'), value: 'contact@overbrand.net' },
                   { icon: Phone, label: t('info_phone'), value: '+237 652 761 931' },
                   { icon: MessageSquare, label: t('info_response'), value: t('info_response_time') },
                 ].map(({ icon: Icon, label, value }, idx) => (
@@ -245,7 +244,7 @@ export function ContactSection() {
                 {t('budget_label')}
               </div>
               <div className="flex flex-wrap gap-2">
-                {BUDGETS.map(b => (
+                {budgets.map(b => (
                   <button
                     key={b}
                     type="button"

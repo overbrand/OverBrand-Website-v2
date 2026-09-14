@@ -10,7 +10,10 @@
     "careers": "Carrières",
     "login": "Connexion",
     "dashboard": "Mon espace",
-    "quote": "Devis gratuit"
+    "quote": "Devis gratuit",
+    "open_menu": "Ouvrir le menu",
+    "close_menu": "Fermer le menu",
+    "logo_alt": "OverBrand Logo"
   },
   "hero": {
     "badge": "Agence Digitale Créative",
@@ -26,7 +29,17 @@
     "stat_years": "Ans d'exp.",
     "stat_services": "Services",
     "badge_premium": "Design Premium",
-    "badge_custom": "100% Sur Mesure"
+    "badge_custom": "100% Sur Mesure",
+    "marquee": [
+      "BRANDING",
+      "DESIGN",
+      "IDENTITÉ VISUELLE",
+      "SITES WEB",
+      "SEO",
+      "MOTION",
+      "PUBLICITÉ",
+      "APPLICATIONS"
+    ]
   },
   "services": {
     "eyebrow": "Ce qu'on fait",
@@ -64,7 +77,8 @@
         "title": "Création de Contenus",
         "description": "Visuels, graphismes, motion design pour une communication impactante."
       }
-    }
+    },
+    "schema_name": "Nos Services"
   },
   "projects": {
     "eyebrow": "Notre travail",
@@ -74,7 +88,9 @@
     "view_all": "Voir tous les projets",
     "view_project": "Voir le projet",
     "cta_text": "Prêt à lancer votre prochain projet ?",
-    "cta_button": "Démarrer maintenant"
+    "cta_button": "Démarrer maintenant",
+    "video_badge": "Vidéo",
+    "video_badge_short": "VID"
   },
   "about": {
     "eyebrow": "Qui sommes-nous",
@@ -96,7 +112,40 @@
     "value_reliability_title": "Fiabilité",
     "value_reliability_desc": "Solutions robustes, sécurisées et maintenables sur le long terme.",
     "value_performance_title": "Performance",
-    "value_performance_desc": "Des résultats mesurables et un retour sur investissement optimal."
+    "value_performance_desc": "Des résultats mesurables et un retour sur investissement optimal.",
+    "timeline_eyebrow": "Notre histoire",
+    "timeline": {
+      "2019": {
+        "label": "Fondation",
+        "desc": "Création de l'agence — première identité, premiers clients, premières ambitions.",
+        "stat": "3 clients"
+      },
+      "2020": {
+        "label": "Premiers projets",
+        "desc": "Branding, sites web et une réputation qui commence à se bâtir projet après projet.",
+        "stat": "10 projets"
+      },
+      "2021": {
+        "label": "Expansion",
+        "desc": "L'équipe triple. Premiers clients internationaux. Le studio prend de l'ampleur.",
+        "stat": "3× l'équipe"
+      },
+      "2022": {
+        "label": "Digitale 360°",
+        "desc": "Lancement SEO & Ads. OverBrand devient une agence full-service end-to-end.",
+        "stat": "7 services"
+      },
+      "2023": {
+        "label": "Applications",
+        "desc": "Développement mobile & logiciels sur mesure. La tech s'intègre à l'ADN créatif.",
+        "stat": "20+ apps"
+      },
+      "2024": {
+        "label": "OverBrand Pro",
+        "desc": "50+ projets livrés, dashboard client lancé. Nouvelle ère, même exigence créative.",
+        "stat": "50+ projets"
+      }
+    }
   },
   "stats": {
     "eyebrow": "En chiffres",
@@ -239,7 +288,11 @@
     "hq_title": "Siège social",
     "hq_address": "Akwa, Douala",
     "hq_country": "Cameroun",
-    "contact_title": "Contact"
+    "contact_title": "Contact",
+    "phone_regions": {
+      "CM": "Cameroun",
+      "CH": "Europe"
+    }
   },
   "auth": {
     "back": "Retour au site",
@@ -273,7 +326,12 @@
     "go_to_login": "Aller à la connexion",
     "or_continue_with": "Ou continuer avec",
     "google_button": "Continuer avec Google",
-    "google_loading": "Redirection..."
+    "google_loading": "Redirection...",
+    "error_invalid_credentials": "Email ou mot de passe incorrect.",
+    "error_email_not_confirmed": "Veuillez confirmer votre adresse email avant de vous connecter.",
+    "error_user_already_exists": "Un compte existe déjà avec cet email.",
+    "error_weak_password": "Mot de passe trop faible.",
+    "error_rate_limit": "Trop de tentatives. Veuillez réessayer dans quelques instants."
   },
   "contact": {
     "eyebrow": "Nous contacter",
@@ -297,11 +355,31 @@
     "send_another": "Envoyer un autre message",
     "error_required": "Ce champ est obligatoire",
     "error_email": "Email invalide",
-    "error_send": "Une erreur s'est produite. Veuillez réessayer."
+    "error_send": "Une erreur s'est produite. Veuillez réessayer.",
+    "info_email": "Email",
+    "budgets": [
+      "< 1 000€",
+      "1 000 – 3 000€",
+      "3 000 – 8 000€",
+      "8 000 – 20 000€",
+      "> 20 000€"
+    ]
   },
   "metadata": {
     "title": "OverBrand — Agence Digitale Créative",
-    "description": "OverBrand est votre partenaire digital pour la création de sites web, applications mobiles, branding, SEO et publicité en ligne."
+    "description": "OverBrand est votre partenaire digital pour la création de sites web, applications mobiles, branding, SEO et publicité en ligne.",
+    "keywords": [
+      "agence digitale",
+      "création site web",
+      "application mobile",
+      "branding",
+      "référencement SEO",
+      "publicité en ligne",
+      "agence web Cameroun",
+      "identité visuelle",
+      "design graphique",
+      "transformation digitale"
+    ]
   },
   "servicesPage": {
     "meta_title": "Expertises — Sites web, applications, SEO & branding",
@@ -368,7 +446,12 @@
     "related_link": "Explorer →",
     "bottom_title": "DISCUTONS.",
     "bottom_lead": "Prêt à lancer <service>{name}</service> ?",
-    "bottom_button": "Demander un devis gratuit"
+    "bottom_button": "Demander un devis gratuit",
+    "meta_title": "{title} — Douala & Yaoundé",
+    "tier_launch_name": "LAUNCH",
+    "tier_signature_name": "SIGNATURE",
+    "tier_signature_price": "3 500€",
+    "tier_enterprise_name": "ENTERPRISE"
   },
   "projectsHub": {
     "meta_title": "Projets — Des produits en production",
@@ -422,7 +505,14 @@
     "visual": "Visuel",
     "similar_body": "Discutons de votre projet et voyons comment nous pouvons vous aider.",
     "breadcrumb_home": "Accueil",
-    "breadcrumb_projects": "Projets"
+    "breadcrumb_projects": "Projets",
+    "label_tags": "Tags",
+    "gallery_enlarge": "Agrandir",
+    "gallery_image": "Image {n}",
+    "gallery_close": "Fermer",
+    "gallery_prev": "Image précédente",
+    "gallery_next": "Image suivante",
+    "gallery_goto": "Afficher l'image {n}"
   },
   "caseStudy": {
     "chapter": "Chapitre",
@@ -455,7 +545,7 @@
   },
   "aboutPage": {
     "meta_title": "À propos — Agence digitale à Douala & Yaoundé",
-    "meta_description": "OverBrand est une agence digitale camerounaise fondée en 2019, basée à Douala (Akwa) et Yaoundé (Bastos). Une équipe de 12 personnes au service des marques ambitieuses.",
+    "meta_description": "OverBrand est une agence digitale camerounaise fondée en 2019, basée à Douala (Akwa) et Yaoundé (Mimboman). Une équipe de 12 personnes au service des marques ambitieuses.",
     "eyebrow": "À propos — depuis 2019",
     "title_1": "Une agence",
     "title_2": "pour la nouvelle",
@@ -549,7 +639,9 @@
     "team_link": "Rencontrer l'équipe",
     "cta_title_1": "Rencontrons-",
     "cta_title_2": "nous",
-    "cta_button": "Planifier un call"
+    "cta_button": "Planifier un call",
+    "quote_open": "« ",
+    "quote_close": " »"
   },
   "teamPage": {
     "meta_title": "Équipe — Les co-fondateurs d’OverBrand",
@@ -565,7 +657,31 @@
     "default_role": "Fondateur",
     "hiring_title": "ON RECRUTE.",
     "hiring_lead": "Senior React Developer · Brand Designer · Growth Lead — trois postes ouverts aujourd'hui.",
-    "hiring_button": "Voir toutes les offres"
+    "hiring_button": "Voir toutes les offres",
+    "full_team_title": "L'équipe complète.",
+    "founder_tag": "Co-fondateur",
+    "social_website": "Site web",
+    "fallback_members": {
+      "cedric-tefoye": {
+        "role": "Fondateur & CEO"
+      },
+      "brice-banfack": {
+        "role": "Vice-président",
+        "bio": "Vice-président de Cœurs Braves et ingénieur senior Azure Cloud. Architecture cloud sécurisée pour les environnements réglementés — identité, réseaux et gouvernance."
+      },
+      "yvan-kana": {
+        "role": "Directeur Technique",
+        "bio": "Ingénieur logiciel passionné par la création de solutions innovantes."
+      },
+      "franck-djoya": {
+        "role": "Directrice Marketing",
+        "bio": "Spécialiste en marketing digital avec plus de 8 ans d'expérience."
+      },
+      "yannick-noussi": {
+        "role": "Responsable des Opérations",
+        "bio": "Experte en gestion d'événements et en expérience client."
+      }
+    }
   },
   "careersPage": {
     "meta_title": "Carrières — Rejoindre OverBrand à Douala",
@@ -680,7 +796,7 @@
   },
   "contactPage": {
     "meta_title": "Contact — Agence digitale Douala & Yaoundé",
-    "meta_description": "Parlons de votre projet. Bureaux à Douala (Boulevard de la Liberté, Akwa) et Yaoundé (Bastos). Réponse sous 24h ouvrées — +237 652 761 931.",
+    "meta_description": "Parlons de votre projet. Bureaux à Douala (Boulevard de la Liberté, Akwa) et Yaoundé (Mimboman Carrefour Onembele). Réponse sous 24h ouvrées — +237 652 761 931.",
     "eyebrow": "Contact — Réponse sous 24h",
     "title_1": "Démarrons",
     "title_2": "quelque chose",
@@ -702,13 +818,19 @@
     "offices_title": "Laboratoires.",
     "office_douala_address": "Boulevard de la Liberté, Akwa — BP 1541",
     "office_douala_hours": "Lun–Ven · 08h00 — 18h00",
-    "office_yaounde_address": "Quartier Bastos, Rue 1.839",
+    "office_yaounde_address": "Mimboman Carrefour Onembele",
     "office_yaounde_hours": "Sur rendez-vous — Opérations techniques",
     "country": "Cameroun",
     "metric_response_time": "Temps moyen de réponse",
     "metric_response_rate": "Taux de réponse",
     "metric_free_consult": "Consultation gratuite",
-    "metric_detailed_quote": "Devis détaillé"
+    "metric_detailed_quote": "Devis détaillé",
+    "shortcut_email": "Email",
+    "phone_regions": {
+      "CM": "Cameroun",
+      "CH": "Europe"
+    },
+    "hq_badge": "HQ"
   },
   "insightsPage": {
     "meta_title": "Insights — Essais, analyses, inspirations",
@@ -730,7 +852,9 @@
     "newsletter_eyebrow": "Archive hebdo",
     "newsletter_title_1": "La newsletter qui fait gagner",
     "newsletter_highlight": "30 min",
-    "newsletter_title_2": "par semaine."
+    "newsletter_title_2": "par semaine.",
+    "read_essay": "Lire l'essai",
+    "read_time": "{minutes} min"
   },
   "contactForm": {
     "budget_label": "Budget estimé",
@@ -769,6 +893,592 @@
       "Brand Identity",
       "Stratégie SEO",
       "Autre"
-    ]
+    ],
+    "budgets": [
+      "< 2 000€",
+      "2 000 — 5 000€",
+      "5 000 — 15 000€",
+      "15 000 — 50 000€",
+      "> 50 000€"
+    ],
+    "error_gdpr": "Merci d'accepter le traitement des données (RGPD).",
+    "error_missing_fields": "Merci de renseigner votre nom, votre email et votre message.",
+    "error_server": "Une erreur est survenue lors de l'envoi. Merci de réessayer.",
+    "error_network": "Erreur de réseau.",
+    "email_project_types": "Type de projet : {types}",
+    "email_deadline": "Deadline souhaitée : {deadline}"
+  },
+  "admin": {
+    "common": {
+      "cancel": "Annuler",
+      "save": "Enregistrer",
+      "delete": "Supprimer",
+      "edit": "Modifier",
+      "hide": "Masquer",
+      "show": "Afficher",
+      "back": "Retour",
+      "preview": "Aperçu",
+      "framing": "Cadrage"
+    },
+    "positions": {
+      "topLeft": "En haut à gauche",
+      "topCenter": "En haut au centre",
+      "topRight": "En haut à droite",
+      "centerLeft": "Au centre à gauche",
+      "center": "Centre",
+      "centerRight": "Au centre à droite",
+      "bottomLeft": "En bas à gauche",
+      "bottomCenter": "En bas au centre",
+      "bottomRight": "En bas à droite"
+    },
+    "quoteStatus": {
+      "pending": "En attente",
+      "reviewed": "Examiné",
+      "accepted": "Accepté",
+      "rejected": "Refusé"
+    },
+    "projectStatus": {
+      "not_started": "Non commencé",
+      "in_progress": "En cours",
+      "review": "En révision",
+      "completed": "Terminé"
+    },
+    "sidebar": {
+      "badge": "Admin",
+      "section": "Administration",
+      "nav": {
+        "overview": "Vue d'ensemble",
+        "showcase": "Vitrine",
+        "team": "Équipe",
+        "quotes": "Devis",
+        "projects": "Projets",
+        "users": "Utilisateurs",
+        "contacts": "Contacts"
+      },
+      "backToSite": "Retour au site",
+      "clientArea": "Espace client",
+      "theme": "Thème",
+      "logout": "Quitter"
+    },
+    "logoutButton": "Déconnexion",
+    "dashboard": {
+      "title": "VUE D'ENSEMBLE",
+      "subtitle": "Tableau de bord administrateur OverBrand",
+      "stats": {
+        "totalQuotes": "Devis total",
+        "pendingQuotes": "Devis en attente",
+        "activeProjects": "Projets actifs",
+        "users": "Utilisateurs"
+      },
+      "recentQuotes": "Derniers devis",
+      "recentProjects": "Derniers projets",
+      "viewAll": "Tout voir →",
+      "noDescription": "Sans description",
+      "noQuotes": "Aucun devis",
+      "noProjects": "Aucun projet"
+    },
+    "projects": {
+      "title": "PROJETS",
+      "count": "{count, plural, one {# projet} other {# projets}} au total",
+      "progress": "Progression",
+      "deadline": "Échéance : {date}",
+      "empty": "Aucun projet créé"
+    },
+    "projectDetail": {
+      "notFound": "Projet introuvable.",
+      "backToProjects": "Retour aux projets",
+      "title": "ÉDITER LE PROJET",
+      "info": "Informations",
+      "fieldTitle": "Titre",
+      "fieldDescription": "Description",
+      "fieldStatus": "Statut",
+      "fieldProgress": "Progression — {progress}%",
+      "fieldStartDate": "Date de début",
+      "fieldDeadline": "Échéance",
+      "saved": "Enregistré",
+      "saving": "Enregistrement...",
+      "addUpdate": "Ajouter une mise à jour",
+      "updateTitlePlaceholder": "Titre de la mise à jour",
+      "updateDescriptionPlaceholder": "Description (optionnelle)",
+      "publish": "Publier",
+      "noUpdates": "Aucune mise à jour publiée"
+    },
+    "quotes": {
+      "title": "DEVIS",
+      "count": "{count, plural, one {# demande} other {# demandes}} au total",
+      "columns": {
+        "date": "Date",
+        "description": "Description",
+        "services": "Services",
+        "budget": "Budget",
+        "status": "Statut"
+      },
+      "empty": "Aucun devis reçu"
+    },
+    "users": {
+      "title": "UTILISATEURS",
+      "count": "{count, plural, one {# compte enregistré} other {# comptes enregistrés}}",
+      "columns": {
+        "user": "Utilisateur",
+        "role": "Rôle",
+        "registeredAt": "Inscrit le",
+        "id": "ID"
+      },
+      "roles": {
+        "admin": "Admin",
+        "client": "Client"
+      },
+      "empty": "Aucun utilisateur trouvé",
+      "promoteTitle": "Promouvoir un utilisateur en admin",
+      "promoteHint": "Dans le SQL Editor de Supabase, exécutez :",
+      "uuidPlaceholder": "UUID-ICI"
+    },
+    "contacts": {
+      "title": "CONTACTS",
+      "count": "{count, plural, one {# message} other {# messages}} au total",
+      "unread": "{count, plural, one {# non lu} other {# non lus}}",
+      "empty": "Aucun message reçu pour l'instant.",
+      "reply": "Répondre",
+      "markUnread": "Marquer non lu",
+      "markRead": "Marquer comme lu",
+      "confirmDelete": "Supprimer ce message ?",
+      "replySubject": "Re: OverBrand - Votre message",
+      "replyBody": "Bonjour {name},"
+    },
+    "team": {
+      "title": "ÉQUIPE",
+      "subtitle": "Membres affichés sur la page /team",
+      "addMember": "Ajouter un membre",
+      "newMember": "Nouveau membre",
+      "photo": "Photo",
+      "optional": "(optionnel)",
+      "uploadPhoto": "Uploader une photo",
+      "name": "Nom *",
+      "role": "Rôle *",
+      "rolePlaceholder": "Creative Director, Lead Dev…",
+      "tag": "Tag / Badge",
+      "tagPlaceholder": "Fondateur, Tech, Design…",
+      "bio": "Bio",
+      "linkedin": "LinkedIn URL",
+      "twitter": "X / Twitter URL",
+      "website": "Site web URL",
+      "submitAdd": "Ajouter le membre",
+      "editTitle": "Modifier — {name}",
+      "change": "Changer",
+      "removePhoto": "Retirer",
+      "empty": "Aucun membre — cliquez sur « Ajouter un membre »."
+    },
+    "showcase": {
+      "title": "VITRINE",
+      "subtitle": "Projets affichés sur la page d'accueil",
+      "add": "Ajouter",
+      "formTitleAdd": "AJOUTER UN PROJET",
+      "formTitleEdit": "MODIFIER UN PROJET",
+      "mainInfo": "Informations principales",
+      "fieldTitle": "Titre *",
+      "fieldCategory": "Catégorie *",
+      "categoryPlaceholder": "Branding, Site Web…",
+      "shortDescription": "Description courte",
+      "longDescription": "Description longue",
+      "longDescriptionHint": "(page détail)",
+      "client": "Client",
+      "clientPlaceholder": "Nom du client",
+      "year": "Année",
+      "projectUrl": "URL du projet",
+      "projectUrlHint": "(lien externe)",
+      "video": "Vidéo",
+      "videoHint": "(YouTube, Vimeo ou .mp4)",
+      "tags": "Tags",
+      "tagsHint": "(séparés par des virgules)",
+      "size": "Taille",
+      "sizes": {
+        "large": "Large (2 colonnes)",
+        "medium": "Medium",
+        "small": "Small"
+      },
+      "sizeShort": {
+        "large": "large",
+        "medium": "medium",
+        "small": "small"
+      },
+      "accentColor": "Couleur accent",
+      "visuals": "Visuels",
+      "mainImage": "Image principale",
+      "mainImageHint": "(remplace le gradient)",
+      "clickToUpload": "Cliquez pour uploader une image",
+      "additionalImages": "Images supplémentaires",
+      "additionalImagesHint": "(galerie page détail)",
+      "additionalImageAlt": "Image supplémentaire {index}",
+      "addImages": "Ajouter des images (sélection multiple possible)",
+      "gradient": "Gradient de fond",
+      "gradientHint": "(affiché si pas d'image)",
+      "videoColumnMissing": "⚠ La colonne \"video_url\" n'existe pas encore dans la base. Le projet a été enregistré sans la vidéo. Ajoutez la colonne dans Supabase pour activer cette fonctionnalité.",
+      "errorPrefix": "Erreur : {error}",
+      "genericError": "Une erreur est survenue",
+      "saveChanges": "Enregistrer les modifications",
+      "addProject": "Ajouter le projet",
+      "badgeImage": "Image",
+      "badgeGradient": "Gradient",
+      "badgeVideo": "Vidéo",
+      "editProject": "Modifier le projet",
+      "editShort": "Éditer",
+      "confirmDelete": "Supprimer ce projet ?",
+      "empty": "Aucun projet vitrine — cliquez sur Ajouter."
+    }
+  },
+  "dashboard": {
+    "default_user_name": "Client",
+    "sidebar": {
+      "dashboard": "Tableau de bord",
+      "quotes": "Demande de devis",
+      "projects": "Mes projets",
+      "profile": "Mon profil",
+      "navigation": "Navigation",
+      "back_to_site": "Retour au site",
+      "admin_panel": "Panneau Admin",
+      "theme": "Thème",
+      "logout": "Quitter"
+    },
+    "home": {
+      "eyebrow": "Espace client",
+      "greeting": "Bonjour, {name}",
+      "new_quote": "Nouveau devis",
+      "stat_quotes": "Devis soumis",
+      "stat_active": "Projets actifs",
+      "stat_completed": "Terminés",
+      "stat_total": "Total projets",
+      "recent_quotes": "Devis récents",
+      "view_all": "Voir tout",
+      "quote_no_description": "Devis sans description",
+      "no_quotes": "Aucun devis soumis",
+      "request_quote": "Demander un devis",
+      "my_projects": "Mes projets",
+      "no_projects": "Aucun projet en cours",
+      "cta_title": "Nouveau projet en tête ?",
+      "cta_text": "Soumettez une demande et recevez une réponse sous 24h."
+    },
+    "projects": {
+      "title": "Mes projets",
+      "subtitle": "Suivez l'avancement de tous vos projets en temps réel.",
+      "progress": "Progression",
+      "delivery": "Livraison: {date}",
+      "details": "Détails",
+      "empty_title": "Aucun projet pour l'instant",
+      "empty_text": "Vos projets apparaîtront ici une fois qu'un devis aura été accepté.",
+      "request_quote": "Demander un devis"
+    },
+    "project_detail": {
+      "back": "Tous les projets",
+      "overall_progress": "Progression globale",
+      "start_date": "Date de début",
+      "delivery_date": "Date de livraison",
+      "updates_title": "Historique des mises à jour",
+      "no_updates": "Aucune mise à jour pour l'instant. Les mises à jour apparaîtront ici au fur et à mesure de l'avancement."
+    },
+    "profile": {
+      "title": "Mon profil",
+      "subtitle": "Gérez vos informations personnelles.",
+      "full_name": "Nom complet",
+      "company": "Entreprise",
+      "email": "Email",
+      "email_readonly": "L'email ne peut pas être modifié.",
+      "phone": "Téléphone",
+      "saving": "Sauvegarde...",
+      "saved": "Sauvegardé!",
+      "save": "Sauvegarder"
+    },
+    "quotes": {
+      "error_no_service": "Veuillez sélectionner au moins un service.",
+      "error_not_logged_in": "Non connecté.",
+      "error_prefix": "Erreur: {message}",
+      "success_title": "Devis soumis avec succès!",
+      "success_text": "Nous avons bien reçu votre demande. Notre équipe vous contactera dans les <strong>24 heures</strong> pour discuter de votre projet.",
+      "dashboard_button": "Tableau de bord",
+      "new_quote": "Nouveau devis",
+      "back": "Retour",
+      "title": "Demande de devis",
+      "subtitle": "Décrivez votre projet et nous vous préparerons un devis personnalisé sous 24h.",
+      "step1_title": "Choisissez vos services",
+      "step1_subtitle": "Sélectionnez un ou plusieurs services",
+      "step2_title": "Décrivez votre projet",
+      "step2_subtitle": "Plus de détails = un devis plus précis",
+      "description_label": "Description du projet *",
+      "description_placeholder": "Décrivez votre projet, vos objectifs, votre cible, vos préférences de design...",
+      "budget_label": "Budget estimé",
+      "budget_placeholder": "Sélectionner un budget",
+      "budget_tbd": "À définir ensemble",
+      "deadline_label": "Date limite souhaitée",
+      "submitting": "Envoi en cours...",
+      "submit": "Soumettre ma demande de devis"
+    }
+  },
+  "statuses": {
+    "project": {
+      "not_started": "Non commencé",
+      "in_progress": "En cours",
+      "review": "En révision",
+      "completed": "Terminé"
+    },
+    "quote": {
+      "pending": "En attente",
+      "reviewed": "Examiné",
+      "accepted": "Accepté",
+      "rejected": "Refusé"
+    }
+  },
+  "processPage": {
+    "meta_title": "Processus — Une méthode claire, mesurable",
+    "meta_description": "Les 6 étapes OverBrand pour transformer une idée en produit digital, en toute transparence : cadrage, design, développement, tests, mise en ligne, suivi.",
+    "eyebrow": "Processus — 6 étapes",
+    "hero_title_1": "Une méthode",
+    "hero_title_2": "claire,",
+    "hero_title_3": "mesurable",
+    "hero_lead": "Chaque étape a ses livrables, ses dates, son prix. Pas de black-box, pas de surprises de dernière minute. Voici comment on travaille.",
+    "manifesto_1": "Pas de black-box. Pas de surprises.",
+    "manifesto_2": "Chaque étape a ses livrables, ses dates, son prix.",
+    "steps_long": [
+      "On ne démarre jamais dans le noir. D'abord, on écoute. Un premier échange de 30 à 60 minutes pour comprendre votre contexte, vos objectifs, vos contraintes. On sonde le budget sans tabou, on teste la faisabilité technique, on identifie les risques. À la fin, vous repartez avec un brief écrit et une estimation préliminaire — que vous poursuiviez avec nous ou non.",
+      "Un document clair qui sert de contrat moral. Scope détaillé, phasage, jalons, tarification transparente, planning. Pas de surprises cachées, pas de frais surprises à mi-parcours. Vous savez exactement ce que vous achetez, quand, et pour combien.",
+      "On designe avec vous, pas pour vous. Atelier de cadrage visuel, moodboard validé ensemble, wireframes co-construits. Maquettes HD livrées dans Figma avec accès en lecture pour votre équipe. Prototype interactif cliquable. Deux cycles de révisions inclus — on discute les désaccords avec des arguments, pas par politesse.",
+      "Du code robuste, documenté, maintenable. Stack choisi pour tenir 3 à 5 ans, pas 6 mois. Déploiements continus sur des environnements de preview. Code review interne systématique. Tests automatisés sur les parcours critiques. Vous avez accès aux previews en temps réel et à nos commits.",
+      "On ne livre pas ce qu'on n'utiliserait pas. QA rigoureuse sur 5 navigateurs, audit des performances (Core Web Vitals), audit SEO complet, audit d'accessibilité WCAG 2.2, tests de charge si pertinent. Vous recevez un rapport écrit avant toute mise en production.",
+      "On reste à vos côtés après la livraison. Mise en production, formation équipes (2h par session de formation), documentation vidéo personnalisée, 30 jours de support inclus. Forfait de maintenance mensuel optionnel dès 49€/mois."
+    ],
+    "step_meta": "Livrable : document écrit · Durée : variable selon scope",
+    "pricing_title_1": "Et combien ça",
+    "pricing_title_2": "coûte",
+    "tiers": [
+      {
+        "name": "STARTER",
+        "price": "800€",
+        "desc": "2–4 semaines · site vitrine 5 pages"
+      },
+      {
+        "name": "SIGNATURE",
+        "price": "3 500€",
+        "desc": "5–10 semaines · sur mesure, CMS, SEO"
+      },
+      {
+        "name": "ENTERPRISE",
+        "price": "Sur devis",
+        "desc": "10+ semaines · apps, intégrations"
+      }
+    ],
+    "question_mark": " ?",
+    "cta_title_1": "Prêt à démarrer",
+    "cta_title_2": "la",
+    "cta_highlight": "consultation gratuite",
+    "cta_button": "Réserver un call"
+  },
+  "newsletter": {
+    "placeholder": "adresse@email.com",
+    "email_label": "Adresse e-mail",
+    "submit": "S'abonner",
+    "thanks": "Merci",
+    "done": "Inscription enregistrée",
+    "frequency": "Une édition par semaine"
+  },
+  "legal": {
+    "last_updated": "Dernière mise à jour : mars 2025"
+  },
+  "legalNotice": {
+    "meta_title": "Mentions Légales",
+    "meta_description": "Mentions légales d'OverBrand — agence digitale créative. Informations sur l'éditeur, l'hébergeur et les conditions d'utilisation du site.",
+    "title": "MENTIONS LÉGALES",
+    "publisher": {
+      "title": "1. Éditeur du site",
+      "intro": "Le site <strong>overbrand.net</strong> est édité par OverBrand, agence digitale créative.",
+      "name_label": "Dénomination :",
+      "hq_label": "Siège social :",
+      "hq_value": "Douala, Cameroun",
+      "email_label": "Email :",
+      "phone_label": "Téléphone :",
+      "phone_value": "{cameroon} (Cameroun) · {europe} (Europe)"
+    },
+    "director": {
+      "title": "2. Directeur de publication",
+      "body": "Le directeur de la publication est le représentant légal d'OverBrand."
+    },
+    "hosting": {
+      "title": "3. Hébergement",
+      "body": "Ce site est hébergé par <strong>Vercel Inc.</strong>, 340 Pine Street, Suite 900, San Francisco, CA 94104, États-Unis."
+    },
+    "ip": {
+      "title": "4. Propriété intellectuelle",
+      "body": "L'ensemble du contenu de ce site (textes, images, graphismes, logo, icônes, sons, logiciels) est la propriété exclusive d'OverBrand ou de ses partenaires. Toute reproduction, distribution, modification, adaptation, retransmission ou publication, même partielle, est strictement interdite sans l'accord écrit d'OverBrand."
+    },
+    "liability": {
+      "title": "5. Responsabilité",
+      "body": "OverBrand s'efforce d'assurer l'exactitude et la mise à jour des informations diffusées sur ce site. Cependant, OverBrand ne peut garantir l'exactitude, la complétude et l'actualité des informations diffusées sur ce site. En conséquence, l'utilisateur reconnaît utiliser ces informations sous sa responsabilité exclusive."
+    },
+    "links": {
+      "title": "6. Liens hypertextes",
+      "body": "Les liens hypertextes mis en place dans le cadre du présent site internet en direction d'autres ressources présentes sur le réseau Internet ne sauraient engager la responsabilité d'OverBrand."
+    },
+    "law": {
+      "title": "7. Droit applicable",
+      "body": "Le présent site et ses contenus sont régis par le droit en vigueur. Tout litige relatif à l'utilisation du site sera soumis à la juridiction compétente."
+    }
+  },
+  "privacy": {
+    "meta_title": "Politique de Confidentialité",
+    "meta_description": "Politique de confidentialité d'OverBrand — comment nous collectons, utilisons et protégeons vos données personnelles.",
+    "title": "POLITIQUE DE CONFIDENTIALITÉ",
+    "controller": {
+      "title": "1. Responsable du traitement",
+      "body": "OverBrand est responsable du traitement de vos données personnelles collectées via le site overbrand.net. Contact : <mail>{email}</mail>"
+    },
+    "data": {
+      "title": "2. Données collectées",
+      "intro": "Nous collectons les données suivantes :",
+      "items": [
+        "Nom et prénom",
+        "Adresse e-mail",
+        "Numéro de téléphone (optionnel)",
+        "Nom de votre entreprise (optionnel)",
+        "Contenu des messages envoyés via le formulaire de contact",
+        "Données de navigation (cookies techniques)"
+      ]
+    },
+    "purposes": {
+      "title": "3. Finalités du traitement",
+      "intro": "Vos données sont utilisées pour :",
+      "items": [
+        "Répondre à vos demandes de contact et de devis",
+        "Gérer votre espace client",
+        "Assurer le suivi de vos projets",
+        "Améliorer notre site et nos services"
+      ]
+    },
+    "basis": {
+      "title": "4. Base légale",
+      "body": "Le traitement de vos données repose sur votre consentement (formulaire de contact) et sur l'exécution d'un contrat (espace client, suivi de projets)."
+    },
+    "retention": {
+      "title": "5. Durée de conservation",
+      "body": "Vos données sont conservées pendant la durée nécessaire à la finalité pour laquelle elles ont été collectées, et au maximum 3 ans après notre dernier contact."
+    },
+    "sharing": {
+      "title": "6. Partage des données",
+      "body": "Vos données ne sont jamais vendues à des tiers. Elles peuvent être partagées avec nos prestataires techniques (hébergement Vercel, base de données Supabase) dans le cadre strict de la fourniture du service."
+    },
+    "rights": {
+      "title": "7. Vos droits",
+      "intro": "Conformément à la réglementation applicable, vous disposez des droits suivants :",
+      "items": [
+        "Droit d'accès à vos données",
+        "Droit de rectification",
+        "Droit à l'effacement (\"droit à l'oubli\")",
+        "Droit d'opposition",
+        "Droit à la portabilité"
+      ],
+      "contact": "Pour exercer ces droits, contactez-nous à <mail>{email}</mail>."
+    },
+    "cookies": {
+      "title": "8. Cookies",
+      "body": "Ce site utilise des cookies techniques essentiels au bon fonctionnement du site (préférences de thème, langue). Aucun cookie publicitaire tiers n'est utilisé."
+    }
+  },
+  "terms": {
+    "meta_title": "Conditions Générales de Vente",
+    "meta_description": "Conditions générales de vente d'OverBrand — modalités de commande, de paiement et de livraison des prestations digitales.",
+    "title": "CONDITIONS GÉNÉRALES DE VENTE",
+    "purpose": {
+      "title": "1. Objet",
+      "body": "Les présentes Conditions Générales de Vente (CGV) régissent les relations contractuelles entre OverBrand et ses clients dans le cadre de la fourniture de services digitaux (création de sites web, développement d'applications, branding, SEO, publicité en ligne)."
+    },
+    "formation": {
+      "title": "2. Formation du contrat",
+      "body": "Tout projet débute par une consultation gratuite suivie de l'émission d'un devis détaillé. Le contrat est formé dès la signature du devis et le versement de l'acompte prévu. Toute commande vaut acceptation des présentes CGV."
+    },
+    "pricing": {
+      "title": "3. Tarifs et modalités de paiement",
+      "intro": "Les tarifs sont indiqués en euros hors taxes dans les devis. Les modalités de paiement standard sont :",
+      "deposit": "<strong>40 %</strong> à la commande (acompte)",
+      "mockup": "<strong>40 %</strong> à la livraison de la maquette validée",
+      "final": "<strong>20 %</strong> à la livraison finale",
+      "methods": "Les paiements sont réalisables par virement bancaire ou tout autre moyen convenu par écrit. Tout retard de paiement entraîne des pénalités de 1,5 % par mois."
+    },
+    "delivery": {
+      "title": "4. Délais de livraison",
+      "body": "Les délais sont définis dans le devis et courent à partir de la réception de l'acompte et de tous les éléments nécessaires à la réalisation du projet. OverBrand s'engage à respecter les délais convenus, sauf cas de force majeure ou retard imputable au client."
+    },
+    "client": {
+      "title": "5. Obligations du client",
+      "intro": "Le client s'engage à :",
+      "items": [
+        "Fournir tous les éléments nécessaires dans les délais convenus",
+        "Valider ou rejeter les livrables dans un délai de 7 jours ouvrés",
+        "Désigner un interlocuteur unique pour les échanges",
+        "Régler les factures dans les délais prévus"
+      ]
+    },
+    "ip": {
+      "title": "6. Propriété intellectuelle",
+      "body": "Les droits de propriété intellectuelle sur les créations réalisées sont transférés au client à réception du solde final. Jusqu'au paiement intégral, OverBrand reste propriétaire de toutes les créations.",
+      "portfolio": "OverBrand se réserve le droit de mentionner la réalisation dans son portfolio, sauf accord contraire explicite du client."
+    },
+    "revisions": {
+      "title": "7. Révisions et modifications",
+      "body": "Chaque devis inclut un nombre de révisions définies. Toute modification substantielle du cahier des charges en cours de projet fera l'objet d'un avenant tarifaire."
+    },
+    "termination": {
+      "title": "8. Résiliation",
+      "body": "En cas de résiliation à l'initiative du client après signature, l'acompte versé reste acquis à OverBrand. Le travail réalisé jusqu'à la date de résiliation sera facturé au prorata."
+    },
+    "liability": {
+      "title": "9. Limitation de responsabilité",
+      "body": "La responsabilité d'OverBrand est limitée au montant du contrat. OverBrand ne saurait être tenu responsable des dommages indirects, pertes d'exploitation ou manque à gagner."
+    },
+    "law": {
+      "title": "10. Droit applicable et litiges",
+      "body": "Les présentes CGV sont soumises au droit applicable. En cas de litige, les parties s'engagent à rechercher une solution amiable avant tout recours judiciaire."
+    },
+    "contact": {
+      "title": "11. Contact",
+      "body": "Pour toute question relative aux présentes CGV : <mail>{email}</mail>"
+    }
+  },
+  "common": {
+    "back_to_top": "Retour en haut",
+    "whatsapp_label": "Discuter sur WhatsApp",
+    "whatsapp_message": "Bonjour OverBrand, je souhaite discuter d'un projet."
+  },
+  "notFound": {
+    "title": "SIGNAL PERDU",
+    "description_1": "La page que vous recherchez n'existe pas ou a été déplacée.",
+    "description_2": "La boucle continue — retrouvez votre chemin.",
+    "back_home": "Retour à l'accueil",
+    "contact": "Nous contacter"
+  },
+  "theme": {
+    "toggle": "Changer de thème",
+    "change_colors": "Changer les couleurs",
+    "primary_color": "Couleur principale",
+    "colors": {
+      "Indigo": "Indigo (défaut)",
+      "Blue": "Bleu royal",
+      "Violet": "Violet",
+      "Rose": "Rose",
+      "Emerald": "Émeraude",
+      "Orange": "Orange",
+      "Cyan": "Cyan"
+    }
+  },
+  "booking": {
+    "button": "Réserver un appel gratuit",
+    "button_short": "Réserver un appel",
+    "floating_label": "Réserver une consultation gratuite de 30 min",
+    "inline_eyebrow": "Consultation gratuite — 30 min",
+    "inline_title_1": "Préférez",
+    "inline_title_2": "en parler ?",
+    "inline_lead": "Choisissez un créneau de 30 minutes en visio avec notre équipe. Sans engagement : on écoute votre projet et on vous dit franchement comment on peut vous aider.",
+    "inline_points": [
+      "30 minutes en visio",
+      "Avec notre équipe",
+      "Sans engagement"
+    ],
+    "shortcut_meta": "Visio",
+    "fallback_link": "Ouvrir le calendrier dans un nouvel onglet"
   }
 }

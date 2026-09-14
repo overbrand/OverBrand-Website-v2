@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { requireAdmin } from '@/lib/supabase/admin'
 import { Mail, Phone, Building2, MessageSquare, Clock } from 'lucide-react'
+import { getTranslations } from 'next-intl/server'
 import { ContactActions } from './contact-actions'
 
 type Contact = {
@@ -15,9 +16,15 @@ type Contact = {
   created_at: string
 }
 
-export default async function AdminContactsPage() {
+export default async function AdminContactsPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}) {
+  const { locale } = await params
   await requireAdmin()
   const supabase = await createClient()
+  const t = await getTranslations({ locale, namespace: 'admin' })
 
   const { data: contacts } = await supabase
     .from('contacts')
@@ -33,16 +40,16 @@ export default async function AdminContactsPage() {
       <div className="flex items-end justify-between mb-8">
         <div>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '3rem', color: 'var(--text)', lineHeight: 1 }}>
-            CONTACTS
+            {t('contacts.title')}
           </h1>
           <p className="text-sm mt-1 flex items-center gap-2" style={{ color: 'var(--text-muted)' }}>
-            {list.length} message{list.length > 1 ? 's' : ''} au total
+            {t('contacts.count', { count: list.length })}
             {unread > 0 && (
               <span
                 className="px-2 py-0.5 text-xs font-bold uppercase"
                 style={{ background: 'rgba(40,85,160,0.15)', color: 'var(--primary)', letterSpacing: '0.08em' }}
               >
-                {unread} non lu{unread > 1 ? 's' : ''}
+                {t('contacts.unread', { count: unread })}
               </span>
             )}
           </p>
@@ -52,7 +59,7 @@ export default async function AdminContactsPage() {
       {list.length === 0 ? (
         <div className="text-center py-20" style={{ color: 'var(--text-subtle)' }}>
           <MessageSquare size={36} className="mx-auto mb-3 opacity-30" />
-          <p className="text-sm">Aucun message reçu pour l&apos;instant.</p>
+          <p className="text-sm">{t('contacts.empty')}</p>
         </div>
       ) : (
         <div className="space-y-3">
@@ -105,7 +112,7 @@ export default async function AdminContactsPage() {
                     )}
                     <span className="flex items-center gap-1 text-xs ml-auto" style={{ color: 'var(--text-subtle)' }}>
                       <Clock size={10} />
-                      {new Date(c.created_at).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                      {new Date(c.created_at).toLocaleDateString(locale, { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
                     </span>
                   </div>
 

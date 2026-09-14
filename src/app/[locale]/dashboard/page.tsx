@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { FileText, FolderOpen, Clock, CheckCircle, ArrowRight, Plus } from 'lucide-react'
 import Link from 'next/link'
+import { getTranslations } from 'next-intl/server'
 
 export default async function DashboardPage({
   params,
@@ -8,6 +9,8 @@ export default async function DashboardPage({
   params: Promise<{ locale: string }>
 }) {
   const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'dashboard' })
+  const tStatus = await getTranslations({ locale, namespace: 'statuses' })
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
@@ -16,24 +19,26 @@ export default async function DashboardPage({
     supabase.from('projects').select('*').eq('user_id', user!.id).order('created_at', { ascending: false }).limit(3),
   ])
 
-  const userName = user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'Client'
+  const userName = user?.user_metadata?.full_name || user?.email?.split('@')[0] || t('default_user_name')
 
-  const STATUS: Record<string, { bg: string; color: string; label: string }> = {
-    pending:     { bg: 'rgba(245,158,11,0.1)',  color: '#f59e0b', label: 'En attente' },
-    reviewed:    { bg: 'rgba(40,85,160,0.12)',  color: 'var(--primary)', label: 'Examiné' },
-    accepted:    { bg: 'rgba(34,197,94,0.1)',   color: '#22c55e', label: 'Accepté' },
-    rejected:    { bg: 'rgba(239,68,68,0.1)',   color: '#ef4444', label: 'Refusé' },
-    not_started: { bg: 'var(--surface)',         color: 'var(--text-subtle)', label: 'Non commencé' },
-    in_progress: { bg: 'rgba(40,85,160,0.12)',  color: 'var(--primary)', label: 'En cours' },
-    review:      { bg: 'rgba(245,158,11,0.1)',  color: '#f59e0b', label: 'En révision' },
-    completed:   { bg: 'rgba(34,197,94,0.1)',   color: '#22c55e', label: 'Terminé' },
+  const QUOTE_STATUS: Record<string, { bg: string; color: string }> = {
+    pending:     { bg: 'rgba(245,158,11,0.1)',  color: '#f59e0b' },
+    reviewed:    { bg: 'rgba(40,85,160,0.12)',  color: 'var(--primary)' },
+    accepted:    { bg: 'rgba(34,197,94,0.1)',   color: '#22c55e' },
+    rejected:    { bg: 'rgba(239,68,68,0.1)',   color: '#ef4444' },
+  }
+  const PROJECT_STATUS: Record<string, { bg: string; color: string }> = {
+    not_started: { bg: 'var(--surface)',         color: 'var(--text-subtle)' },
+    in_progress: { bg: 'rgba(40,85,160,0.12)',  color: 'var(--primary)' },
+    review:      { bg: 'rgba(245,158,11,0.1)',  color: '#f59e0b' },
+    completed:   { bg: 'rgba(34,197,94,0.1)',   color: '#22c55e' },
   }
 
   const STATS = [
-    { label: 'Devis soumis',     value: quotes?.length ?? 0,                                                   icon: FileText,    color: 'var(--primary)' },
-    { label: 'Projets actifs',   value: projects?.filter((p) => p.status === 'in_progress').length ?? 0,       icon: Clock,       color: '#f59e0b' },
-    { label: 'Terminés',         value: projects?.filter((p) => p.status === 'completed').length ?? 0,         icon: CheckCircle, color: '#22c55e' },
-    { label: 'Total projets',    value: projects?.length ?? 0,                                                  icon: FolderOpen,  color: 'var(--accent)' },
+    { label: t('home.stat_quotes'),   value: quotes?.length ?? 0,                                                   icon: FileText,    color: 'var(--primary)' },
+    { label: t('home.stat_active'),   value: projects?.filter((p) => p.status === 'in_progress').length ?? 0,       icon: Clock,       color: '#f59e0b' },
+    { label: t('home.stat_completed'),   value: projects?.filter((p) => p.status === 'completed').length ?? 0,         icon: CheckCircle, color: '#22c55e' },
+    { label: t('home.stat_total'),   value: projects?.length ?? 0,                                                  icon: FolderOpen,  color: 'var(--accent)' },
   ]
 
   return (
@@ -43,16 +48,16 @@ export default async function DashboardPage({
       <div className="flex items-end justify-between pt-2">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.2em] mb-1" style={{ color: 'var(--primary)', letterSpacing: '0.18em' }}>
-            Espace client
+            {t('home.eyebrow')}
           </p>
           <h1 className="font-display leading-none" style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem, 4vw, 3.5rem)', color: 'var(--text)' }}>
-            Bonjour, {userName}
+            {t('home.greeting', { name: userName })}
           </h1>
         </div>
-        <Link href={`/${locale}/dashboard/devis`}>
+        <Link href={`/${locale}/dashboard/quotes`}>
           <button className="btn-primary text-xs px-5 py-3 flex items-center gap-2 whitespace-nowrap">
             <Plus size={14} />
-            Nouveau devis
+            {t('home.new_quote')}
           </button>
         </Link>
       </div>
@@ -89,41 +94,42 @@ export default async function DashboardPage({
             <div className="flex items-center gap-2">
               <div className="w-1 h-4" style={{ background: 'var(--primary)' }} />
               <span className="text-xs font-bold uppercase tracking-widest" style={{ color: 'var(--text)', letterSpacing: '0.12em' }}>
-                Devis récents
+                {t('home.recent_quotes')}
               </span>
             </div>
-            <Link href={`/${locale}/dashboard/devis`} className="flex items-center gap-1 text-xs font-bold uppercase tracking-widest transition-opacity hover:opacity-60" style={{ color: 'var(--primary)', fontSize: '0.65rem' }}>
-              Voir tout <ArrowRight size={11} />
+            <Link href={`/${locale}/dashboard/quotes`} className="flex items-center gap-1 text-xs font-bold uppercase tracking-widest transition-opacity hover:opacity-60" style={{ color: 'var(--primary)', fontSize: '0.65rem' }}>
+              {t('home.view_all')} <ArrowRight size={11} />
             </Link>
           </div>
 
           <div className="p-4 space-y-2">
             {quotes && quotes.length > 0 ? quotes.map((quote) => {
-              const s = STATUS[quote.status] ?? STATUS.pending
+              const statusKey = quote.status in QUOTE_STATUS ? quote.status : 'pending'
+              const s = QUOTE_STATUS[statusKey]
               return (
                 <div key={quote.id} className="flex items-center gap-3 p-3" style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}>
                   <div className="flex-1 min-w-0">
                     <div className="text-xs font-semibold truncate" style={{ color: 'var(--text)' }}>
-                      {quote.description?.slice(0, 45) || 'Devis sans description'}
+                      {quote.description?.slice(0, 45) || t('home.quote_no_description')}
                     </div>
                     <div className="text-xs mt-0.5" style={{ color: 'var(--text-subtle)' }}>
-                      {new Date(quote.created_at).toLocaleDateString('fr-FR')}
+                      {new Date(quote.created_at).toLocaleDateString(locale)}
                     </div>
                   </div>
                   <span
                     className="text-xs px-2 py-0.5 font-bold uppercase tracking-wider whitespace-nowrap flex-shrink-0"
                     style={{ background: s.bg, color: s.color, fontSize: '0.6rem', letterSpacing: '0.1em' }}
                   >
-                    {s.label}
+                    {tStatus(`quote.${statusKey}`)}
                   </span>
                 </div>
               )
             }) : (
               <div className="text-center py-10">
                 <FileText size={28} className="mx-auto mb-3" style={{ color: 'var(--border)' }} />
-                <p className="text-xs mb-4" style={{ color: 'var(--text-muted)' }}>Aucun devis soumis</p>
-                <Link href={`/${locale}/dashboard/devis`}>
-                  <button className="btn-primary text-xs px-5 py-2.5">Demander un devis</button>
+                <p className="text-xs mb-4" style={{ color: 'var(--text-muted)' }}>{t('home.no_quotes')}</p>
+                <Link href={`/${locale}/dashboard/quotes`}>
+                  <button className="btn-primary text-xs px-5 py-2.5">{t('home.request_quote')}</button>
                 </Link>
               </div>
             )}
@@ -136,20 +142,21 @@ export default async function DashboardPage({
             <div className="flex items-center gap-2">
               <div className="w-1 h-4" style={{ background: 'var(--accent)' }} />
               <span className="text-xs font-bold uppercase tracking-widest" style={{ color: 'var(--text)', letterSpacing: '0.12em' }}>
-                Mes projets
+                {t('home.my_projects')}
               </span>
             </div>
-            <Link href={`/${locale}/dashboard/projets`} className="flex items-center gap-1 text-xs font-bold uppercase tracking-widest transition-opacity hover:opacity-60" style={{ color: 'var(--primary)', fontSize: '0.65rem' }}>
-              Voir tout <ArrowRight size={11} />
+            <Link href={`/${locale}/dashboard/projects`} className="flex items-center gap-1 text-xs font-bold uppercase tracking-widest transition-opacity hover:opacity-60" style={{ color: 'var(--primary)', fontSize: '0.65rem' }}>
+              {t('home.view_all')} <ArrowRight size={11} />
             </Link>
           </div>
 
           <div className="p-4 space-y-2">
             {projects && projects.length > 0 ? projects.map((project) => {
-              const s = STATUS[project.status] ?? STATUS.not_started
+              const statusKey = project.status in PROJECT_STATUS ? project.status : 'not_started'
+              const s = PROJECT_STATUS[statusKey]
               const progress = project.progress ?? 0
               return (
-                <Link key={project.id} href={`/${locale}/dashboard/projets/${project.id}`}>
+                <Link key={project.id} href={`/${locale}/dashboard/projects/${project.id}`}>
                   <div className="p-3 transition-all hover:opacity-80" style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}>
                     <div className="flex items-center justify-between gap-2 mb-2.5">
                       <div className="text-xs font-semibold truncate" style={{ color: 'var(--text)' }}>{project.title}</div>
@@ -157,7 +164,7 @@ export default async function DashboardPage({
                         className="text-xs px-2 py-0.5 font-bold uppercase tracking-wider whitespace-nowrap flex-shrink-0"
                         style={{ background: s.bg, color: s.color, fontSize: '0.6rem', letterSpacing: '0.1em' }}
                       >
-                        {s.label}
+                        {tStatus(`project.${statusKey}`)}
                       </span>
                     </div>
                     {/* Progress bar */}
@@ -176,7 +183,7 @@ export default async function DashboardPage({
             }) : (
               <div className="text-center py-10">
                 <FolderOpen size={28} className="mx-auto mb-3" style={{ color: 'var(--border)' }} />
-                <p className="text-xs" style={{ color: 'var(--text-muted)' }}>Aucun projet en cours</p>
+                <p className="text-xs" style={{ color: 'var(--text-muted)' }}>{t('home.no_projects')}</p>
               </div>
             )}
           </div>
@@ -194,16 +201,16 @@ export default async function DashboardPage({
         />
         <div className="relative">
           <h3 className="font-display text-2xl text-white mb-1" style={{ fontFamily: 'var(--font-display)' }}>
-            Nouveau projet en tête ?
+            {t('home.cta_title')}
           </h3>
           <p className="text-xs text-white/70">
-            Soumettez une demande et recevez une réponse sous 24h.
+            {t('home.cta_text')}
           </p>
         </div>
-        <Link href={`/${locale}/dashboard/devis`} className="relative">
+        <Link href={`/${locale}/dashboard/quotes`} className="relative">
           <button className="whitespace-nowrap text-xs font-black uppercase tracking-widest px-6 py-3 flex items-center gap-2 transition-all hover:-translate-y-0.5"
             style={{ background: 'white', color: 'var(--primary)', clipPath: 'polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%)' }}>
-            Demander un devis <ArrowRight size={14} />
+            {t('home.request_quote')} <ArrowRight size={14} />
           </button>
         </Link>
       </div>

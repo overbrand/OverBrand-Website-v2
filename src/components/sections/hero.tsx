@@ -66,11 +66,6 @@ function useScramble(finalText: string, startDelay = 0) {
   return displayText
 }
 
-const MARQUEE_ITEMS = [
-  'BRANDING', 'DESIGN', 'IDENTITÉ VISUELLE', 'SITES WEB', 'SEO', 'MOTION', 'PUBLICITÉ', 'APPLICATIONS',
-  'BRANDING', 'DESIGN', 'IDENTITÉ VISUELLE', 'SITES WEB', 'SEO', 'MOTION', 'PUBLICITÉ', 'APPLICATIONS',
-]
-
 function LogoParticle({ x, y, delay }: { x: number; y: number; delay: number }) {
   return (
     <motion.div
@@ -151,13 +146,17 @@ export function HeroSection() {
   const scramble2 = useScramble(line2Raw, 0.55)
   const scramble3 = useScramble(line3Raw, 0.7)
 
+  // Rendered twice back-to-back so the marquee loops seamlessly.
+  const marqueeWords = t.raw('marquee') as string[]
+  const marqueeItems = [...marqueeWords, ...marqueeWords]
+
   const heroLogoSrc = '/logo-bg.png'
 
   return (
     <motion.section
       ref={containerRef}
       className="relative min-h-screen flex flex-col justify-between overflow-hidden"
-      style={{ background: 'var(--bg)', cursor: 'none', scale: sectionScale }}
+      style={{ background: 'var(--bg)', /* cursor: 'none' — disabled with the custom cursor */ scale: sectionScale }}
     >
       {/* Animated noise grain */}
       <motion.div
@@ -366,7 +365,7 @@ export function HeroSection() {
 
               {/* Logo */}
               <motion.div
-                className="relative w-56 h-56 cursor-none z-10"
+                className="relative w-56 h-56 z-10"
                 data-cursor-label="OverBrand"
                 style={{ marginTop: '-60px', rotateX: logoRotateX, rotateY: logoRotateY, transformStyle: 'preserve-3d' }}
                 onHoverStart={() => { setIsLogoHovered(true); spawnParticles() }}
@@ -473,7 +472,7 @@ export function HeroSection() {
       <div className="relative z-10 py-3 overflow-hidden" style={{ background: 'var(--accent-warm)', borderTop: '1px solid rgba(0,0,0,0.15)' }}>
         <div className="marquee-strip">
           <div className="inline-flex animate-marquee">
-            {MARQUEE_ITEMS.map((item, i) => (
+            {marqueeItems.map((item, i) => (
               <span key={i} className="inline-flex items-center mx-6">
                 <span className="text-xs font-bold uppercase tracking-[0.2em] text-white/90">{item}</span>
                 <span className="ml-6 text-white/30">◆</span>

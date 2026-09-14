@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ArrowLeft, Radio } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { routing } from '@/i18n/routing'
 
 const LOCALE_PREFIX = new RegExp(`^/(${routing.locales.join('|')})(?=/|$)`)
@@ -18,6 +19,7 @@ const INF_PATH =
   'C40,23 53,10 70,10 C87,10 100,23 100,40 Z'
 
 export default function NotFound() {
+  const t = useTranslations('notFound')
   const pathname = usePathname() ?? ''
   const locale = pathname.match(LOCALE_PREFIX)?.[1] ?? routing.defaultLocale
 
@@ -243,7 +245,7 @@ export default function NotFound() {
             animationDelay: '0.08s',
           }}
         >
-          SIGNAL PERDU
+          {t('title')}
         </div>
 
         {/* Description */}
@@ -257,19 +259,19 @@ export default function NotFound() {
             margin: '0 auto 36px',
           }}
         >
-          La page que vous recherchez n&apos;existe pas ou a été déplacée.
+          {t('description_1')}
           <br />
-          La boucle continue — retrouvez votre chemin.
+          {t('description_2')}
         </p>
 
         {/* CTAs */}
         <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', justifyContent: 'center' }}>
           <Link href={`/${locale}`} className="btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, textDecoration: 'none' }}>
             <ArrowLeft size={14} />
-            Retour à l&apos;accueil
+            {t('back_home')}
           </Link>
           <Link href={`/${locale}/contact`} className="btn-outline" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, textDecoration: 'none' }}>
-            Nous contacter
+            {t('contact')}
           </Link>
         </div>
 

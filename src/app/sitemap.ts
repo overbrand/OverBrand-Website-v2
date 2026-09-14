@@ -41,18 +41,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     // Commercial pages carry the highest priority after the home page.
     { path: '/services', priority: 0.9, freq: 'monthly' },
-    { path: '/projets', priority: 0.9, freq: 'weekly' },
+    { path: '/projects', priority: 0.9, freq: 'weekly' },
     { path: '/contact', priority: 0.8, freq: 'monthly' },
 
-    { path: '/a-propos', priority: 0.7, freq: 'monthly' },
-    { path: '/equipe', priority: 0.7, freq: 'monthly' },
-    { path: '/processus', priority: 0.7, freq: 'monthly' },
+    { path: '/about', priority: 0.7, freq: 'monthly' },
+    { path: '/team', priority: 0.7, freq: 'monthly' },
+    { path: '/process', priority: 0.7, freq: 'monthly' },
     { path: '/insights', priority: 0.7, freq: 'weekly' },
-    { path: '/carrieres', priority: 0.6, freq: 'weekly' },
+    { path: '/careers', priority: 0.6, freq: 'weekly' },
 
-    { path: '/legal/mentions-legales', priority: 0.3, freq: 'yearly' },
-    { path: '/legal/cgv', priority: 0.3, freq: 'yearly' },
-    { path: '/legal/confidentialite', priority: 0.3, freq: 'yearly' },
+    { path: '/legal/legal-notice', priority: 0.3, freq: 'yearly' },
+    { path: '/legal/terms', priority: 0.3, freq: 'yearly' },
+    { path: '/legal/privacy', priority: 0.3, freq: 'yearly' },
 
     // One landing page per service — the main organic entry points.
     ...SERVICE_SLUGS.map((slug): Route => ({
@@ -63,7 +63,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     // Curated case studies.
     ...CASE_SLUGS.map((slug): Route => ({
-      path: `/projets/${slug}`,
+      path: `/projects/${slug}`,
       priority: 0.8,
       freq: 'monthly',
     })),
@@ -84,7 +84,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const p of (data ?? []) as ProjectRow[]) {
       if (curated.has(p.id)) continue
       routes.push({
-        path: `/projets/${p.id}`,
+        path: `/projects/${p.id}`,
         priority: 0.7,
         freq: 'monthly',
         lastModified: p.updated_at ? new Date(p.updated_at) : undefined,

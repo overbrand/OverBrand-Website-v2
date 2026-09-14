@@ -1,4 +1,5 @@
 import { Bebas_Neue, Montserrat } from 'next/font/google'
+import { getLocale } from 'next-intl/server'
 import { ThemeProvider } from '@/components/theme/theme-provider'
 
 const bebasNeue = Bebas_Neue({
@@ -13,10 +14,14 @@ const montserrat = Montserrat({
   weight: ['300', '400', '500', '600', '700', '800', '900'],
 })
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Resolved from the [locale] segment by next-intl; falls back to the default
+  // locale outside it (e.g. the root not-found).
+  const locale = await getLocale()
+
   return (
-    // suppressHydrationWarning handles lang="fr|en" and class="dark" mismatches
-    <html suppressHydrationWarning>
+    // suppressHydrationWarning handles the class="dark" mismatch from next-themes
+    <html lang={locale} suppressHydrationWarning>
       <head>
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#2855a0" />

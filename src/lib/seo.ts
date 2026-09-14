@@ -71,11 +71,12 @@ export const ORG = {
       id: 'yaounde',
       name: 'OverBrand — Yaoundé',
       hq: false,
-      street: 'Quartier Bastos, Rue 1.839',
+      street: 'Mimboman Carrefour Onembele',
       postalBox: null,
       city: 'Yaoundé',
       region: 'Centre',
       country: 'CM',
+      // TODO: still Bastos (the previous address), not Mimboman — replace.
       // Approximate centroid of Bastos, Yaoundé — see note above.
       lat: 3.8944,
       lng: 11.5165,

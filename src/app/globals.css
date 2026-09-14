@@ -379,12 +379,24 @@ body {
   white-space: nowrap;
 }
 
-/* ===== HIDE NATIVE CURSOR sitewide (custom cursor handles it) ===== */
+/* ===== HIDE NATIVE CURSOR sitewide (custom cursor handles it) =====
+   Disabled together with <MagneticCursor /> in [locale]/layout.tsx: the
+   custom cursor hurt usability. Uncomment both to bring it back.
 html, body, * {
   cursor: none !important;
 }
 a, button, [role="button"] {
   cursor: none !important;
+}
+*/
+
+/* ===== Cal.com booking embed =====
+   The site sets `color-scheme: dark` on <html> (next-themes) while Cal's
+   booking page declares none. Browsers paint an opaque white backdrop behind
+   an iframe whose color-scheme differs from its document's, which showed as a
+   white band around the calendar. Matching it keeps the iframe transparent. */
+iframe.cal-embed {
+  color-scheme: light;
 }
 
 /* ===== HIDE SCROLLBAR on horizontal scroll tracks ===== */

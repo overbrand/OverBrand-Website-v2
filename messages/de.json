@@ -10,7 +10,10 @@
     "careers": "Karriere",
     "login": "Anmelden",
     "dashboard": "Mein Bereich",
-    "quote": "Kostenloses Angebot"
+    "quote": "Kostenloses Angebot",
+    "open_menu": "Menü öffnen",
+    "close_menu": "Menü schließen",
+    "logo_alt": "OverBrand-Logo"
   },
   "hero": {
     "badge": "Kreative Digitalagentur",
@@ -26,7 +29,17 @@
     "stat_years": "Jahre Erfahrung",
     "stat_services": "Leistungen",
     "badge_premium": "Premium-Design",
-    "badge_custom": "100 % maßgeschneidert"
+    "badge_custom": "100 % maßgeschneidert",
+    "marquee": [
+      "BRANDING",
+      "DESIGN",
+      "VISUELLE IDENTITÄT",
+      "WEBSITES",
+      "SEO",
+      "MOTION",
+      "WERBUNG",
+      "ANWENDUNGEN"
+    ]
   },
   "services": {
     "eyebrow": "Was wir tun",
@@ -64,7 +77,8 @@
         "title": "Content-Produktion",
         "description": "Visuals, Grafiken und Motion Design für wirkungsvolle Kommunikation."
       }
-    }
+    },
+    "schema_name": "Unsere Leistungen"
   },
   "projects": {
     "eyebrow": "Unsere Arbeit",
@@ -74,7 +88,9 @@
     "view_all": "Alle Projekte ansehen",
     "view_project": "Projekt ansehen",
     "cta_text": "Bereit für Ihr nächstes Projekt?",
-    "cta_button": "Jetzt starten"
+    "cta_button": "Jetzt starten",
+    "video_badge": "Video",
+    "video_badge_short": "VID"
   },
   "about": {
     "eyebrow": "Wer wir sind",
@@ -96,7 +112,40 @@
     "value_reliability_title": "Verlässlichkeit",
     "value_reliability_desc": "Robuste, sichere und langfristig wartbare Lösungen.",
     "value_performance_title": "Leistung",
-    "value_performance_desc": "Messbare Ergebnisse und ein optimaler Return on Investment."
+    "value_performance_desc": "Messbare Ergebnisse und ein optimaler Return on Investment.",
+    "timeline_eyebrow": "Unsere Geschichte",
+    "timeline": {
+      "2019": {
+        "label": "Gründung",
+        "desc": "Die Agentur entsteht — erste Identität, erste Kunden, erste Ambitionen.",
+        "stat": "3 Kunden"
+      },
+      "2020": {
+        "label": "Erste Projekte",
+        "desc": "Branding, Websites und ein Ruf, der Projekt für Projekt wächst.",
+        "stat": "10 Projekte"
+      },
+      "2021": {
+        "label": "Expansion",
+        "desc": "Das Team verdreifacht sich. Erste internationale Kunden. Das Studio wächst.",
+        "stat": "3× Team"
+      },
+      "2022": {
+        "label": "Digital 360°",
+        "desc": "Start von SEO & Ads. OverBrand wird zur Full-Service-Agentur von A bis Z.",
+        "stat": "7 Leistungen"
+      },
+      "2023": {
+        "label": "Anwendungen",
+        "desc": "Mobile Entwicklung & individuelle Software. Technologie wird Teil der kreativen DNA.",
+        "stat": "20+ Apps"
+      },
+      "2024": {
+        "label": "OverBrand Pro",
+        "desc": "Über 50 Projekte umgesetzt, Kunden-Dashboard gestartet. Neue Ära, gleicher kreativer Anspruch.",
+        "stat": "50+ Projekte"
+      }
+    }
   },
   "stats": {
     "eyebrow": "In Zahlen",
@@ -239,7 +288,11 @@
     "hq_title": "Hauptsitz",
     "hq_address": "Akwa, Douala",
     "hq_country": "Kamerun",
-    "contact_title": "Kontakt"
+    "contact_title": "Kontakt",
+    "phone_regions": {
+      "CM": "Kamerun",
+      "CH": "Europa"
+    }
   },
   "auth": {
     "back": "Zurück zur Website",
@@ -273,7 +326,12 @@
     "go_to_login": "Zur Anmeldung",
     "or_continue_with": "Oder fortfahren mit",
     "google_button": "Mit Google fortfahren",
-    "google_loading": "Weiterleitung …"
+    "google_loading": "Weiterleitung …",
+    "error_invalid_credentials": "E-Mail-Adresse oder Passwort ist falsch.",
+    "error_email_not_confirmed": "Bitte bestätigen Sie Ihre E-Mail-Adresse, bevor Sie sich anmelden.",
+    "error_user_already_exists": "Mit dieser E-Mail-Adresse existiert bereits ein Konto.",
+    "error_weak_password": "Das Passwort ist zu schwach.",
+    "error_rate_limit": "Zu viele Versuche. Bitte versuchen Sie es in Kürze erneut."
   },
   "contact": {
     "eyebrow": "Kontakt",
@@ -297,11 +355,31 @@
     "send_another": "Weitere Nachricht senden",
     "error_required": "Dieses Feld ist erforderlich",
     "error_email": "Ungültige E-Mail-Adresse",
-    "error_send": "Es ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut."
+    "error_send": "Es ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.",
+    "info_email": "E-Mail",
+    "budgets": [
+      "< 1.000 €",
+      "1.000 – 3.000 €",
+      "3.000 – 8.000 €",
+      "8.000 – 20.000 €",
+      "> 20.000 €"
+    ]
   },
   "metadata": {
     "title": "OverBrand — Kreative Digitalagentur",
-    "description": "OverBrand ist Ihr digitaler Partner für Websites, mobile Anwendungen, Branding, SEO und Online-Werbung."
+    "description": "OverBrand ist Ihr digitaler Partner für Websites, mobile Anwendungen, Branding, SEO und Online-Werbung.",
+    "keywords": [
+      "Digitalagentur",
+      "Webseitenerstellung",
+      "mobile App",
+      "Branding",
+      "SEO",
+      "Online-Werbung",
+      "Webagentur Kamerun",
+      "visuelle Identität",
+      "Grafikdesign",
+      "digitale Transformation"
+    ]
   },
   "servicesPage": {
     "meta_title": "Leistungen — Websites, Anwendungen, SEO & Branding",
@@ -368,7 +446,12 @@
     "related_link": "Entdecken →",
     "bottom_title": "SPRECHEN WIR.",
     "bottom_lead": "Bereit für <service>{name}</service>?",
-    "bottom_button": "Kostenloses Angebot anfragen"
+    "bottom_button": "Kostenloses Angebot anfragen",
+    "meta_title": "{title} — Douala & Yaoundé",
+    "tier_launch_name": "START",
+    "tier_signature_name": "SIGNATURE",
+    "tier_signature_price": "3.500 €",
+    "tier_enterprise_name": "ENTERPRISE"
   },
   "projectsHub": {
     "meta_title": "Projekte — Produkte im Einsatz",
@@ -422,7 +505,14 @@
     "visual": "Abbildung",
     "similar_body": "Sprechen wir über Ihr Projekt und wie wir Sie unterstützen können.",
     "breadcrumb_home": "Startseite",
-    "breadcrumb_projects": "Projekte"
+    "breadcrumb_projects": "Projekte",
+    "label_tags": "Tags",
+    "gallery_enlarge": "Vergrößern",
+    "gallery_image": "Bild {n}",
+    "gallery_close": "Schließen",
+    "gallery_prev": "Vorheriges Bild",
+    "gallery_next": "Nächstes Bild",
+    "gallery_goto": "Bild {n} anzeigen"
   },
   "caseStudy": {
     "chapter": "Kapitel",
@@ -455,7 +545,7 @@
   },
   "aboutPage": {
     "meta_title": "Über uns — Digitalagentur in Douala & Yaoundé",
-    "meta_description": "OverBrand ist eine kamerunische Digitalagentur, gegründet 2019, mit Sitz in Douala (Akwa) und Yaoundé (Bastos). Ein Team von 12 Personen für ambitionierte Marken.",
+    "meta_description": "OverBrand ist eine kamerunische Digitalagentur, gegründet 2019, mit Sitz in Douala (Akwa) und Yaoundé (Mimboman). Ein Team von 12 Personen für ambitionierte Marken.",
     "eyebrow": "Über uns — seit 2019",
     "title_1": "Eine Agentur",
     "title_2": "für die neue",
@@ -549,7 +639,9 @@
     "team_link": "Das Team kennenlernen",
     "cta_title_1": "Lernen wir uns ",
     "cta_title_2": "kennen",
-    "cta_button": "Termin vereinbaren"
+    "cta_button": "Termin vereinbaren",
+    "quote_open": "„",
+    "quote_close": "“"
   },
   "teamPage": {
     "meta_title": "Team — Die Mitgründer von OverBrand",
@@ -565,7 +657,31 @@
     "default_role": "Gründer",
     "hiring_title": "WIR STELLEN EIN.",
     "hiring_lead": "Senior React Developer · Brand Designer · Growth Lead — heute drei offene Stellen.",
-    "hiring_button": "Alle Stellen ansehen"
+    "hiring_button": "Alle Stellen ansehen",
+    "full_team_title": "Das gesamte Team.",
+    "founder_tag": "Mitgründer",
+    "social_website": "Website",
+    "fallback_members": {
+      "cedric-tefoye": {
+        "role": "Gründer & CEO"
+      },
+      "brice-banfack": {
+        "role": "Vizepräsident",
+        "bio": "Vizepräsident von Cœurs Braves und Senior Azure Cloud Engineer. Sichere Cloud-Architektur für regulierte Umgebungen — Identität, Netzwerke und Governance."
+      },
+      "yvan-kana": {
+        "role": "Technischer Direktor",
+        "bio": "Softwareingenieur mit Leidenschaft für innovative Lösungen."
+      },
+      "franck-djoya": {
+        "role": "Leitung Marketing",
+        "bio": "Spezialisiert auf digitales Marketing, mit mehr als 8 Jahren Erfahrung."
+      },
+      "yannick-noussi": {
+        "role": "Leitung Operations",
+        "bio": "Spezialisiert auf Eventmanagement und Kundenerlebnis."
+      }
+    }
   },
   "careersPage": {
     "meta_title": "Karriere — Bei OverBrand in Douala einsteigen",
@@ -680,7 +796,7 @@
   },
   "contactPage": {
     "meta_title": "Kontakt — Digitalagentur Douala & Yaoundé",
-    "meta_description": "Sprechen wir über Ihr Projekt. Büros in Douala (Boulevard de la Liberté, Akwa) und Yaoundé (Bastos). Antwort innerhalb von 24 Werkstunden — +237 652 761 931.",
+    "meta_description": "Sprechen wir über Ihr Projekt. Büros in Douala (Boulevard de la Liberté, Akwa) und Yaoundé (Mimboman Carrefour Onembele). Antwort innerhalb von 24 Werkstunden — +237 652 761 931.",
     "eyebrow": "Kontakt — Antwort in 24 Std.",
     "title_1": "Starten wir",
     "title_2": "etwas",
@@ -702,13 +818,19 @@
     "offices_title": "Studios.",
     "office_douala_address": "Boulevard de la Liberté, Akwa — Postfach 1541",
     "office_douala_hours": "Mo–Fr · 08:00 — 18:00",
-    "office_yaounde_address": "Viertel Bastos, Rue 1.839",
+    "office_yaounde_address": "Mimboman Carrefour Onembele",
     "office_yaounde_hours": "Nach Vereinbarung — technischer Betrieb",
     "country": "Kamerun",
     "metric_response_time": "Durchschnittliche Antwortzeit",
     "metric_response_rate": "Antwortquote",
     "metric_free_consult": "Kostenlose Beratung",
-    "metric_detailed_quote": "Detailliertes Angebot"
+    "metric_detailed_quote": "Detailliertes Angebot",
+    "shortcut_email": "E-Mail",
+    "phone_regions": {
+      "CM": "Kamerun",
+      "CH": "Europa"
+    },
+    "hq_badge": "Zentrale"
   },
   "insightsPage": {
     "meta_title": "Insights — Essays, Analysen, Inspiration",
@@ -730,7 +852,9 @@
     "newsletter_eyebrow": "Wochenarchiv",
     "newsletter_title_1": "Der Newsletter, der Ihnen",
     "newsletter_highlight": "30 Minuten",
-    "newsletter_title_2": "pro Woche spart."
+    "newsletter_title_2": "pro Woche spart.",
+    "read_essay": "Essay lesen",
+    "read_time": "{minutes} Min."
   },
   "contactForm": {
     "budget_label": "Geschätztes Budget",
@@ -769,6 +893,592 @@
       "Markenidentität",
       "SEO-Strategie",
       "Sonstiges"
-    ]
+    ],
+    "budgets": [
+      "< 2.000 €",
+      "2.000 — 5.000 €",
+      "5.000 — 15.000 €",
+      "15.000 — 50.000 €",
+      "> 50.000 €"
+    ],
+    "error_gdpr": "Bitte stimmen Sie der Verarbeitung Ihrer Daten zu (DSGVO).",
+    "error_missing_fields": "Bitte geben Sie Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht an.",
+    "error_server": "Beim Senden ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.",
+    "error_network": "Netzwerkfehler.",
+    "email_project_types": "Projektart: {types}",
+    "email_deadline": "Gewünschter Termin: {deadline}"
+  },
+  "admin": {
+    "common": {
+      "cancel": "Abbrechen",
+      "save": "Speichern",
+      "delete": "Löschen",
+      "edit": "Bearbeiten",
+      "hide": "Ausblenden",
+      "show": "Einblenden",
+      "back": "Zurück",
+      "preview": "Vorschau",
+      "framing": "Bildausschnitt"
+    },
+    "positions": {
+      "topLeft": "Oben links",
+      "topCenter": "Oben mittig",
+      "topRight": "Oben rechts",
+      "centerLeft": "Mitte links",
+      "center": "Mitte",
+      "centerRight": "Mitte rechts",
+      "bottomLeft": "Unten links",
+      "bottomCenter": "Unten mittig",
+      "bottomRight": "Unten rechts"
+    },
+    "quoteStatus": {
+      "pending": "Ausstehend",
+      "reviewed": "Geprüft",
+      "accepted": "Angenommen",
+      "rejected": "Abgelehnt"
+    },
+    "projectStatus": {
+      "not_started": "Nicht begonnen",
+      "in_progress": "In Bearbeitung",
+      "review": "In Prüfung",
+      "completed": "Abgeschlossen"
+    },
+    "sidebar": {
+      "badge": "Admin",
+      "section": "Verwaltung",
+      "nav": {
+        "overview": "Übersicht",
+        "showcase": "Schaufenster",
+        "team": "Team",
+        "quotes": "Angebote",
+        "projects": "Projekte",
+        "users": "Benutzer",
+        "contacts": "Kontakte"
+      },
+      "backToSite": "Zurück zur Website",
+      "clientArea": "Kundenbereich",
+      "theme": "Design",
+      "logout": "Abmelden"
+    },
+    "logoutButton": "Abmelden",
+    "dashboard": {
+      "title": "ÜBERSICHT",
+      "subtitle": "OverBrand-Admin-Dashboard",
+      "stats": {
+        "totalQuotes": "Angebote gesamt",
+        "pendingQuotes": "Ausstehende Angebote",
+        "activeProjects": "Aktive Projekte",
+        "users": "Benutzer"
+      },
+      "recentQuotes": "Neueste Angebote",
+      "recentProjects": "Neueste Projekte",
+      "viewAll": "Alle anzeigen →",
+      "noDescription": "Ohne Beschreibung",
+      "noQuotes": "Keine Angebote",
+      "noProjects": "Keine Projekte"
+    },
+    "projects": {
+      "title": "PROJEKTE",
+      "count": "{count, plural, one {# Projekt} other {# Projekte}} insgesamt",
+      "progress": "Fortschritt",
+      "deadline": "Frist: {date}",
+      "empty": "Noch keine Projekte erstellt"
+    },
+    "projectDetail": {
+      "notFound": "Projekt nicht gefunden.",
+      "backToProjects": "Zurück zu den Projekten",
+      "title": "PROJEKT BEARBEITEN",
+      "info": "Informationen",
+      "fieldTitle": "Titel",
+      "fieldDescription": "Beschreibung",
+      "fieldStatus": "Status",
+      "fieldProgress": "Fortschritt — {progress}%",
+      "fieldStartDate": "Startdatum",
+      "fieldDeadline": "Frist",
+      "saved": "Gespeichert",
+      "saving": "Wird gespeichert...",
+      "addUpdate": "Update hinzufügen",
+      "updateTitlePlaceholder": "Titel des Updates",
+      "updateDescriptionPlaceholder": "Beschreibung (optional)",
+      "publish": "Veröffentlichen",
+      "noUpdates": "Noch keine Updates veröffentlicht"
+    },
+    "quotes": {
+      "title": "ANGEBOTE",
+      "count": "{count, plural, one {# Anfrage} other {# Anfragen}} insgesamt",
+      "columns": {
+        "date": "Datum",
+        "description": "Beschreibung",
+        "services": "Leistungen",
+        "budget": "Budget",
+        "status": "Status"
+      },
+      "empty": "Keine Angebotsanfragen erhalten"
+    },
+    "users": {
+      "title": "BENUTZER",
+      "count": "{count, plural, one {# registriertes Konto} other {# registrierte Konten}}",
+      "columns": {
+        "user": "Benutzer",
+        "role": "Rolle",
+        "registeredAt": "Registriert am",
+        "id": "ID"
+      },
+      "roles": {
+        "admin": "Admin",
+        "client": "Kunde"
+      },
+      "empty": "Keine Benutzer gefunden",
+      "promoteTitle": "Benutzer zum Admin machen",
+      "promoteHint": "Führen Sie im SQL Editor von Supabase Folgendes aus:",
+      "uuidPlaceholder": "UUID-HIER"
+    },
+    "contacts": {
+      "title": "KONTAKTE",
+      "count": "{count, plural, one {# Nachricht} other {# Nachrichten}} insgesamt",
+      "unread": "{count, plural, one {# ungelesen} other {# ungelesen}}",
+      "empty": "Bisher sind keine Nachrichten eingegangen.",
+      "reply": "Antworten",
+      "markUnread": "Als ungelesen markieren",
+      "markRead": "Als gelesen markieren",
+      "confirmDelete": "Diese Nachricht löschen?",
+      "replySubject": "Re: OverBrand - Ihre Nachricht",
+      "replyBody": "Guten Tag {name},"
+    },
+    "team": {
+      "title": "TEAM",
+      "subtitle": "Auf der Seite /team angezeigte Mitglieder",
+      "addMember": "Mitglied hinzufügen",
+      "newMember": "Neues Mitglied",
+      "photo": "Foto",
+      "optional": "(optional)",
+      "uploadPhoto": "Foto hochladen",
+      "name": "Name *",
+      "role": "Rolle *",
+      "rolePlaceholder": "Creative Director, Lead Dev…",
+      "tag": "Tag / Badge",
+      "tagPlaceholder": "Gründer, Tech, Design…",
+      "bio": "Bio",
+      "linkedin": "LinkedIn-URL",
+      "twitter": "X-/Twitter-URL",
+      "website": "Website-URL",
+      "submitAdd": "Mitglied hinzufügen",
+      "editTitle": "Bearbeiten — {name}",
+      "change": "Ändern",
+      "removePhoto": "Entfernen",
+      "empty": "Keine Mitglieder — klicken Sie auf „Mitglied hinzufügen“."
+    },
+    "showcase": {
+      "title": "SCHAUFENSTER",
+      "subtitle": "Auf der Startseite angezeigte Projekte",
+      "add": "Hinzufügen",
+      "formTitleAdd": "PROJEKT HINZUFÜGEN",
+      "formTitleEdit": "PROJEKT BEARBEITEN",
+      "mainInfo": "Hauptinformationen",
+      "fieldTitle": "Titel *",
+      "fieldCategory": "Kategorie *",
+      "categoryPlaceholder": "Branding, Website…",
+      "shortDescription": "Kurzbeschreibung",
+      "longDescription": "Ausführliche Beschreibung",
+      "longDescriptionHint": "(Detailseite)",
+      "client": "Kunde",
+      "clientPlaceholder": "Name des Kunden",
+      "year": "Jahr",
+      "projectUrl": "Projekt-URL",
+      "projectUrlHint": "(externer Link)",
+      "video": "Video",
+      "videoHint": "(YouTube, Vimeo oder .mp4)",
+      "tags": "Tags",
+      "tagsHint": "(durch Kommas getrennt)",
+      "size": "Größe",
+      "sizes": {
+        "large": "Groß (2 Spalten)",
+        "medium": "Mittel",
+        "small": "Klein"
+      },
+      "sizeShort": {
+        "large": "groß",
+        "medium": "mittel",
+        "small": "klein"
+      },
+      "accentColor": "Akzentfarbe",
+      "visuals": "Bildmaterial",
+      "mainImage": "Hauptbild",
+      "mainImageHint": "(ersetzt den Farbverlauf)",
+      "clickToUpload": "Klicken Sie, um ein Bild hochzuladen",
+      "additionalImages": "Weitere Bilder",
+      "additionalImagesHint": "(Galerie der Detailseite)",
+      "additionalImageAlt": "Weiteres Bild {index}",
+      "addImages": "Bilder hinzufügen (Mehrfachauswahl möglich)",
+      "gradient": "Hintergrundverlauf",
+      "gradientHint": "(wird ohne Bild angezeigt)",
+      "videoColumnMissing": "⚠ Die Spalte „video_url“ existiert noch nicht in der Datenbank. Das Projekt wurde ohne das Video gespeichert. Fügen Sie die Spalte in Supabase hinzu, um diese Funktion zu aktivieren.",
+      "errorPrefix": "Fehler: {error}",
+      "genericError": "Ein Fehler ist aufgetreten",
+      "saveChanges": "Änderungen speichern",
+      "addProject": "Projekt hinzufügen",
+      "badgeImage": "Bild",
+      "badgeGradient": "Verlauf",
+      "badgeVideo": "Video",
+      "editProject": "Projekt bearbeiten",
+      "editShort": "Bearbeiten",
+      "confirmDelete": "Dieses Projekt löschen?",
+      "empty": "Keine Schaufenster-Projekte — klicken Sie auf Hinzufügen."
+    }
+  },
+  "dashboard": {
+    "default_user_name": "Kunde",
+    "sidebar": {
+      "dashboard": "Übersicht",
+      "quotes": "Angebotsanfrage",
+      "projects": "Meine Projekte",
+      "profile": "Mein Profil",
+      "navigation": "Navigation",
+      "back_to_site": "Zurück zur Website",
+      "admin_panel": "Admin-Bereich",
+      "theme": "Design",
+      "logout": "Abmelden"
+    },
+    "home": {
+      "eyebrow": "Kundenbereich",
+      "greeting": "Hallo, {name}",
+      "new_quote": "Neues Angebot",
+      "stat_quotes": "Eingereichte Anfragen",
+      "stat_active": "Aktive Projekte",
+      "stat_completed": "Abgeschlossen",
+      "stat_total": "Projekte gesamt",
+      "recent_quotes": "Aktuelle Anfragen",
+      "view_all": "Alle anzeigen",
+      "quote_no_description": "Anfrage ohne Beschreibung",
+      "no_quotes": "Keine Anfragen eingereicht",
+      "request_quote": "Angebot anfordern",
+      "my_projects": "Meine Projekte",
+      "no_projects": "Keine laufenden Projekte",
+      "cta_title": "Haben Sie ein neues Projekt im Kopf?",
+      "cta_text": "Senden Sie eine Anfrage und erhalten Sie innerhalb von 24 Stunden eine Antwort."
+    },
+    "projects": {
+      "title": "Meine Projekte",
+      "subtitle": "Verfolgen Sie den Fortschritt all Ihrer Projekte in Echtzeit.",
+      "progress": "Fortschritt",
+      "delivery": "Lieferung: {date}",
+      "details": "Details",
+      "empty_title": "Noch keine Projekte",
+      "empty_text": "Ihre Projekte erscheinen hier, sobald ein Angebot angenommen wurde.",
+      "request_quote": "Angebot anfordern"
+    },
+    "project_detail": {
+      "back": "Alle Projekte",
+      "overall_progress": "Gesamtfortschritt",
+      "start_date": "Startdatum",
+      "delivery_date": "Lieferdatum",
+      "updates_title": "Verlauf der Aktualisierungen",
+      "no_updates": "Noch keine Aktualisierungen. Sie erscheinen hier, sobald das Projekt voranschreitet."
+    },
+    "profile": {
+      "title": "Mein Profil",
+      "subtitle": "Verwalten Sie Ihre persönlichen Daten.",
+      "full_name": "Vollständiger Name",
+      "company": "Unternehmen",
+      "email": "E-Mail",
+      "email_readonly": "Die E-Mail-Adresse kann nicht geändert werden.",
+      "phone": "Telefon",
+      "saving": "Wird gespeichert …",
+      "saved": "Gespeichert!",
+      "save": "Speichern"
+    },
+    "quotes": {
+      "error_no_service": "Bitte wählen Sie mindestens eine Leistung aus.",
+      "error_not_logged_in": "Nicht angemeldet.",
+      "error_prefix": "Fehler: {message}",
+      "success_title": "Anfrage erfolgreich gesendet!",
+      "success_text": "Wir haben Ihre Anfrage erhalten. Unser Team wird Sie innerhalb von <strong>24 Stunden</strong> kontaktieren, um Ihr Projekt zu besprechen.",
+      "dashboard_button": "Übersicht",
+      "new_quote": "Neue Anfrage",
+      "back": "Zurück",
+      "title": "Angebotsanfrage",
+      "subtitle": "Beschreiben Sie Ihr Projekt, und wir erstellen Ihnen innerhalb von 24 Stunden ein individuelles Angebot.",
+      "step1_title": "Wählen Sie Ihre Leistungen",
+      "step1_subtitle": "Wählen Sie eine oder mehrere Leistungen aus",
+      "step2_title": "Beschreiben Sie Ihr Projekt",
+      "step2_subtitle": "Mehr Details = ein genaueres Angebot",
+      "description_label": "Projektbeschreibung *",
+      "description_placeholder": "Beschreiben Sie Ihr Projekt, Ihre Ziele, Ihre Zielgruppe, Ihre Designvorlieben …",
+      "budget_label": "Geschätztes Budget",
+      "budget_placeholder": "Budget auswählen",
+      "budget_tbd": "Gemeinsam festzulegen",
+      "deadline_label": "Gewünschter Termin",
+      "submitting": "Wird gesendet …",
+      "submit": "Angebotsanfrage absenden"
+    }
+  },
+  "statuses": {
+    "project": {
+      "not_started": "Nicht begonnen",
+      "in_progress": "In Bearbeitung",
+      "review": "In Prüfung",
+      "completed": "Abgeschlossen"
+    },
+    "quote": {
+      "pending": "Ausstehend",
+      "reviewed": "Geprüft",
+      "accepted": "Angenommen",
+      "rejected": "Abgelehnt"
+    }
+  },
+  "processPage": {
+    "meta_title": "Prozess — Eine klare, messbare Methode",
+    "meta_description": "Die 6 Schritte von OverBrand, um eine Idee in voller Transparenz in ein digitales Produkt zu verwandeln: Konzeption, Design, Entwicklung, Tests, Livegang, Betreuung.",
+    "eyebrow": "Prozess — 6 Schritte",
+    "hero_title_1": "Eine klare,",
+    "hero_title_2": "messbare",
+    "hero_title_3": "Methode",
+    "hero_lead": "Jeder Schritt hat seine Ergebnisse, seine Termine, seinen Preis. Keine Blackbox, keine Überraschungen in letzter Minute. So arbeiten wir.",
+    "manifesto_1": "Keine Blackbox. Keine Überraschungen.",
+    "manifesto_2": "Jeder Schritt hat seine Ergebnisse, seine Termine, seinen Preis.",
+    "steps_long": [
+      "Wir starten nie ins Blaue. Zuerst hören wir zu. Ein erstes Gespräch von 30 bis 60 Minuten, um Ihren Kontext, Ihre Ziele und Ihre Rahmenbedingungen zu verstehen. Wir sprechen offen über das Budget, prüfen die technische Machbarkeit und identifizieren die Risiken. Am Ende erhalten Sie ein schriftliches Briefing und eine erste Kostenschätzung — ganz gleich, ob Sie mit uns weitermachen oder nicht.",
+      "Ein klares Dokument, das als moralischer Vertrag dient. Detaillierter Leistungsumfang, Phasen, Meilensteine, transparente Preise, Zeitplan. Keine versteckten Überraschungen, keine unerwarteten Kosten auf halber Strecke. Sie wissen genau, was Sie kaufen, wann und zu welchem Preis.",
+      "Wir gestalten mit Ihnen, nicht für Sie. Ein Workshop zur visuellen Ausrichtung, ein gemeinsam abgestimmtes Moodboard, gemeinsam entwickelte Wireframes. HD-Entwürfe in Figma mit Lesezugriff für Ihr Team. Ein klickbarer, interaktiver Prototyp. Zwei Korrekturschleifen inklusive — Meinungsverschiedenheiten klären wir mit Argumenten, nicht aus Höflichkeit.",
+      "Robuster, dokumentierter, wartbarer Code. Ein Tech-Stack, der 3 bis 5 Jahre hält, nicht 6 Monate. Kontinuierliche Deployments in Preview-Umgebungen. Systematische interne Code-Reviews. Automatisierte Tests für kritische Nutzerpfade. Sie haben in Echtzeit Zugriff auf die Previews und auf unsere Commits.",
+      "Wir liefern nichts aus, was wir nicht selbst nutzen würden. Gründliche QA in 5 Browsern, Performance-Audit (Core Web Vitals), umfassendes SEO-Audit, Barrierefreiheits-Audit nach WCAG 2.2, Lasttests, wo sinnvoll. Sie erhalten einen schriftlichen Bericht, bevor irgendetwas live geht.",
+      "Auch nach der Übergabe bleiben wir an Ihrer Seite. Livegang, Schulung Ihrer Teams (2 Stunden pro Schulung), individuelle Video-Dokumentation, 30 Tage Support inklusive. Optionaler monatlicher Wartungsvertrag ab 49 €/Monat."
+    ],
+    "step_meta": "Ergebnis: schriftliches Dokument · Dauer: je nach Umfang",
+    "pricing_title_1": "Und was",
+    "pricing_title_2": "kostet das",
+    "tiers": [
+      {
+        "name": "STARTER",
+        "price": "800 €",
+        "desc": "2–4 Wochen · Website mit 5 Seiten"
+      },
+      {
+        "name": "SIGNATURE",
+        "price": "3.500 €",
+        "desc": "5–10 Wochen · maßgeschneidert, CMS, SEO"
+      },
+      {
+        "name": "ENTERPRISE",
+        "price": "Auf Anfrage",
+        "desc": "10+ Wochen · Apps, Integrationen"
+      }
+    ],
+    "question_mark": "?",
+    "cta_title_1": "Bereit für",
+    "cta_title_2": "Ihr",
+    "cta_highlight": "kostenloses Erstgespräch",
+    "cta_button": "Termin buchen"
+  },
+  "newsletter": {
+    "placeholder": "adresse@email.com",
+    "email_label": "E-Mail-Adresse",
+    "submit": "Abonnieren",
+    "thanks": "Danke",
+    "done": "Anmeldung gespeichert",
+    "frequency": "Eine Ausgabe pro Woche"
+  },
+  "legal": {
+    "last_updated": "Zuletzt aktualisiert: März 2025"
+  },
+  "legalNotice": {
+    "meta_title": "Impressum",
+    "meta_description": "Impressum von OverBrand – kreative Digitalagentur. Informationen zum Herausgeber, zum Hosting-Anbieter und zu den Nutzungsbedingungen der Website.",
+    "title": "IMPRESSUM",
+    "publisher": {
+      "title": "1. Herausgeber der Website",
+      "intro": "Die Website <strong>overbrand.net</strong> wird von OverBrand, einer kreativen Digitalagentur, herausgegeben.",
+      "name_label": "Firmenname:",
+      "hq_label": "Sitz:",
+      "hq_value": "Douala, Kamerun",
+      "email_label": "E-Mail:",
+      "phone_label": "Telefon:",
+      "phone_value": "{cameroon} (Kamerun) · {europe} (Europa)"
+    },
+    "director": {
+      "title": "2. Verantwortlich für den Inhalt",
+      "body": "Verantwortlich für den Inhalt ist der gesetzliche Vertreter von OverBrand."
+    },
+    "hosting": {
+      "title": "3. Hosting",
+      "body": "Diese Website wird gehostet von <strong>Vercel Inc.</strong>, 340 Pine Street, Suite 900, San Francisco, CA 94104, USA."
+    },
+    "ip": {
+      "title": "4. Geistiges Eigentum",
+      "body": "Sämtliche Inhalte dieser Website (Texte, Bilder, Grafiken, Logo, Icons, Töne, Software) sind ausschließliches Eigentum von OverBrand oder seinen Partnern. Jede Vervielfältigung, Verbreitung, Änderung, Bearbeitung, Weiterübertragung oder Veröffentlichung, auch auszugsweise, ist ohne schriftliche Zustimmung von OverBrand streng untersagt."
+    },
+    "liability": {
+      "title": "5. Haftung",
+      "body": "OverBrand bemüht sich, die Richtigkeit und Aktualität der auf dieser Website veröffentlichten Informationen sicherzustellen. OverBrand kann jedoch keine Gewähr für die Richtigkeit, Vollständigkeit und Aktualität der auf dieser Website veröffentlichten Informationen übernehmen. Sie erkennen daher an, dass Sie diese Informationen in alleiniger Verantwortung nutzen."
+    },
+    "links": {
+      "title": "6. Hyperlinks",
+      "body": "Für Hyperlinks, die im Rahmen dieser Website auf andere Ressourcen im Internet verweisen, übernimmt OverBrand keine Haftung."
+    },
+    "law": {
+      "title": "7. Anwendbares Recht",
+      "body": "Diese Website und ihre Inhalte unterliegen dem geltenden Recht. Streitigkeiten im Zusammenhang mit der Nutzung der Website werden dem zuständigen Gericht vorgelegt."
+    }
+  },
+  "privacy": {
+    "meta_title": "Datenschutzerklärung",
+    "meta_description": "Datenschutzerklärung von OverBrand – wie wir Ihre personenbezogenen Daten erheben, verwenden und schützen.",
+    "title": "DATENSCHUTZERKLÄRUNG",
+    "controller": {
+      "title": "1. Verantwortlicher",
+      "body": "OverBrand ist Verantwortlicher für die Verarbeitung Ihrer personenbezogenen Daten, die über die Website overbrand.net erhoben werden. Kontakt: <mail>{email}</mail>"
+    },
+    "data": {
+      "title": "2. Erhobene Daten",
+      "intro": "Wir erheben folgende Daten:",
+      "items": [
+        "Vor- und Nachname",
+        "E-Mail-Adresse",
+        "Telefonnummer (optional)",
+        "Name Ihres Unternehmens (optional)",
+        "Inhalt der über das Kontaktformular gesendeten Nachrichten",
+        "Nutzungsdaten (technische Cookies)"
+      ]
+    },
+    "purposes": {
+      "title": "3. Zwecke der Verarbeitung",
+      "intro": "Ihre Daten werden verwendet für:",
+      "items": [
+        "Die Beantwortung Ihrer Kontakt- und Angebotsanfragen",
+        "Die Verwaltung Ihres Kundenbereichs",
+        "Die Betreuung Ihrer Projekte",
+        "Die Verbesserung unserer Website und unserer Leistungen"
+      ]
+    },
+    "basis": {
+      "title": "4. Rechtsgrundlage",
+      "body": "Die Verarbeitung Ihrer Daten beruht auf Ihrer Einwilligung (Kontaktformular) und auf der Erfüllung eines Vertrags (Kundenbereich, Projektbetreuung)."
+    },
+    "retention": {
+      "title": "5. Speicherdauer",
+      "body": "Ihre Daten werden so lange gespeichert, wie es für den Zweck, zu dem sie erhoben wurden, erforderlich ist, höchstens jedoch 3 Jahre nach unserem letzten Kontakt."
+    },
+    "sharing": {
+      "title": "6. Weitergabe von Daten",
+      "body": "Ihre Daten werden niemals an Dritte verkauft. Sie können ausschließlich im Rahmen der Erbringung des Dienstes an unsere technischen Dienstleister (Hosting durch Vercel, Datenbank Supabase) weitergegeben werden."
+    },
+    "rights": {
+      "title": "7. Ihre Rechte",
+      "intro": "Gemäß den geltenden Vorschriften stehen Ihnen folgende Rechte zu:",
+      "items": [
+        "Recht auf Auskunft über Ihre Daten",
+        "Recht auf Berichtigung",
+        "Recht auf Löschung („Recht auf Vergessenwerden“)",
+        "Widerspruchsrecht",
+        "Recht auf Datenübertragbarkeit"
+      ],
+      "contact": "Um diese Rechte auszuüben, kontaktieren Sie uns unter <mail>{email}</mail>."
+    },
+    "cookies": {
+      "title": "8. Cookies",
+      "body": "Diese Website verwendet technische Cookies, die für ihren ordnungsgemäßen Betrieb unerlässlich sind (Design- und Spracheinstellungen). Es werden keine Werbe-Cookies von Drittanbietern verwendet."
+    }
+  },
+  "terms": {
+    "meta_title": "Allgemeine Geschäftsbedingungen",
+    "meta_description": "Allgemeine Geschäftsbedingungen von OverBrand – Bestell-, Zahlungs- und Lieferbedingungen für digitale Leistungen.",
+    "title": "ALLGEMEINE GESCHÄFTSBEDINGUNGEN",
+    "purpose": {
+      "title": "1. Gegenstand",
+      "body": "Diese Allgemeinen Geschäftsbedingungen (AGB) regeln die Vertragsbeziehungen zwischen OverBrand und seinen Kunden im Rahmen der Erbringung digitaler Leistungen (Erstellung von Websites, App-Entwicklung, Branding, SEO, Online-Werbung)."
+    },
+    "formation": {
+      "title": "2. Vertragsschluss",
+      "body": "Jedes Projekt beginnt mit einer kostenlosen Beratung, gefolgt von der Erstellung eines detaillierten Angebots. Der Vertrag kommt mit der Unterzeichnung des Angebots und der Zahlung der vereinbarten Anzahlung zustande. Jede Bestellung gilt als Annahme dieser AGB."
+    },
+    "pricing": {
+      "title": "3. Preise und Zahlungsbedingungen",
+      "intro": "Die Preise werden in den Angeboten in Euro ohne Steuern angegeben. Die üblichen Zahlungsbedingungen sind:",
+      "deposit": "<strong>40 %</strong> bei Bestellung (Anzahlung)",
+      "mockup": "<strong>40 %</strong> bei Lieferung des freigegebenen Entwurfs",
+      "final": "<strong>20 %</strong> bei Endabnahme",
+      "methods": "Zahlungen können per Banküberweisung oder auf jede andere schriftlich vereinbarte Weise erfolgen. Bei Zahlungsverzug werden Verzugsgebühren in Höhe von 1,5 % pro Monat fällig."
+    },
+    "delivery": {
+      "title": "4. Lieferfristen",
+      "body": "Die Fristen werden im Angebot festgelegt und beginnen mit dem Eingang der Anzahlung sowie aller für die Umsetzung des Projekts erforderlichen Unterlagen. OverBrand verpflichtet sich, die vereinbarten Fristen einzuhalten, außer bei höherer Gewalt oder vom Kunden zu vertretenden Verzögerungen."
+    },
+    "client": {
+      "title": "5. Pflichten des Kunden",
+      "intro": "Der Kunde verpflichtet sich zu:",
+      "items": [
+        "Bereitstellung aller erforderlichen Unterlagen innerhalb der vereinbarten Fristen",
+        "Freigabe oder Ablehnung der Lieferergebnisse innerhalb von 7 Arbeitstagen",
+        "Benennung eines einzigen Ansprechpartners für die Kommunikation",
+        "Begleichung der Rechnungen innerhalb der vereinbarten Fristen"
+      ]
+    },
+    "ip": {
+      "title": "6. Geistiges Eigentum",
+      "body": "Die Rechte des geistigen Eigentums an den erstellten Werken gehen mit Eingang der Restzahlung auf den Kunden über. Bis zur vollständigen Bezahlung bleibt OverBrand Eigentümer sämtlicher Werke.",
+      "portfolio": "OverBrand behält sich das Recht vor, das Projekt in seinem Portfolio zu erwähnen, sofern der Kunde nicht ausdrücklich etwas anderes bestimmt."
+    },
+    "revisions": {
+      "title": "7. Überarbeitungen und Änderungen",
+      "body": "Jedes Angebot umfasst eine festgelegte Anzahl von Überarbeitungen. Jede wesentliche Änderung des Lastenhefts während des Projekts wird in einem preislichen Nachtrag geregelt."
+    },
+    "termination": {
+      "title": "8. Kündigung",
+      "body": "Kündigt der Kunde nach Unterzeichnung, verbleibt die geleistete Anzahlung bei OverBrand. Die bis zum Kündigungsdatum erbrachten Leistungen werden anteilig in Rechnung gestellt."
+    },
+    "liability": {
+      "title": "9. Haftungsbeschränkung",
+      "body": "Die Haftung von OverBrand ist auf den Auftragswert begrenzt. OverBrand haftet nicht für mittelbare Schäden, Betriebsausfälle oder entgangenen Gewinn."
+    },
+    "law": {
+      "title": "10. Anwendbares Recht und Streitigkeiten",
+      "body": "Diese AGB unterliegen dem anwendbaren Recht. Im Streitfall verpflichten sich die Parteien, vor jeder gerichtlichen Auseinandersetzung eine gütliche Einigung anzustreben."
+    },
+    "contact": {
+      "title": "11. Kontakt",
+      "body": "Bei Fragen zu diesen AGB: <mail>{email}</mail>"
+    }
+  },
+  "common": {
+    "back_to_top": "Nach oben",
+    "whatsapp_label": "Auf WhatsApp chatten",
+    "whatsapp_message": "Hallo OverBrand, ich möchte gerne ein Projekt mit Ihnen besprechen."
+  },
+  "notFound": {
+    "title": "SIGNAL VERLOREN",
+    "description_1": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
+    "description_2": "Die Schleife geht weiter — finden Sie Ihren Weg zurück.",
+    "back_home": "Zurück zur Startseite",
+    "contact": "Kontakt aufnehmen"
+  },
+  "theme": {
+    "toggle": "Farbschema wechseln",
+    "change_colors": "Farben ändern",
+    "primary_color": "Primärfarbe",
+    "colors": {
+      "Indigo": "Indigo (Standard)",
+      "Blue": "Königsblau",
+      "Violet": "Violett",
+      "Rose": "Rosa",
+      "Emerald": "Smaragdgrün",
+      "Orange": "Orange",
+      "Cyan": "Cyan"
+    }
+  },
+  "booking": {
+    "button": "Kostenloses Gespräch buchen",
+    "button_short": "Gespräch buchen",
+    "floating_label": "Kostenlose 30-minütige Beratung buchen",
+    "inline_eyebrow": "Kostenlose Beratung — 30 Min.",
+    "inline_title_1": "Lieber",
+    "inline_title_2": "direkt sprechen?",
+    "inline_lead": "Wählen Sie einen 30-minütigen Videotermin mit unserem Team. Unverbindlich: Wir hören uns Ihr Projekt an und sagen Ihnen offen, wie wir Ihnen helfen können.",
+    "inline_points": [
+      "30 Minuten per Video",
+      "Mit unserem Team",
+      "Unverbindlich"
+    ],
+    "shortcut_meta": "Video",
+    "fallback_link": "Kalender in neuem Tab öffnen"
   }
 }

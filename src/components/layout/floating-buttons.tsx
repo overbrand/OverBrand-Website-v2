@@ -1,13 +1,16 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { ArrowUp } from 'lucide-react'
+import { ArrowUp, CalendarDays } from 'lucide-react'
+import { useTranslations } from 'next-intl'
+import { BookCallButton } from '@/components/booking/book-call-button'
 
 // ⚠️ Remplace par ton numéro WhatsApp (format international, sans +)
 const WHATSAPP_NUMBER = '+237652761931'
-const WHATSAPP_MESSAGE = 'Bonjour OverBrand, je souhaite discuter d\'un projet.'
 
 export function FloatingButtons() {
+  const t = useTranslations('common')
+  const tBooking = useTranslations('booking')
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
@@ -20,7 +23,7 @@ export function FloatingButtons() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`
+  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t('whatsapp_message'))}`
 
   return (
     <div
@@ -30,7 +33,7 @@ export function FloatingButtons() {
       {/* Scroll to top — apparaît après 400px de scroll */}
       <button
         onClick={scrollToTop}
-        aria-label="Retour en haut"
+        aria-label={t('back_to_top')}
         style={{
           pointerEvents: visible ? 'auto' : 'none',
           opacity: visible ? 1 : 0,
@@ -63,12 +66,45 @@ export function FloatingButtons() {
         <ArrowUp size={18} />
       </button>
 
+      {/* Free consultation booking — always visible */}
+      <BookCallButton
+        aria-label={tBooking('floating_label')}
+        title={tBooking('floating_label')}
+        style={{
+          pointerEvents: 'auto',
+          width: 44,
+          height: 44,
+          borderRadius: 12,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          background: 'var(--surface)',
+          border: '1px solid var(--primary)',
+          color: 'var(--primary)',
+          backdropFilter: 'blur(12px)',
+          boxShadow: '0 4px 20px var(--primary-glow)',
+          transition: 'background 0.2s ease, color 0.2s ease, transform 0.2s ease',
+        }}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.background = 'var(--primary)'
+          e.currentTarget.style.color = 'white'
+          e.currentTarget.style.transform = 'translateY(-2px)'
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.background = 'var(--surface)'
+          e.currentTarget.style.color = 'var(--primary)'
+          e.currentTarget.style.transform = 'translateY(0)'
+        }}
+      >
+        <CalendarDays size={19} />
+      </BookCallButton>
+
       {/* WhatsApp — toujours visible */}
       <a
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Discuter sur WhatsApp"
+        aria-label={t('whatsapp_label')}
         style={{
           pointerEvents: 'auto',
           width: 52,

@@ -18,8 +18,6 @@ import {
 
 type Status = 'idle' | 'sending' | 'sent' | 'error'
 
-const BUDGETS = ['< 2 000€', '2 000 — 5 000€', '5 000 — 15 000€', '15 000 — 50 000€', '> 50 000€']
-
 const CHIP_CLIP = 'polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%)'
 
 // ── Floating-label field (same idiom as the home contact section) ─────────────
@@ -143,6 +141,7 @@ function GroupLabel({ children }: { children: React.ReactNode }) {
 export function ContactForm() {
   const t = useTranslations('contactForm')
   const PROJECT_TYPES = t.raw('project_types') as string[]
+  const BUDGETS = t.raw('budgets') as string[]
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [company, setCompany] = useState('')
@@ -162,7 +161,7 @@ export function ContactForm() {
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!gdpr) {
-      setErrorMsg('Merci d\'accepter le traitement des données (RGPD).')
+      setErrorMsg(t('error_gdpr'))
       setStatus('error')
       return
     }
@@ -171,8 +170,8 @@ export function ContactForm() {
     setErrorMsg('')
 
     const composedMessage = [
-      projectTypes.length ? `Type de projet : ${projectTypes.join(', ')}` : '',
-      deadline ? `Deadline souhaitée : ${deadline}` : '',
+      projectTypes.length ? t('email_project_types', { types: projectTypes.join(', ') }) : '',
+      deadline ? t('email_deadline', { deadline }) : '',
       '',
       message,
     ]
@@ -193,15 +192,18 @@ export function ContactForm() {
         }),
       })
       if (!res.ok) {
-        const err = await res.json().catch(() => ({}))
-        throw new Error(err.error || 'Erreur de réseau.')
+        // The API's `error` field is an English developer string; show a
+        // translated message keyed by status instead.
+        setStatus('error')
+        setErrorMsg(res.status === 400 ? t('error_missing_fields') : t('error_server'))
+        return
       }
       setStatus('sent')
       setName(''); setEmail(''); setCompany(''); setPhone('')
       setBudget(''); setProjectTypes([]); setDeadline(''); setMessage(''); setGdpr(false)
-    } catch (e: unknown) {
+    } catch {
       setStatus('error')
-      setErrorMsg(e instanceof Error ? e.message : 'Erreur inconnue.')
+      setErrorMsg(t('error_network'))
     }
   }
 

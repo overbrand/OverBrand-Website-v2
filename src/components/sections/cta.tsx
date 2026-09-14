@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { ArrowRight, MessageCircle } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import Link from 'next/link'
+import { BookCallButton } from '@/components/booking/book-call-button'
 
 export function CTASection() {
   const t = useTranslations('cta')
@@ -72,18 +73,14 @@ export function CTASection() {
                   <ArrowRight size={18} />
                 </button>
               </Link>
-              <a href="mailto:contact@overbrand.net">
-                <button
-                  data-magnetic
-                  data-magnetic-strength="0.25"
-                  className="flex items-center gap-2 border-2 border-white/50 text-white font-semibold px-8 py-4 transition-all hover:bg-white/10 hover:-translate-y-1"
-                  style={{
-                    clipPath: 'polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%)',
-                  }}
-                >
-                  {t('button_secondary')}
-                </button>
-              </a>
+              <BookCallButton
+                data-magnetic
+                data-magnetic-strength="0.25"
+                className="flex items-center gap-2 border-2 border-white/50 text-white font-semibold px-8 py-4 transition-all hover:bg-white/10 hover:-translate-y-1"
+                style={{
+                  clipPath: 'polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%)',
+                }}
+              />
             </div>
           </div>
         </motion.div>

@@ -21,9 +21,9 @@ export function Navbar({ isLoggedIn = false }: { isLoggedIn?: boolean }) {
 
   const NAV_LINKS = [
     { label: t('services'), href: '/services' },
-    { label: t('projects'), href: '/projets' },
-    { label: t('about'),    href: '/a-propos' },
-    { label: t('process'),  href: '/processus' },
+    { label: t('projects'), href: '/projects' },
+    { label: t('about'),    href: '/about' },
+    { label: t('process'),  href: '/process' },
     { label: t('insights'), href: '/insights' },
     { label: t('contact'),  href: '/contact' },
   ]
@@ -61,7 +61,7 @@ export function Navbar({ isLoggedIn = false }: { isLoggedIn?: boolean }) {
             {/* Logo */}
             <Link href="/" className="flex items-center gap-3 group">
               <div className="relative w-9 h-9 transition-transform group-hover:scale-105">
-                <Image src={logoSrc} alt="OverBrand Logo" fill className="object-contain" priority />
+                <Image src={logoSrc} alt={t('logo_alt')} fill className="object-contain" priority />
               </div>
               <span
                 className="text-xl font-black tracking-tight hidden sm:block"
@@ -119,7 +119,7 @@ export function Navbar({ isLoggedIn = false }: { isLoggedIn?: boolean }) {
                 className="w-10 h-10 flex items-center justify-center transition-opacity hover:opacity-60"
                 style={{ color: 'var(--text)' }}
                 onClick={() => setMenuOpen(true)}
-                aria-label="Ouvrir le menu"
+                aria-label={t('open_menu')}
               >
                 <Menu size={22} />
               </button>
@@ -166,7 +166,7 @@ export function Navbar({ isLoggedIn = false }: { isLoggedIn?: boolean }) {
                   clipPath: 'polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%)',
                 }}
                 onClick={() => setMenuOpen(false)}
-                aria-label="Fermer le menu"
+                aria-label={t('close_menu')}
               >
                 <X size={20} />
               </button>

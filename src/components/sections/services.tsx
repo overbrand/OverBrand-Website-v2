@@ -33,13 +33,13 @@ const SERVICE_GRADIENTS: Record<string, string> = {
 
 // `slug` points at the /services/[slug] detail page for each service.
 const SERVICE_IDS = [
-  { id: 'website',  icon: 'Globe',        slug: 'creation-sites-web' },
-  { id: 'software', icon: 'Smartphone',   slug: 'logiciels-applications' },
-  { id: 'hosting',  icon: 'Cloud',        slug: 'hebergement-gestion' },
-  { id: 'ads',      icon: 'Megaphone',    slug: 'publicite-en-ligne' },
-  { id: 'seo',      icon: 'Search',       slug: 'visibilite-google' },
-  { id: 'branding', icon: 'Palette',      slug: 'logo-identite-marque' },
-  { id: 'content',  icon: 'Clapperboard', slug: 'creation-contenus' },
+  { id: 'website',  icon: 'Globe',        slug: 'website-design' },
+  { id: 'software', icon: 'Smartphone',   slug: 'software-applications' },
+  { id: 'hosting',  icon: 'Cloud',        slug: 'hosting-management' },
+  { id: 'ads',      icon: 'Megaphone',    slug: 'online-advertising' },
+  { id: 'seo',      icon: 'Search',       slug: 'seo' },
+  { id: 'branding', icon: 'Palette',      slug: 'brand-identity' },
+  { id: 'content',  icon: 'Clapperboard', slug: 'content-creation' },
 ]
 
 export function ServicesSection() {

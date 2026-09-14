@@ -21,6 +21,7 @@ type ShowcaseProject = {
 }
 
 function ProjectPreview({ project }: { project: ShowcaseProject }) {
+  const t = useTranslations('projects')
   return (
     <motion.div
       className="overflow-hidden shadow-2xl pointer-events-none"
@@ -66,7 +67,7 @@ function ProjectPreview({ project }: { project: ShowcaseProject }) {
           }}
         >
           <Play size={9} fill="white" style={{ color: 'white' }} />
-          <span className="text-white font-bold uppercase tracking-widest" style={{ fontSize: '9px' }}>Vidéo</span>
+          <span className="text-white font-bold uppercase tracking-widest" style={{ fontSize: '9px' }}>{t('video_badge')}</span>
         </div>
       )}
       {/* Category label */}
@@ -152,7 +153,7 @@ export function ProjectsSection({ projects: dbProjects }: { projects: ShowcasePr
               <p className="text-sm max-w-xs" style={{ color: 'var(--text-muted)' }}>
                 {t('subtitle')}
               </p>
-              <Link href={`/${locale}/projets`}>
+              <Link href={`/${locale}/projects`}>
                 <button className="btn-outline text-xs px-6 py-3 flex items-center gap-2 whitespace-nowrap" data-magnetic>
                   {t('view_all')} <ArrowRight size={14} />
                 </button>
@@ -181,7 +182,7 @@ export function ProjectsSection({ projects: dbProjects }: { projects: ShowcasePr
                 style={{ background: `linear-gradient(90deg, ${project.accent}, transparent)` }}
               />
 
-              <Link href={`/${locale}/projets/${project.id}`}>
+              <Link href={`/${locale}/projects/${project.id}`}>
                 <motion.div
                   className="flex items-center gap-6 xl:gap-10 py-5 xl:py-7"
                   animate={{
@@ -225,7 +226,7 @@ export function ProjectsSection({ projects: dbProjects }: { projects: ShowcasePr
                         }}
                       >
                         <Play size={7} fill="currentColor" />
-                        VID
+                        {t('video_badge_short')}
                       </span>
                     )}
                   </span>
@@ -284,7 +285,7 @@ export function ProjectsSection({ projects: dbProjects }: { projects: ShowcasePr
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: i * 0.06 }}
             >
-              <Link href={`/${locale}/projets/${project.id}`}>
+              <Link href={`/${locale}/projects/${project.id}`}>
                 <div
                   className="relative overflow-hidden"
                   style={{ aspectRatio: '4/3', background: project.gradient }}

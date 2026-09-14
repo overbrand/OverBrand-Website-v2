@@ -68,7 +68,12 @@ export default async function proxy(request: NextRequest) {
       return NextResponse.redirect(url)
     }
 
-    return supabaseResponse
+    // Still run next-intl so the request carries the resolved locale (otherwise
+    // `getLocale()` falls back to the default and <html lang> is wrong on these
+    // routes), and carry over any session cookies Supabase refreshed.
+    const response = intlMiddleware(request)
+    supabaseResponse.cookies.getAll().forEach((cookie) => response.cookies.set(cookie))
+    return response
   }
 
   return intlMiddleware(request)

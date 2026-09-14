@@ -11,11 +11,12 @@ import Image from 'next/image'
 import { ThemeToggle } from '@/components/theme/theme-toggle'
 import { useTheme } from 'next-themes'
 import { createClient } from '@/lib/supabase/client'
-import { useLocale } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import type { User as SupabaseUser } from '@supabase/supabase-js'
 
 export function AdminSidebar({ user }: { user: SupabaseUser }) {
   const locale = useLocale()
+  const t = useTranslations('admin')
   const pathname = usePathname()
   const router = useRouter()
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -23,13 +24,13 @@ export function AdminSidebar({ user }: { user: SupabaseUser }) {
   const logoSrc = resolvedTheme === 'dark' ? '/logo-bg.png' : '/logo.png'
 
   const NAV_ITEMS = [
-    { label: "Vue d'ensemble", href: `/${locale}/admin`,              icon: LayoutDashboard },
-    { label: 'Vitrine',        href: `/${locale}/admin/vitrine`,      icon: ImageIcon },
-    { label: 'Équipe',         href: `/${locale}/admin/equipe`,       icon: UsersRound },
-    { label: 'Devis',          href: `/${locale}/admin/devis`,        icon: FileText },
-    { label: 'Projets',        href: `/${locale}/admin/projets`,      icon: FolderOpen },
-    { label: 'Utilisateurs',   href: `/${locale}/admin/utilisateurs`, icon: Users },
-    { label: 'Contacts',       href: `/${locale}/admin/contacts`,     icon: Mail },
+    { label: t('sidebar.nav.overview'),  href: `/${locale}/admin`,          icon: LayoutDashboard },
+    { label: t('sidebar.nav.showcase'),  href: `/${locale}/admin/showcase`, icon: ImageIcon },
+    { label: t('sidebar.nav.team'),      href: `/${locale}/admin/team`,     icon: UsersRound },
+    { label: t('sidebar.nav.quotes'),    href: `/${locale}/admin/quotes`,   icon: FileText },
+    { label: t('sidebar.nav.projects'),  href: `/${locale}/admin/projects`, icon: FolderOpen },
+    { label: t('sidebar.nav.users'),     href: `/${locale}/admin/users`,    icon: Users },
+    { label: t('sidebar.nav.contacts'),  href: `/${locale}/admin/contacts`, icon: Mail },
   ]
 
   async function handleLogout() {
@@ -58,7 +59,7 @@ export function AdminSidebar({ user }: { user: SupabaseUser }) {
             <div className="flex items-center gap-1 mt-0.5">
               <Shield size={9} style={{ color: '#f59e0b' }} />
               <span className="font-bold uppercase" style={{ color: '#f59e0b', fontSize: '0.55rem', letterSpacing: '0.15em' }}>
-                Admin
+                {t('sidebar.badge')}
               </span>
             </div>
           </div>
@@ -101,7 +102,7 @@ export function AdminSidebar({ user }: { user: SupabaseUser }) {
       {/* Section label */}
       <div className="px-5 pb-2">
         <span className="text-xs font-bold uppercase tracking-[0.18em]" style={{ color: 'var(--text-subtle)', fontSize: '0.6rem' }}>
-          Administration
+          {t('sidebar.section')}
         </span>
       </div>
 
@@ -144,7 +145,7 @@ export function AdminSidebar({ user }: { user: SupabaseUser }) {
           style={{ color: 'var(--text-muted)', letterSpacing: '0.08em' }}
         >
           <Home size={15} />
-          Retour au site
+          {t('sidebar.backToSite')}
         </Link>
 
         {/* Espace client */}
@@ -154,14 +155,14 @@ export function AdminSidebar({ user }: { user: SupabaseUser }) {
           style={{ color: 'var(--primary)', background: 'var(--primary-glow)', letterSpacing: '0.08em' }}
         >
           <LayoutDashboard size={15} />
-          Espace client
+          {t('sidebar.clientArea')}
         </Link>
 
         {/* Theme + logout row */}
         <div className="flex items-center justify-between px-3 pt-2">
           <div className="flex items-center gap-2">
             <ThemeToggle />
-            <span className="text-xs" style={{ color: 'var(--text-subtle)', fontSize: '0.65rem' }}>Thème</span>
+            <span className="text-xs" style={{ color: 'var(--text-subtle)', fontSize: '0.65rem' }}>{t('sidebar.theme')}</span>
           </div>
           <button
             onClick={handleLogout}
@@ -169,7 +170,7 @@ export function AdminSidebar({ user }: { user: SupabaseUser }) {
             style={{ color: 'var(--text-subtle)', letterSpacing: '0.08em' }}
           >
             <LogOut size={13} />
-            Quitter
+            {t('sidebar.logout')}
           </button>
         </div>
       </div>

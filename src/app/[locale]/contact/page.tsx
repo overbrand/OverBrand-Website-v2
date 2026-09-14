@@ -11,6 +11,7 @@ import {
   ContactOffices,
   ContactMetrics,
 } from './contact-client'
+import { BookingInline } from '@/components/booking/booking-inline'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
@@ -48,6 +49,8 @@ export default async function ContactPage() {
             </div>
           </div>
         </section>
+
+        <BookingInline />
 
         <ContactTicker />
         <ContactOffices />

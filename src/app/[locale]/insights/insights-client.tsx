@@ -5,13 +5,17 @@ import { motion } from 'framer-motion'
 import { useTranslations } from 'next-intl'
 import { ArrowUpRight, Clock } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
+import type { InsightCategory } from '@/lib/insights-data'
 import { NewsletterForm } from './newsletter-form'
 
+/** An insight with copy, read time and date already resolved to one locale. */
 export type Article = {
   title: string
-  category: string
+  category: InsightCategory
+  categoryLabel: string
   author: string
   readTime: string
+  date?: string
   excerpt?: string
   image?: string
   featured?: boolean
@@ -25,15 +29,15 @@ const CLIP_SM = 'polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%)'
 const CLIP_LG = 'polygon(20px 0%, 100% 0%, calc(100% - 20px) 100%, 0% 100%)'
 
 // Category dots — kept within the brand blue palette; warm accent used once.
-const CAT_COLOR: Record<string, string> = {
-  Tech: 'var(--primary)',
-  Dev: 'var(--accent)',
-  Design: 'var(--accent-light)',
-  Business: 'var(--primary-light)',
-  Stratégie: 'var(--accent-light)',
-  Tuto: 'var(--accent)',
-  Édito: 'var(--primary)',
-  Interview: 'var(--accent-warm)',
+const CAT_COLOR: Partial<Record<InsightCategory, string>> = {
+  tech: 'var(--primary)',
+  dev: 'var(--accent)',
+  design: 'var(--accent-light)',
+  business: 'var(--primary-light)',
+  strategy: 'var(--accent-light)',
+  tutorial: 'var(--accent)',
+  editorial: 'var(--primary)',
+  interview: 'var(--accent-warm)',
 }
 
 const DARK_GRADIENT = 'linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--accent) 100%)'
@@ -65,15 +69,15 @@ function Meta({ article, light }: { article: Article; light?: boolean }) {
   )
 }
 
-function CategoryTag({ category, light }: { category: string; light?: boolean }) {
+function CategoryTag({ article, light }: { article: Article; light?: boolean }) {
   return (
     <div className="flex items-center gap-2">
-      <span className="w-2 h-2 rounded-full" style={{ background: light ? 'white' : (CAT_COLOR[category] ?? 'var(--primary)') }} />
+      <span className="w-2 h-2 rounded-full" style={{ background: light ? 'white' : (CAT_COLOR[article.category] ?? 'var(--primary)') }} />
       <span
         className="text-[10px] font-bold uppercase tracking-widest"
         style={{ color: light ? 'rgba(255,255,255,0.85)' : 'var(--text-muted)' }}
       >
-        {category}
+        {article.categoryLabel}
       </span>
     </div>
   )
@@ -148,6 +152,8 @@ export function InsightsHero() {
 // ── Featured essay ────────────────────────────────────────────────────────────
 
 export function FeaturedArticle({ article }: { article: Article }) {
+  const t = useTranslations('insightsPage')
+
   return (
     <section style={{ background: 'var(--bg)' }} className="pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -192,13 +198,17 @@ export function FeaturedArticle({ article }: { article: Article }) {
                     className="px-3 py-1 text-white"
                     style={{ background: 'var(--primary)', clipPath: CLIP_SM }}
                   >
-                    {article.category}
+                    {article.categoryLabel}
                   </span>
                   <span className="text-white/80">{article.author}</span>
                   <span className="text-white/40">·</span>
                   <span className="text-white/80">{article.readTime}</span>
-                  <span className="text-white/40">·</span>
-                  <span className="text-white/80">15 mars 2025</span>
+                  {article.date && (
+                    <>
+                      <span className="text-white/40">·</span>
+                      <span className="text-white/80">{article.date}</span>
+                    </>
+                  )}
                 </div>
                 <h2
                   className="font-display leading-[0.95]"
@@ -208,7 +218,7 @@ export function FeaturedArticle({ article }: { article: Article }) {
                 </h2>
               </div>
               <span className="btn-primary inline-flex items-center gap-2 px-6 py-4 shrink-0 self-start md:self-auto" data-magnetic>
-                Lire l&apos;essai <ArrowUpRight size={14} />
+                {t('read_essay')} <ArrowUpRight size={14} />
               </span>
             </div>
           </Link>
@@ -267,7 +277,7 @@ export function EditorPicks({ picks }: { picks: Article[] }) {
           className="card card-glass group lg:col-span-8 p-8 md:p-12 flex flex-col justify-between"
         >
           <div className="relative z-[2]">
-            <span className="badge">{lead.category}</span>
+            <span className="badge">{lead.categoryLabel}</span>
             <h3
               className="font-display leading-[0.95] mt-6 mb-5"
               style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2.25rem, 4.5vw, 3.75rem)', color: 'var(--text)' }}
@@ -310,7 +320,7 @@ export function EditorPicks({ picks }: { picks: Article[] }) {
             >
               {a.dark && <div className="absolute inset-0 dot-bg opacity-20 pointer-events-none" />}
               <div className="relative flex-1">
-                <CategoryTag category={a.category} light={a.dark} />
+                <CategoryTag article={a} light={a.dark} />
                 <h3
                   className="font-display leading-tight mt-5"
                   style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.75rem, 2.5vw, 2.25rem)', color: a.dark ? 'white' : 'var(--text)' }}
@@ -375,7 +385,7 @@ export function ArticlesGrid({ articles }: { articles: Article[] }) {
               )}
               <div className="relative flex-1 flex flex-col p-6 md:p-8">
                 <div className="mb-auto">
-                  <CategoryTag category={a.category} light={a.dark} />
+                  <CategoryTag article={a} light={a.dark} />
                   <h3
                     className="font-display leading-tight mt-4 mb-3 transition-colors duration-200"
                     style={{

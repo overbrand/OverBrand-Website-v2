@@ -18,6 +18,19 @@ export default function LoginPage() {
   const [googleLoading, setGoogleLoading] = useState(false)
   const [error, setError] = useState('')
 
+  function authErrorMessage(err: { code?: string; message: string }) {
+    switch (err.code) {
+      case 'invalid_credentials': return t('error_invalid_credentials')
+      case 'email_not_confirmed': return t('error_email_not_confirmed')
+      case 'user_already_exists':
+      case 'email_exists': return t('error_user_already_exists')
+      case 'weak_password': return t('error_weak_password')
+      case 'over_request_rate_limit':
+      case 'over_email_send_rate_limit': return t('error_rate_limit')
+      default: return err.message
+    }
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setLoading(true)
@@ -27,7 +40,7 @@ export default function LoginPage() {
     const { error: authError } = await supabase.auth.signInWithPassword({ email, password })
 
     if (authError) {
-      setError(authError.message)
+      setError(authErrorMessage(authError))
       setLoading(false)
       return
     }
@@ -47,7 +60,7 @@ export default function LoginPage() {
       },
     })
     if (oauthError) {
-      setError(oauthError.message)
+      setError(authErrorMessage(oauthError))
       setGoogleLoading(false)
     }
   }

@@ -2,10 +2,12 @@
 
 import { LogOut } from 'lucide-react'
 import { useRouter } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 import { createClient } from '@/lib/supabase/client'
 
 export function AdminLogoutButton({ locale = 'fr' }: { locale?: string }) {
   const router = useRouter()
+  const t = useTranslations('admin')
 
   async function handleLogout() {
     const supabase = createClient()
@@ -21,7 +23,7 @@ export function AdminLogoutButton({ locale = 'fr' }: { locale?: string }) {
       style={{ color: 'var(--text-muted)' }}
     >
       <LogOut size={16} />
-      Déconnexion
+      {t('logoutButton')}
     </button>
   )
 }

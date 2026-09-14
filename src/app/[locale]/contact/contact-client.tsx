@@ -4,7 +4,7 @@ import { Fragment } from 'react'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { useTranslations } from 'next-intl'
-import { ArrowUpRight, Calendar, Check, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { Calendar, Check, Clock, Mail, MapPin, MessageCircle, Phone, ArrowDown } from 'lucide-react'
 import { ORG } from '@/lib/seo'
 
 const EASE = [0.16, 1, 0.3, 1] as const
@@ -79,6 +79,7 @@ export function ContactHero() {
 // ── Why write + direct shortcuts ──────────────────────────────────────────────
 
 export function ContactAside() {
+  const tBooking = useTranslations('booking')
   const t = useTranslations('contactPage')
   const whyItems = t.raw('why_items') as string[]
 
@@ -88,7 +89,7 @@ export function ContactAside() {
       href: `mailto:${ORG.email}`,
       icon: Mail,
       label: ORG.email,
-      meta: 'Email',
+      meta: t('shortcut_email'),
       external: false,
     },
     {
@@ -106,7 +107,7 @@ export function ContactAside() {
         href: `tel:${p.e164}`,
         icon: Phone,
         label: p.display,
-        meta: p.region as string,
+        meta: t(`phone_regions.${p.areaServed}`),
         external: false,
       })),
   ]
@@ -202,9 +203,7 @@ export function ContactAside() {
           ))}
 
           <motion.a
-            href="https://cal.com/overbrand"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#book"
             initial={{ opacity: 0, x: 16 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -216,7 +215,7 @@ export function ContactAside() {
             <Calendar size={17} />
             <span>{t('book_call')}</span>
             <span className="ml-auto flex items-center gap-1 text-[10px] tracking-widest opacity-80">
-              Calendly <ArrowUpRight size={12} />
+              {tBooking('shortcut_meta')} <ArrowDown size={12} />
             </span>
           </motion.a>
         </div>
@@ -328,7 +327,7 @@ export function ContactOffices() {
                     }}
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                    HQ
+                    {t('hq_badge')}
                   </div>
                 )}
               </div>

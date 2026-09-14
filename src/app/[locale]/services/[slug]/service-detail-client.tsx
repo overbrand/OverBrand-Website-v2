@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight, Clock, Layers, ListChecks, Wallet } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import type { Service } from '@/lib/services-data'
+import { BookCallButton } from '@/components/booking/book-call-button'
 
 export type DetailCopy = {
   breadcrumb_home: string
@@ -225,7 +226,7 @@ export function ServiceDetail({
                   {copy.cta_quote} <ArrowRight size={14} />
                 </Link>
                 <Link
-                  href="/projets"
+                  href="/projects"
                   data-magnetic
                   data-magnetic-strength="0.25"
                   className="inline-flex items-center justify-center gap-2 px-8 py-4 text-xs font-bold uppercase tracking-[0.08em] text-white border-2 border-white/40 transition-all hover:bg-white/10 hover:-translate-y-0.5"
@@ -554,16 +555,24 @@ export function ServiceDetail({
                 {copy.bottom_title}
               </h2>
               <p className="text-white/80 text-lg mb-10 max-w-xl mx-auto">{bottomLead}</p>
-              <Link
-                href="/contact"
-                data-magnetic
-                data-magnetic-strength="0.3"
-                className="inline-flex items-center gap-2 bg-white font-bold px-8 py-4 transition-all hover:shadow-2xl hover:-translate-y-1"
-                style={{ color: 'var(--primary)', clipPath: ANGLED(10) }}
-              >
-                {copy.bottom_button}
-                <ArrowUpRight size={18} />
-              </Link>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <Link
+                  href="/contact"
+                  data-magnetic
+                  data-magnetic-strength="0.3"
+                  className="inline-flex items-center gap-2 bg-white font-bold px-8 py-4 transition-all hover:shadow-2xl hover:-translate-y-1"
+                  style={{ color: 'var(--primary)', clipPath: ANGLED(10) }}
+                >
+                  {copy.bottom_button}
+                  <ArrowUpRight size={18} />
+                </Link>
+                <BookCallButton
+                  data-magnetic
+                  data-magnetic-strength="0.25"
+                  className="inline-flex items-center justify-center gap-2 border-2 border-white/50 text-white font-bold px-8 py-4 transition-all hover:bg-white/10 hover:-translate-y-1"
+                  style={{ clipPath: ANGLED(10) }}
+                />
+              </div>
             </div>
           </motion.div>
         </div>

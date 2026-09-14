@@ -4,7 +4,8 @@ import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, getTranslations } from 'next-intl/server'
 import { isLocale, routing } from '@/i18n/routing'
 import { notFound } from 'next/navigation'
-import { MagneticCursor } from '@/components/layout/cursor'
+// Custom cursor disabled — it hurt usability (hidden native cursor, lag, iframes).
+// import { MagneticCursor } from '@/components/layout/cursor'
 import { ScrollProgress } from '@/components/layout/scroll-progress'
 import { PageTransition } from '@/components/layout/page-transition'
 import { Grain } from '@/components/layout/grain'
@@ -28,22 +29,7 @@ export async function generateMetadata({
   const description = t('description')
   const ogImageUrl = `${SITE_URL}/api/og?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`
 
-  const keywordsFr = [
-    'agence digitale', 'création site web', 'application mobile', 'branding',
-    'référencement SEO', 'publicité en ligne', 'agence web Cameroun',
-    'identité visuelle', 'design graphique', 'transformation digitale',
-  ]
-  const keywordsEn = [
-    'digital agency', 'website creation', 'mobile app', 'branding',
-    'SEO', 'online advertising', 'web agency Cameroon',
-    'visual identity', 'graphic design', 'digital transformation',
-  ]
-  const keywordsDe = [
-    'Digitalagentur', 'Webseitenerstellung', 'mobile App', 'Branding',
-    'SEO', 'Online-Werbung', 'Webagentur Kamerun',
-    'visuelle Identität', 'Grafikdesign', 'digitale Transformation',
-  ]
-  const keywords = locale === 'fr' ? keywordsFr : locale === 'de' ? keywordsDe : keywordsEn
+  const keywords = t.raw('keywords') as string[]
 
   const ogLocales: Record<string, string> = { fr: 'fr_FR', en: 'en_US', de: 'de_DE' }
 
@@ -142,7 +128,7 @@ export default async function LocaleLayout({
       {/* Lenis smooth scroll */}
       <LenisProvider />
       {/* Global overlays */}
-      <MagneticCursor />
+      {/* <MagneticCursor /> — disabled, see import note above */}
       <ScrollProgress />
       <Grain />
       <FloatingButtons />

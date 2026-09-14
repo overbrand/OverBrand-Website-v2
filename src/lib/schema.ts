@@ -85,7 +85,9 @@ export function siteSchema(locale: string, description: string) {
         // Headquarters doubles as the organization-level address.
         address: {
           '@type': 'PostalAddress',
-          streetAddress: `${ORG.offices[0].street} — ${ORG.offices[0].postalBox}`,
+          streetAddress: ORG.offices[0].postalBox
+            ? `${ORG.offices[0].street} — ${ORG.offices[0].postalBox}`
+            : ORG.offices[0].street,
           addressLocality: ORG.offices[0].city,
           addressRegion: ORG.offices[0].region,
           addressCountry: ORG.offices[0].country,

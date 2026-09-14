@@ -124,7 +124,7 @@ export default async function HomePage({
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     '@id': `${SITE_URL}/${locale}/#services`,
-    name: locale === 'fr' ? 'Nos Services' : locale === 'de' ? 'Unsere Leistungen' : 'Our Services',
+    name: tServices('schema_name'),
     itemListElement: serviceItems.map((svc, i) => ({
       '@type': 'ListItem',
       position: i + 1,

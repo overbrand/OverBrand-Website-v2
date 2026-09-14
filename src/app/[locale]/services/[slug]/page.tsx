@@ -20,8 +20,8 @@ export async function generateMetadata({
 }) {
   const { locale, slug } = await params
   const service = getService(slug, locale)
+  const t = await getTranslations({ locale, namespace: 'serviceDetail' })
   if (!service) {
-    const t = await getTranslations({ locale, namespace: 'serviceDetail' })
     return { title: t('not_found'), robots: { index: false, follow: false } }
   }
 
@@ -30,11 +30,11 @@ export async function generateMetadata({
     path: `/services/${service.slug}`,
     // Localised intent: most searches for these services in the market are
     // phrased with the city, so it belongs in the title.
-    title: `${service.title} — Douala & Yaoundé`,
+    title: t('meta_title', { title: service.title }),
     description: `${service.tagline} ${service.description}`.slice(0, 300),
     // Branded card rather than `service.image`: those are generic stock photos
     // and carried no title when shared.
-    eyebrow: 'Expertise',
+    eyebrow: t('eyebrow_expertise'),
   })
 }
 
@@ -76,9 +76,9 @@ export default async function ServiceDetailPage({
   } as DetailCopy
 
   const tiers: Tier[] = [
-    { name: 'LAUNCH', price: service.startingPrice, desc: t('tier_launch_desc') },
-    { name: 'SIGNATURE', price: '3 500€', desc: t('tier_signature_desc'), feat: true },
-    { name: 'ENTERPRISE', price: t('tier_enterprise_price'), desc: t('tier_enterprise_desc') },
+    { name: t('tier_launch_name'), price: service.startingPrice, desc: t('tier_launch_desc') },
+    { name: t('tier_signature_name'), price: t('tier_signature_price'), desc: t('tier_signature_desc'), feat: true },
+    { name: t('tier_enterprise_name'), price: t('tier_enterprise_price'), desc: t('tier_enterprise_desc') },
   ]
 
   const bottomLead = t.rich('bottom_lead', {

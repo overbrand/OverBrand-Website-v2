@@ -5,16 +5,20 @@ import { CheckCircle, TrendingUp, Shield, Zap } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useRef, useState, useEffect } from 'react'
 
+// Copy (label/desc/stat) lives in `about.timeline.<year>`, keyed by year so
+// reordering can't desync text from colours.
 const TIMELINE = [
-  { year: '2019', label: 'Fondation',        desc: 'Création de l\'agence — première identité, premiers clients, premières ambitions.',    color: '#1a3a6b', stat: '3 clients' },
-  { year: '2020', label: 'Premiers projets', desc: 'Branding, sites web et une réputation qui commence à se bâtir projet après projet.',    color: '#2855a0', stat: '10 projets' },
-  { year: '2021', label: 'Expansion',        desc: 'L\'équipe triple. Premiers clients internationaux. Le studio prend de l\'ampleur.',      color: '#3262b8', stat: '3× l\'équipe' },
-  { year: '2022', label: 'Digitale 360°',    desc: 'Lancement SEO & Ads. OverBrand devient une agence full-service end-to-end.',           color: '#3a6fd8', stat: '7 services' },
-  { year: '2023', label: 'Applications',     desc: 'Développement mobile & logiciels sur mesure. La tech s\'intègre à l\'ADN créatif.',     color: '#4f85e8', stat: '20+ apps' },
-  { year: '2024', label: 'OverBrand Pro',    desc: '50+ projets livrés, dashboard client lancé. Nouvelle ère, même exigence créative.',    color: '#6b9fd4', stat: '50+ projets' },
+  { year: '2019', color: '#1a3a6b' },
+  { year: '2020', color: '#2855a0' },
+  { year: '2021', color: '#3262b8' },
+  { year: '2022', color: '#3a6fd8' },
+  { year: '2023', color: '#4f85e8' },
+  { year: '2024', color: '#6b9fd4' },
 ]
 
-function StepCard({ item, active }: { item: typeof TIMELINE[0]; active: boolean }) {
+type TimelineItem = (typeof TIMELINE)[number] & { label: string; desc: string; stat: string }
+
+function StepCard({ item, active }: { item: TimelineItem; active: boolean }) {
   const [hovered, setHovered] = useState(false)
 
   return (
@@ -380,6 +384,9 @@ function WorldMapBg() {
 
 // The whole timeline — scroll drives the line
 function ScrollTimeline() {
+  const t = useTranslations('about')
+  const copy = t.raw('timeline') as Record<string, { label: string; desc: string; stat: string }>
+  const timeline: TimelineItem[] = TIMELINE.map((step) => ({ ...step, ...copy[step.year] }))
   const containerRef = useRef<HTMLDivElement>(null)
 
   // Track scroll through the timeline container
@@ -434,7 +441,7 @@ function ScrollTimeline() {
           }}
         />
 
-        {TIMELINE.map((item, i) => {
+        {timeline.map((item, i) => {
           // Each step activates when scrollYProgress passes its threshold
           const threshold = i / (TIMELINE.length - 1)
           return (
@@ -451,7 +458,7 @@ function ScrollTimeline() {
 
       {/* ── MOBILE ── */}
       <div className="lg:hidden space-y-0">
-        {TIMELINE.map((item, i) => (
+        {timeline.map((item, i) => (
           <MobileStep key={item.year} item={item} index={i} />
         ))}
       </div>
@@ -465,7 +472,7 @@ function DesktopStep({
   scrollProgress,
   threshold,
 }: {
-  item: typeof TIMELINE[0]
+  item: TimelineItem
   index: number
   scrollProgress: ReturnType<typeof useSpring>
   threshold: number
@@ -546,7 +553,7 @@ function DesktopStep({
   )
 }
 
-function MobileStep({ item, index }: { item: typeof TIMELINE[0]; index: number }) {
+function MobileStep({ item, index }: { item: TimelineItem; index: number }) {
   const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once: false, margin: '-60px 0px' })
   const isLast = index === TIMELINE.length - 1
@@ -680,7 +687,7 @@ export function AboutSection() {
         >
           <div className="flex items-center gap-3">
             <div className="w-8 h-px" style={{ background: 'var(--primary)' }} />
-            <span className="badge">Notre histoire</span>
+            <span className="badge">{t('timeline_eyebrow')}</span>
           </div>
           <div className="hidden sm:flex items-center gap-4 text-xs font-bold uppercase tracking-widest" style={{ color: 'var(--text-subtle)' }}>
             <span>2019</span>
