@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { Fragment, useState, useEffect } from 'react'
 import Image from 'next/image'
 import { LayoutDashboard, X, Menu } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -8,6 +8,7 @@ import { ThemeToggle } from '@/components/theme/theme-toggle'
 import { useTheme } from 'next-themes'
 import { useTranslations, useLocale } from 'next-intl'
 import { Link, usePathname } from '@/i18n/navigation'
+import { routing } from '@/i18n/routing'
 
 export function Navbar({ isLoggedIn = false }: { isLoggedIn?: boolean }) {
   const t = useTranslations('nav')
@@ -19,12 +20,15 @@ export function Navbar({ isLoggedIn = false }: { isLoggedIn?: boolean }) {
   const { resolvedTheme } = useTheme()
 
   const NAV_LINKS = [
-    { label: t('services'), href: '#services' },
-    { label: t('projects'), href: '#projects' },
-    { label: t('about'),    href: '#about' },
-    { label: t('process'),  href: '#process' },
-    { label: t('contact'),  href: '#contact' },
+    { label: t('services'), href: '/services' },
+    { label: t('projects'), href: '/projets' },
+    { label: t('about'),    href: '/a-propos' },
+    { label: t('process'),  href: '/processus' },
+    { label: t('insights'), href: '/insights' },
+    { label: t('contact'),  href: '/contact' },
   ]
+
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
 
   useEffect(() => {
     setMounted(true)
@@ -70,14 +74,17 @@ export function Navbar({ isLoggedIn = false }: { isLoggedIn?: boolean }) {
             {/* Desktop nav links (md+) */}
             <div className="hidden md:flex items-center gap-8">
               {NAV_LINKS.map((link) => (
-                <a
+                <Link
                   key={link.href}
                   href={link.href}
                   className="text-xs font-bold uppercase tracking-widest transition-opacity hover:opacity-60"
-                  style={{ color: 'var(--text-muted)', letterSpacing: '0.1em' }}
+                  style={{
+                    color: isActive(link.href) ? 'var(--primary)' : 'var(--text-muted)',
+                    letterSpacing: '0.1em',
+                  }}
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
             </div>
 
@@ -98,11 +105,11 @@ export function Navbar({ isLoggedIn = false }: { isLoggedIn?: boolean }) {
                   </button>
                 </Link>
               )}
-              <a href="#contact" data-magnetic data-magnetic-strength="0.3">
+              <Link href="/contact" data-magnetic data-magnetic-strength="0.3">
                 <button className="btn-primary text-xs px-5 py-2.5">
                   {t('quote')}
                 </button>
-              </a>
+              </Link>
             </div>
 
             {/* Mobile: theme toggle + hamburger */}
@@ -170,30 +177,33 @@ export function Navbar({ isLoggedIn = false }: { isLoggedIn?: boolean }) {
             {/* Nav links */}
             <nav className="flex-1 flex flex-col justify-center px-6 sm:px-10 gap-1 overflow-hidden">
               {NAV_LINKS.map((link, i) => (
-                <motion.a
+                <motion.div
                   key={link.href}
-                  href={link.href}
-                  className="block font-display leading-none group relative overflow-hidden"
-                  style={{
-                    fontFamily: 'var(--font-display)',
-                    fontSize: 'clamp(2.8rem, 8vw, 7rem)',
-                    color: 'var(--text)',
-                    paddingBlock: '0.15em',
-                  }}
                   initial={{ opacity: 0, x: -40 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.5, delay: 0.15 + i * 0.07, ease: [0.16, 1, 0.3, 1] }}
-                  onClick={() => setMenuOpen(false)}
-                  whileHover={{ x: 16, color: 'var(--primary)' }}
+                  whileHover={{ x: 16 }}
                 >
-                  <span
-                    className="text-sm font-sans mr-3 align-middle"
-                    style={{ color: 'var(--text-subtle)', fontFamily: 'var(--font-sans)' }}
+                  <Link
+                    href={link.href}
+                    className="block font-display leading-none group relative overflow-hidden transition-colors hover:text-[color:var(--primary)]"
+                    style={{
+                      fontFamily: 'var(--font-display)',
+                      fontSize: 'clamp(2.8rem, 8vw, 7rem)',
+                      color: isActive(link.href) ? 'var(--primary)' : 'var(--text)',
+                      paddingBlock: '0.15em',
+                    }}
+                    onClick={() => setMenuOpen(false)}
                   >
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  {link.label}
-                </motion.a>
+                    <span
+                      className="text-sm font-sans mr-3 align-middle"
+                      style={{ color: 'var(--text-subtle)', fontFamily: 'var(--font-sans)' }}
+                    >
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    {link.label}
+                  </Link>
+                </motion.div>
               ))}
             </nav>
 
@@ -229,33 +239,24 @@ export function Navbar({ isLoggedIn = false }: { isLoggedIn?: boolean }) {
               >
                 {/* Language switcher in mobile overlay */}
                 <div className="flex items-center gap-1 text-xs font-bold uppercase tracking-widest">
-                  <Link
-                    href={pathname}
-                    locale="fr"
-                    onClick={() => setMenuOpen(false)}
-                    className="px-2 py-1 transition-opacity"
-                    style={{
-                      color: locale === 'fr' ? 'var(--primary)' : 'var(--text-subtle)',
-                      opacity: locale === 'fr' ? 1 : 0.5,
-                      borderBottom: locale === 'fr' ? '1.5px solid var(--primary)' : '1.5px solid transparent',
-                    }}
-                  >
-                    FR
-                  </Link>
-                  <span style={{ color: 'var(--border)' }}>|</span>
-                  <Link
-                    href={pathname}
-                    locale="en"
-                    onClick={() => setMenuOpen(false)}
-                    className="px-2 py-1 transition-opacity"
-                    style={{
-                      color: locale === 'en' ? 'var(--primary)' : 'var(--text-subtle)',
-                      opacity: locale === 'en' ? 1 : 0.5,
-                      borderBottom: locale === 'en' ? '1.5px solid var(--primary)' : '1.5px solid transparent',
-                    }}
-                  >
-                    EN
-                  </Link>
+                  {routing.locales.map((l, i) => (
+                    <Fragment key={l}>
+                      {i > 0 && <span style={{ color: 'var(--border)' }}>|</span>}
+                      <Link
+                        href={pathname}
+                        locale={l}
+                        onClick={() => setMenuOpen(false)}
+                        className="px-2 py-1 transition-opacity"
+                        style={{
+                          color: locale === l ? 'var(--primary)' : 'var(--text-subtle)',
+                          opacity: locale === l ? 1 : 0.5,
+                          borderBottom: locale === l ? '1.5px solid var(--primary)' : '1.5px solid transparent',
+                        }}
+                      >
+                        {l.toUpperCase()}
+                      </Link>
+                    </Fragment>
+                  ))}
                 </div>
                 {isLoggedIn ? (
                   <Link href="/dashboard" onClick={() => setMenuOpen(false)}>

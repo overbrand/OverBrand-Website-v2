@@ -20,64 +20,6 @@ type ShowcaseProject = {
   video_url?: string | null
 }
 
-const FALLBACK_PROJECTS: ShowcaseProject[] = [
-  {
-    id: 1,
-    title: 'Identité Marque Luxe',
-    category: 'Branding',
-    description: "Refonte complète de l'identité visuelle pour une maison de mode parisienne.",
-    gradient: 'linear-gradient(135deg, #0d2240 0%, #2855a0 50%, #3a6fd8 100%)',
-    accent: '#3a6fd8',
-    size: 'large',
-    image_url: null,
-    image_position: null,
-  },
-  {
-    id: 2,
-    title: 'Plateforme E-Commerce',
-    category: 'Site Web',
-    description: 'Boutique en ligne avec tunnel de vente optimisé et +180% de conversion.',
-    gradient: 'linear-gradient(135deg, #1a3a6b 0%, #6b9fd4 100%)',
-    accent: '#6b9fd4',
-    size: 'medium',
-    image_url: null,
-    image_position: null,
-  },
-  {
-    id: 3,
-    title: 'App Mobile Fintech',
-    category: 'Application',
-    description: 'Interface utilisateur pour une startup de paiement mobile primée.',
-    gradient: 'linear-gradient(160deg, #2855a0 0%, #0d2240 100%)',
-    accent: '#2855a0',
-    size: 'medium',
-    image_url: null,
-    image_position: null,
-  },
-  {
-    id: 4,
-    title: 'Campagne SEO & Ads',
-    category: 'Marketing',
-    description: 'Stratégie 360° qui a triplé le trafic organique en 3 mois.',
-    gradient: 'linear-gradient(135deg, #3a6fd8 0%, #1a3a6b 100%)',
-    accent: '#3a6fd8',
-    size: 'medium',
-    image_url: null,
-    image_position: null,
-  },
-  {
-    id: 5,
-    title: 'Motion Design Brand',
-    category: 'Contenu',
-    description: 'Série de vidéos animées pour lancement de produit viral.',
-    gradient: 'linear-gradient(135deg, #6b9fd4 0%, #2855a0 60%, #0d2240 100%)',
-    accent: '#6b9fd4',
-    size: 'medium',
-    image_url: null,
-    image_position: null,
-  },
-]
-
 function ProjectPreview({ project }: { project: ShowcaseProject }) {
   return (
     <motion.div
@@ -143,7 +85,7 @@ function ProjectPreview({ project }: { project: ShowcaseProject }) {
 export function ProjectsSection({ projects: dbProjects }: { projects: ShowcaseProject[] }) {
   const t = useTranslations('projects')
   const locale = useLocale()
-  const projects = dbProjects.length > 0 ? dbProjects.slice(0, 5) : FALLBACK_PROJECTS
+  const projects = dbProjects.slice(0, 5)
 
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
 
@@ -210,11 +152,11 @@ export function ProjectsSection({ projects: dbProjects }: { projects: ShowcasePr
               <p className="text-sm max-w-xs" style={{ color: 'var(--text-muted)' }}>
                 {t('subtitle')}
               </p>
-              <a href="#contact">
+              <Link href={`/${locale}/projets`}>
                 <button className="btn-outline text-xs px-6 py-3 flex items-center gap-2 whitespace-nowrap" data-magnetic>
                   {t('view_all')} <ArrowRight size={14} />
                 </button>
-              </a>
+              </Link>
             </div>
           </div>
         </motion.div>

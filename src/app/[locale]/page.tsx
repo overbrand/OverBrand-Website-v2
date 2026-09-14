@@ -14,6 +14,7 @@ import {
   type GetShowcaseProjectsRes,
   unwrapEdges,
 } from '@/lib/graphql/queries'
+import { getClientCases } from '@/lib/projects-data'
 
 // Below-the-fold — lazy loaded (reduces initial JS bundle)
 const StatsSection       = dynamic(() => import('@/components/sections/stats').then(m => ({ default: m.StatsSection })))
@@ -25,6 +26,29 @@ const ContactSection     = dynamic(() => import('@/components/sections/contact')
 const CTASection         = dynamic(() => import('@/components/sections/cta').then(m => ({ default: m.CTASection })))
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://overbrand.net'
+
+const CASE_GRADIENTS = [
+  { gradient: 'linear-gradient(135deg, #0d2240 0%, #2855a0 50%, #3a6fd8 100%)', accent: '#3a6fd8' },
+  { gradient: 'linear-gradient(135deg, #1a3a6b 0%, #6b9fd4 100%)', accent: '#6b9fd4' },
+  { gradient: 'linear-gradient(160deg, #2855a0 0%, #0d2240 100%)', accent: '#2855a0' },
+  { gradient: 'linear-gradient(135deg, #3a6fd8 0%, #1a3a6b 100%)', accent: '#3a6fd8' },
+]
+
+// Real client case studies stand in until the admin curates showcase projects.
+// Resolved here rather than in the client section so the trilingual case-study
+// data stays out of the browser bundle.
+function caseStudyProjects(locale: string) {
+  return getClientCases(locale).map((c, i) => ({
+    id: c.slug,
+    title: c.title,
+    category: c.category,
+    description: c.services.join(' · '),
+    ...CASE_GRADIENTS[i % CASE_GRADIENTS.length],
+    size: i === 0 ? 'large' : 'medium',
+    image_url: c.cover,
+    image_position: null,
+  }))
+}
 
 // Minimal skeleton used while a section's JS chunk loads
 function SectionSkeleton() {
@@ -100,7 +124,7 @@ export default async function HomePage({
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     '@id': `${SITE_URL}/${locale}/#services`,
-    name: locale === 'fr' ? 'Nos Services' : 'Our Services',
+    name: locale === 'fr' ? 'Nos Services' : locale === 'de' ? 'Unsere Leistungen' : 'Our Services',
     itemListElement: serviceItems.map((svc, i) => ({
       '@type': 'ListItem',
       position: i + 1,
@@ -128,7 +152,9 @@ export default async function HomePage({
         {/* ── Above the fold — immediate ── */}
         <HeroSection />
         <ServicesSection />
-        <ProjectsSection projects={showcaseProjects ?? []} />
+        <ProjectsSection
+          projects={showcaseProjects?.length ? showcaseProjects : caseStudyProjects(locale)}
+        />
 
         {/* ── Below the fold — lazy loaded ── */}
         <Suspense fallback={<SectionSkeleton />}>

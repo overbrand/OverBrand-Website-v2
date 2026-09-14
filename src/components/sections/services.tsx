@@ -8,6 +8,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { useTranslations } from 'next-intl'
+import { Link } from '@/i18n/navigation'
 
 const ICON_MAP: Record<string, LucideIcon> = {
   Globe,
@@ -30,18 +31,20 @@ const SERVICE_GRADIENTS: Record<string, string> = {
   content:  'linear-gradient(135deg, #0d2240 0%, #4a7fe0 70%, #6b9fd4 100%)',
 }
 
+// `slug` points at the /services/[slug] detail page for each service.
 const SERVICE_IDS = [
-  { id: 'website',  icon: 'Globe' },
-  { id: 'software', icon: 'Smartphone' },
-  { id: 'hosting',  icon: 'Cloud' },
-  { id: 'ads',      icon: 'Megaphone' },
-  { id: 'seo',      icon: 'Search' },
-  { id: 'branding', icon: 'Palette' },
-  { id: 'content',  icon: 'Clapperboard' },
+  { id: 'website',  icon: 'Globe',        slug: 'creation-sites-web' },
+  { id: 'software', icon: 'Smartphone',   slug: 'logiciels-applications' },
+  { id: 'hosting',  icon: 'Cloud',        slug: 'hebergement-gestion' },
+  { id: 'ads',      icon: 'Megaphone',    slug: 'publicite-en-ligne' },
+  { id: 'seo',      icon: 'Search',       slug: 'visibilite-google' },
+  { id: 'branding', icon: 'Palette',      slug: 'logo-identite-marque' },
+  { id: 'content',  icon: 'Clapperboard', slug: 'creation-contenus' },
 ]
 
 export function ServicesSection() {
   const t = useTranslations('services')
+  const tPage = useTranslations('servicesPage')
   const [activeId, setActiveId] = useState(SERVICE_IDS[0].id)
 
   const activeIndex  = SERVICE_IDS.findIndex(s => s.id === activeId)
@@ -264,18 +267,26 @@ export function ServicesSection() {
                       <p className="text-sm leading-relaxed text-white/78 max-w-sm mb-5">
                         {t(`items.${activeId}.description`)}
                       </p>
-                      <a href="#contact">
-                        <button
-                          className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white px-5 py-3 transition-all hover:bg-white/20"
-                          style={{
-                            background: 'rgba(255,255,255,0.12)',
-                            border: '1px solid rgba(255,255,255,0.22)',
-                            clipPath: 'polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%)',
-                          }}
+                      <div className="flex flex-wrap items-center gap-3">
+                        <a href="#contact">
+                          <button
+                            className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white px-5 py-3 transition-all hover:bg-white/20"
+                            style={{
+                              background: 'rgba(255,255,255,0.12)',
+                              border: '1px solid rgba(255,255,255,0.22)',
+                              clipPath: 'polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%)',
+                            }}
+                          >
+                            {t('cta_button')} <ArrowUpRight size={14} />
+                          </button>
+                        </a>
+                        <Link
+                          href={`/services/${activeService.slug}`}
+                          className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white/80 hover:text-white transition-colors"
                         >
-                          {t('cta_button')} <ArrowUpRight size={14} />
-                        </button>
-                      </a>
+                          {tPage('detail_link')} <ArrowUpRight size={14} />
+                        </Link>
+                      </div>
                     </motion.div>
                   </motion.div>
                 </AnimatePresence>
@@ -328,17 +339,24 @@ export function ServicesSection() {
                 </button>
                 <div
                   style={{
-                    maxHeight: isOpen ? '100px' : '0px',
+                    maxHeight: isOpen ? '180px' : '0px',
                     overflow: 'hidden',
                     transition: 'max-height 0.4s cubic-bezier(0.16,1,0.3,1)',
                   }}
                 >
                   <p
-                    className="text-sm leading-relaxed pl-16 pr-4 pb-4"
+                    className="text-sm leading-relaxed pl-16 pr-4 pb-3"
                     style={{ color: 'var(--text-muted)' }}
                   >
                     {t(`items.${service.id}.description`)}
                   </p>
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="ml-16 mb-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest"
+                    style={{ color: 'var(--primary)' }}
+                  >
+                    {tPage('detail_link')} <ArrowUpRight size={12} />
+                  </Link>
                 </div>
               </div>
             )
