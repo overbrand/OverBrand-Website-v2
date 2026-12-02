@@ -3,6 +3,7 @@ import { Navbar } from '@/components/layout/navbar'
 import { Footer } from '@/components/layout/footer'
 import { createClient } from '@/lib/supabase/server'
 import { ORG, breadcrumbSchema, pageMetadata } from '@/lib/seo'
+import { careersApplicationsEnabled } from '@/lib/features'
 import {
   CareersBenefits,
   CareersCTA,
@@ -37,6 +38,10 @@ export default async function CareersPage({
     data: { user },
   } = await supabase.auth.getUser()
 
+  // Closed applications drop the roles and the apply CTA; the rest of the page
+  // (what we offer, how we hire, who we look for) still stands on its own.
+  const open = careersApplicationsEnabled()
+
   const breadcrumbs = breadcrumbSchema(locale, [
     { name: ORG.name, path: '' },
     { name: tNav('careers'), path: '/careers' },
@@ -51,12 +56,12 @@ export default async function CareersPage({
 
       <Navbar isLoggedIn={!!user} />
       <main style={{ background: 'var(--bg)', color: 'var(--text)' }}>
-        <CareersHero />
+        <CareersHero open={open} />
         <CareersBenefits />
-        <CareersPositions />
+        <CareersPositions open={open} />
         <CareersProcess />
         <CareersFit />
-        <CareersCTA />
+        {open && <CareersCTA />}
       </main>
       <Footer />
     </>

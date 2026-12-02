@@ -687,6 +687,7 @@
     "meta_title": "Karriere — Bei OverBrand in Douala einsteigen",
     "meta_description": "OverBrand sucht Designer, Entwickler und Strategen in Douala, Yaoundé und remote. Offene Stellen und wie das Team arbeitet.",
     "eyebrow": "Karriere — 2026 · 5 offene Stellen",
+    "closed_eyebrow": "Karriere — derzeit keine Einstellungen",
     "title_1": "Bauen Sie",
     "title_2": "die besten Projekte",
     "title_3": "des",
@@ -720,34 +721,31 @@
       {
         "role": "Senior React/Next.js Developer",
         "location": "Douala / Remote Afrika",
-        "type": "Festanstellung",
-        "salary": "35 – 55K EUR"
+        "type": "Festanstellung"
       },
       {
         "role": "Brand Designer",
         "location": "Douala",
-        "type": "Festanstellung",
-        "salary": "25 – 40K EUR"
+        "type": "Festanstellung"
       },
       {
         "role": "Growth Lead",
         "location": "Remote",
-        "type": "Festanstellung",
-        "salary": "30 – 45K EUR"
+        "type": "Festanstellung"
       },
       {
         "role": "Motion Designer",
         "location": "Douala",
-        "type": "Festanstellung",
-        "salary": "22 – 35K EUR"
+        "type": "Festanstellung"
       },
       {
         "role": "Praktikant Frontend",
         "location": "Douala",
-        "type": "6-monatiges Praktikum",
-        "salary": "Vergütet + Abschlussbonus"
+        "type": "6-monatiges Praktikum"
       }
     ],
+    "closed_title": "Keine offene Stelle",
+    "closed_body": "Wir stellen derzeit nicht ein. Diese Seite bleibt aktuell: Stellen erscheinen hier, sobald sie geöffnet werden.",
     "process_title_1": "Unser",
     "process_title_2": "Bewerbungsprozess",
     "process_lead": "Eine Antwort innerhalb von höchstens fünf Tagen, wie sie auch ausfällt.",

@@ -11,6 +11,7 @@ import {
 import { createClient } from '@/lib/supabase/server'
 import { ORG, SITE_URL, breadcrumbSchema, pageMetadata } from '@/lib/seo'
 import { TeamGrid, TeamHero, TeamHiringCTA, TeamStats } from './team-client'
+import { careersApplicationsEnabled } from '@/lib/features'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
@@ -232,7 +233,7 @@ export default async function TeamPage({
           </section>
         )}
 
-        <TeamHiringCTA />
+        {careersApplicationsEnabled() && <TeamHiringCTA />}
       </main>
       <Footer />
     </>

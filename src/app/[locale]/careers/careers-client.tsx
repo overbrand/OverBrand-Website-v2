@@ -1,12 +1,12 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, Briefcase, Check, MapPin, Wallet, X } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Briefcase, Check, MapPin, X } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
 import { Link } from '@/i18n/navigation'
 
-type Position = { role: string; location: string; type: string; salary: string }
+type Position = { role: string; location: string; type: string }
 type Card = { n: string; title: string; desc: string }
 
 const EASE = [0.16, 1, 0.3, 1] as const
@@ -23,7 +23,7 @@ function Eyebrow({ children, center = false }: { children: ReactNode; center?: b
 
 // ── Hero ──────────────────────────────────────────────────────────────────────
 
-export function CareersHero() {
+export function CareersHero({ open }: { open: boolean }) {
   const t = useTranslations('careersPage')
 
   return (
@@ -49,7 +49,7 @@ export function CareersHero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: EASE }}
         >
-          <Eyebrow>{t('eyebrow')}</Eyebrow>
+          <Eyebrow>{t(open ? 'eyebrow' : 'closed_eyebrow')}</Eyebrow>
           <h1
             className="font-display leading-[0.9] mb-8"
             style={{
@@ -126,7 +126,7 @@ export function CareersBenefits() {
 
 // ── Open positions ────────────────────────────────────────────────────────────
 
-export function CareersPositions() {
+export function CareersPositions({ open }: { open: boolean }) {
   const t = useTranslations('careersPage')
   const positions = t.raw('positions') as Position[]
 
@@ -144,6 +144,25 @@ export function CareersPositions() {
           {t('positions_title_1')} <span style={{ color: 'var(--primary)' }}>{t('positions_title_2')}</span>
         </motion.h2>
 
+        {!open ? (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, ease: EASE }}
+            className="card card-glass p-8 md:p-12 max-w-2xl"
+          >
+            <h3
+              className="font-display leading-none mb-4"
+              style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem, 4vw, 3rem)', color: 'var(--text)' }}
+            >
+              {t('closed_title')}
+            </h3>
+            <p className="text-base leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+              {t('closed_body')}
+            </p>
+          </motion.div>
+        ) : (
         <div style={{ borderTop: '1px solid var(--border)' }}>
           {positions.map((p, i) => (
             <motion.div
@@ -175,39 +194,33 @@ export function CareersPositions() {
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <h3
-                  className="relative col-span-10 md:col-span-3 font-display leading-tight"
+                  className="relative col-span-10 md:col-span-4 font-display leading-tight"
                   style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.5rem, 2.5vw, 2rem)', color: 'var(--text)' }}
                 >
                   {p.role}
                 </h3>
                 <span
-                  className="relative col-span-12 sm:col-span-6 md:col-span-3 flex items-center gap-2 text-xs font-bold uppercase tracking-widest"
+                  className="relative col-span-12 sm:col-span-6 md:col-span-4 flex items-center gap-2 text-xs font-bold uppercase tracking-widest"
                   style={{ color: 'var(--text-muted)' }}
                 >
                   <MapPin size={14} style={{ color: 'var(--primary)', flexShrink: 0 }} />
                   {p.location}
                 </span>
                 <span
-                  className="relative col-span-6 sm:col-span-3 md:col-span-2 flex items-center gap-2 text-xs font-bold uppercase tracking-widest"
+                  className="relative col-span-10 sm:col-span-5 md:col-span-3 flex items-center gap-2 text-xs font-bold uppercase tracking-widest"
                   style={{ color: 'var(--text-muted)' }}
                 >
                   <Briefcase size={14} style={{ color: 'var(--primary)', flexShrink: 0 }} />
                   {p.type}
                 </span>
-                <span
-                  className="relative col-span-5 sm:col-span-2 flex items-center gap-2 text-sm font-semibold"
-                  style={{ color: 'var(--text)' }}
-                >
-                  <Wallet size={14} style={{ color: 'var(--primary)', flexShrink: 0 }} />
-                  {p.salary}
-                </span>
-                <span className="relative col-span-1 flex justify-end" style={{ color: 'var(--primary)' }}>
+                <span className="relative col-span-2 sm:col-span-1 flex justify-end" style={{ color: 'var(--primary)' }}>
                   <ArrowUpRight size={20} className="transition-transform duration-300 group-hover:rotate-45" />
                 </span>
               </Link>
             </motion.div>
           ))}
         </div>
+        )}
       </div>
     </section>
   )
