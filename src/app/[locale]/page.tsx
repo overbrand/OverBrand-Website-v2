@@ -25,7 +25,7 @@ const FAQSection         = dynamic(() => import('@/components/sections/faq').the
 const ContactSection     = dynamic(() => import('@/components/sections/contact').then(m => ({ default: m.ContactSection })))
 const CTASection         = dynamic(() => import('@/components/sections/cta').then(m => ({ default: m.CTASection })))
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://overbrand.net'
+const SITE_URL = process.env.SITE_URL || 'https://overbrand.net'
 
 const CASE_GRADIENTS = [
   { gradient: 'linear-gradient(135deg, #0d2240 0%, #2855a0 50%, #3a6fd8 100%)', accent: '#3a6fd8' },

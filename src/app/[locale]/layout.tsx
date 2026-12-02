@@ -15,7 +15,7 @@ import { LenisProvider } from '@/components/layout/lenis-provider'
 import { siteSchema } from '@/lib/schema'
 import { ORG } from '@/lib/seo'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://overbrand.net'
+const SITE_URL = process.env.SITE_URL || 'https://overbrand.net'
 
 export async function generateMetadata({
   params,

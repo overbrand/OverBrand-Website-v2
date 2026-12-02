@@ -75,8 +75,8 @@ export async function generateStaticParams() {
     // Direct Supabase client — no cookies/request context needed at build time
     const { createClient: createSupabase } = await import('@supabase/supabase-js')
     const sb = createSupabase(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+      process.env.SUPABASE_URL!,
+      process.env.SUPABASE_ANON_KEY!,
     )
     const { data } = await sb
       .from('showcase_projects')

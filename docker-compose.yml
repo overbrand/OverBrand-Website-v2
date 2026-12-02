@@ -1,13 +1,15 @@
 services:
   web:
     container_name: overbrand-website
+    # Built and published by .github/workflows/docker-publish.yml. Set IMAGE to
+    # pin another tag (a commit sha, say) instead of following the branch.
+    image: ${IMAGE:-ghcr.io/overbrand/overbrand-website-v2:main}
+    # Kept for local work: `docker compose up --build` rebuilds from source.
     build:
       context: .
       dockerfile: Dockerfile
-      args:
-        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL}
-        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY}
-        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL}
+    # Every value below is read at runtime, so editing .env and restarting is
+    # enough — no rebuild.
     env_file:
       - .env
     environment:
