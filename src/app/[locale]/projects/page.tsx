@@ -36,10 +36,8 @@ const FR_CASES = new Map(getCaseStudies('fr').map((c) => [c.slug, c]))
 function curatedFilters(slug: string): FilterKey[] {
   const fr = FR_CASES.get(slug)
   if (!fr) return ['all']
-  const tokens = [
-    ...fr.category.split('·').map((s) => s.trim().toLowerCase()),
-    ...fr.services.map((s) => s.toLowerCase()),
-  ]
+  const categories = fr.category.split('·').map((s) => s.trim().toLowerCase())
+  const tokens = [...categories, ...fr.services.map((s) => s.toLowerCase())]
   const has = (needle: string) => tokens.some((tok) => tok.includes(needle))
   const keys: FilterKey[] = ['all']
   if (has('marketplace')) keys.push('marketplace')
@@ -47,7 +45,11 @@ function curatedFilters(slug: string): FilterKey[] {
   if (has('edtech') || has('éducation')) keys.push('edtech')
   if (tokens.includes('association')) keys.push('association')
   if (tokens.includes('ong')) keys.push('ngo')
-  if (has('mobile')) keys.push('mobile')
+  // Matched on the category, not on any token: a service like "Paiements Mobile
+  // Money" would otherwise file a web-only project under the mobile filter.
+  if (categories.includes('mobile') || fr.services.some((s) => /\bapp(lication)? mobile\b/i.test(s))) {
+    keys.push('mobile')
+  }
   if (has('refonte')) keys.push('rebuild')
   return keys
 }
