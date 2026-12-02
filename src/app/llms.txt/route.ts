@@ -11,7 +11,9 @@ import { getCaseStudies } from '@/lib/projects-data'
 // Written in English — the lingua franca crawlers expect — and links the /en/
 // tree; the site itself is also available in French (/fr/) and German (/de/).
 
-export const dynamic = 'force-static'
+// Generated per request rather than force-static: SITE_URL is read from the
+// container's environment, so prerendering would freeze the build-time value.
+export const dynamic = 'force-dynamic'
 
 export async function GET() {
   const offices = ORG.offices

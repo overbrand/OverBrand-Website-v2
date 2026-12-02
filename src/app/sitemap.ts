@@ -4,6 +4,10 @@ import { SITE_URL, LOCALES } from '@/lib/seo'
 import { SERVICE_SLUGS } from '@/lib/services-data'
 import { CASE_SLUGS } from '@/lib/projects-data'
 
+// Generated per request: SITE_URL is read from the container's environment,
+// so prerendering this at build time would freeze the build-time value.
+export const dynamic = 'force-dynamic'
+
 type ProjectRow = { id: string; updated_at?: string }
 
 type Route = {
@@ -72,8 +76,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Supabase-managed showcase projects, when reachable at build time.
   try {
     const supabase = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+      process.env.SUPABASE_URL!,
+      process.env.SUPABASE_ANON_KEY!,
     )
     const { data } = await supabase
       .from('showcase_projects')

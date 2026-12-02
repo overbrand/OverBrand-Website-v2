@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { routing } from '@/i18n/routing'
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://overbrand.net'
+export const SITE_URL = process.env.SITE_URL || 'https://overbrand.net'
 
 // Derived from the routing config, never hardcoded: hreflang clusters and the
 // sitemap must cover every locale the site actually serves, or adding one

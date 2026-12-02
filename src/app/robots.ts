@@ -4,6 +4,10 @@ import { SITE_URL } from '@/lib/seo'
 // Private surfaces — never index these, whatever the crawler.
 const PRIVATE = ['/api/', '/admin/', '/dashboard/', '/auth/']
 
+// Generated per request: SITE_URL is read from the container's environment,
+// so prerendering this at build time would freeze the build-time value.
+export const dynamic = 'force-dynamic'
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
