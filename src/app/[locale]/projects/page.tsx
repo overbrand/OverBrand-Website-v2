@@ -1,11 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
-import { gqlClient } from '@/lib/graphql/client'
-import {
-  GET_SHOWCASE_PROJECTS,
-  type GetShowcaseProjectsRes,
-  type ShowcaseProject,
-  unwrapEdges,
-} from '@/lib/graphql/queries'
+import { visibleProjects } from '@/lib/content'
 import { Navbar } from '@/components/layout/navbar'
 import { Footer } from '@/components/layout/footer'
 import { CASE_SLUGS, PRODUCT_CASE_SLUGS, getCaseStudies, type CaseStudy } from '@/lib/projects-data'
@@ -68,29 +62,6 @@ function liveFilters(category: string | null, labels: string[]): FilterKey[] {
   return keys
 }
 
-async function getAllProjects(): Promise<ShowcaseProject[]> {
-  try {
-    const data = await gqlClient.request<GetShowcaseProjectsRes>(GET_SHOWCASE_PROJECTS)
-    const rows = unwrapEdges(data.showcase_projectsCollection?.edges)
-    if (rows.length) return rows
-  } catch {
-    /* ignore */
-  }
-
-  try {
-    const supabase = await createClient()
-    const { data } = await supabase
-      .from('showcase_projects')
-      .select('*')
-      .eq('visible', true)
-      .order('display_order', { ascending: true })
-    if (data?.length) return data as ShowcaseProject[]
-  } catch {
-    /* ignore */
-  }
-
-  return []
-}
 
 export default async function ProjectsHubPage({
   params,
@@ -101,14 +72,14 @@ export default async function ProjectsHubPage({
   const t = await getTranslations({ locale, namespace: 'projectsHub' })
   const cases: CaseStudy[] = getCaseStudies(locale)
   const labels = t.raw('filters') as string[]
-  const live = await getAllProjects()
+  const live = visibleProjects
   const supabase = await createClient()
   const {
     data: { user },
   } = await supabase.auth.getUser()
 
   // The curated case studies always lead the hub — client projects first, then
-  // OverBrand's own solutions. Supabase-managed showcase projects come after.
+  // OverBrand's own solutions. The frozen showcase projects come after.
   const curatedItems: HubItem[] = cases.map((c) => ({
     id: c.slug,
     title: c.title,

@@ -8,12 +8,7 @@ import { ServicesSection } from '@/components/sections/services'
 import { ProjectsSection } from '@/components/sections/projects'
 import { createClient } from '@/lib/supabase/server'
 import { getTranslations } from 'next-intl/server'
-import { gqlClient } from '@/lib/graphql/client'
-import {
-  GET_SHOWCASE_PROJECTS,
-  type GetShowcaseProjectsRes,
-  unwrapEdges,
-} from '@/lib/graphql/queries'
+import { visibleProjects } from '@/lib/content'
 import { getClientCases } from '@/lib/projects-data'
 
 // Below-the-fold — lazy loaded (reduces initial JS bundle)
@@ -44,7 +39,6 @@ function caseStudyProjects(locale: string) {
     category: c.category,
     description: c.services.join(' · '),
     ...CASE_GRADIENTS[i % CASE_GRADIENTS.length],
-    size: i === 0 ? 'large' : 'medium',
     image_url: c.cover,
     image_position: null,
   }))
@@ -70,29 +64,9 @@ export default async function HomePage({
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
-  // ── Fetch showcase projects via GraphQL (fallback → REST) ───────────────
-  let showcaseProjects = null
-
-  try {
-    const data = await gqlClient.request<GetShowcaseProjectsRes>(GET_SHOWCASE_PROJECTS)
-    showcaseProjects = unwrapEdges(data.showcase_projectsCollection?.edges)
-  } catch {
-    // fallback to REST
-  }
-
-  if (!showcaseProjects) {
-    try {
-      const { data } = await supabase
-        .from('showcase_projects')
-        .select('*')
-        .eq('visible', true)
-        .order('display_order', { ascending: true })
-        .limit(5)
-      showcaseProjects = data
-    } catch {
-      showcaseProjects = []
-    }
-  }
+  // Showcase projects are frozen in the repository (src/lib/showcase-data.ts),
+  // so the home page renders the same thing whatever the database is doing.
+  const showcaseProjects = visibleProjects.slice(0, 5)
 
   // ── FAQPage structured data ─────────────────────────────────────────────
   const tFaq = await getTranslations({ locale, namespace: 'faq' })
@@ -153,7 +127,7 @@ export default async function HomePage({
         <HeroSection />
         <ServicesSection />
         <ProjectsSection
-          projects={showcaseProjects?.length ? showcaseProjects : caseStudyProjects(locale)}
+          projects={showcaseProjects.length ? showcaseProjects : caseStudyProjects(locale)}
         />
 
         {/* ── Below the fold — lazy loaded ── */}
