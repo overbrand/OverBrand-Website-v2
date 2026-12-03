@@ -14,7 +14,6 @@ type ShowcaseProject = {
   description: string | null
   gradient: string
   accent: string
-  size: string
   image_url: string | null
   image_position: string | null
   video_url?: string | null

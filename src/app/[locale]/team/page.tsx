@@ -1,16 +1,12 @@
 import { getTranslations } from 'next-intl/server'
 import { Navbar } from '@/components/layout/navbar'
 import { Footer } from '@/components/layout/footer'
-import { gqlClient } from '@/lib/graphql/client'
-import {
-  GET_TEAM_MEMBERS,
-  type GetTeamMembersRes,
-  type TeamMember,
-  unwrapEdges,
-} from '@/lib/graphql/queries'
+import type { TeamMember } from '@/lib/graphql/queries'
+import { teamMembers } from '@/lib/content'
 import { createClient } from '@/lib/supabase/server'
 import { ORG, SITE_URL, breadcrumbSchema, pageMetadata } from '@/lib/seo'
 import { TeamGrid, TeamHero, TeamHiringCTA, TeamStats } from './team-client'
+import { careersApplicationsEnabled } from '@/lib/features'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
@@ -23,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   })
 }
 
-// Fallback list used when Supabase team_members is empty.
+// Fallback list used while the frozen team export is empty.
 //
 // These are the real co-founders. Two things are deliberately left empty:
 //
@@ -46,7 +42,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 // split founders from the rest and is localised at render time (see below).
 type FallbackMember = Omit<TeamMember, 'role' | 'bio'>
 
-// Canonical tag value, as stored in Supabase `team_members.tag`.
+// Canonical tag value, as stored in the `tag` field of a team member.
 const FOUNDER_TAG = 'Co-fondateur'
 
 const FALLBACK: FallbackMember[] = [
@@ -117,29 +113,10 @@ function localizedFallback(copy: FallbackCopy): TeamMember[] {
   }))
 }
 
-async function getTeam(fallback: TeamMember[]): Promise<TeamMember[]> {
-  // Prefer GraphQL → Supabase REST fallback → hardcoded fallback.
-  try {
-    const data = await gqlClient.request<GetTeamMembersRes>(GET_TEAM_MEMBERS)
-    const members = unwrapEdges(data.team_membersCollection?.edges)
-    if (members.length) return members
-  } catch {
-    /* fallthrough */
-  }
-
-  try {
-    const supabase = await createClient()
-    const { data } = await supabase
-      .from('team_members')
-      .select('*')
-      .eq('visible', true)
-      .order('display_order', { ascending: true })
-    if (data?.length) return data as TeamMember[]
-  } catch {
-    /* fallthrough */
-  }
-
-  return fallback
+// Members are frozen in the repository (src/lib/team-data.ts); the hardcoded
+// list below still stands in while that export is empty.
+function getTeam(fallback: TeamMember[]): TeamMember[] {
+  return teamMembers.length ? teamMembers : fallback
 }
 
 export default async function TeamPage({
@@ -232,7 +209,7 @@ export default async function TeamPage({
           </section>
         )}
 
-        <TeamHiringCTA />
+        {careersApplicationsEnabled() && <TeamHiringCTA />}
       </main>
       <Footer />
     </>

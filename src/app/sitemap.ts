@@ -1,14 +1,12 @@
 import type { MetadataRoute } from 'next'
-import { createClient } from '@supabase/supabase-js'
 import { SITE_URL, LOCALES } from '@/lib/seo'
 import { SERVICE_SLUGS } from '@/lib/services-data'
 import { CASE_SLUGS } from '@/lib/projects-data'
+import { visibleProjects } from '@/lib/content'
 
 // Generated per request: SITE_URL is read from the container's environment,
 // so prerendering this at build time would freeze the build-time value.
 export const dynamic = 'force-dynamic'
-
-type ProjectRow = { id: string; updated_at?: string }
 
 type Route = {
   path: string
@@ -73,29 +71,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   ]
 
-  // Supabase-managed showcase projects, when reachable at build time.
-  try {
-    const supabase = createClient(
-      process.env.SUPABASE_URL!,
-      process.env.SUPABASE_ANON_KEY!,
-    )
-    const { data } = await supabase
-      .from('showcase_projects')
-      .select('id, updated_at')
-      .eq('visible', true)
-
-    const curated = new Set(CASE_SLUGS)
-    for (const p of (data ?? []) as ProjectRow[]) {
-      if (curated.has(p.id)) continue
-      routes.push({
-        path: `/projects/${p.id}`,
-        priority: 0.7,
-        freq: 'monthly',
-        lastModified: p.updated_at ? new Date(p.updated_at) : undefined,
-      })
-    }
-  } catch {
-    // Sitemap stays valid without the dynamic entries.
+  // Frozen showcase projects (src/lib/showcase-data.ts).
+  const curated = new Set(CASE_SLUGS)
+  for (const p of visibleProjects) {
+    if (curated.has(p.id)) continue
+    routes.push({ path: `/projects/${p.id}`, priority: 0.7, freq: 'monthly' })
   }
 
   return localized(routes)

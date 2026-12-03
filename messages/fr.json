@@ -671,7 +671,7 @@
       },
       "yvan-kana": {
         "role": "Directeur Technique",
-        "bio": "Ingénieur logiciel passionné par la création de solutions innovantes."
+        "bio": "Directeur technique d'OverBrand, développeur senior full-stack et DevOps."
       },
       "franck-djoya": {
         "role": "Directrice Marketing",
@@ -687,6 +687,7 @@
     "meta_title": "Carrières — Rejoindre OverBrand à Douala",
     "meta_description": "OverBrand recrute designers, développeurs et stratèges à Douala, Yaoundé et en remote. Découvrez les postes ouverts et notre culture d'équipe.",
     "eyebrow": "Carrières — 2026 · 5 postes ouverts",
+    "closed_eyebrow": "Carrières — aucun recrutement en cours",
     "title_1": "Construisez",
     "title_2": "les meilleurs projets",
     "title_3": "du",
@@ -720,34 +721,31 @@
       {
         "role": "Senior React/Next.js Developer",
         "location": "Douala / Remote Afrique",
-        "type": "CDI",
-        "salary": "35 – 55K EUR"
+        "type": "CDI"
       },
       {
         "role": "Brand Designer",
         "location": "Douala",
-        "type": "CDI",
-        "salary": "25 – 40K EUR"
+        "type": "CDI"
       },
       {
         "role": "Growth Lead",
         "location": "Remote",
-        "type": "CDI",
-        "salary": "30 – 45K EUR"
+        "type": "CDI"
       },
       {
         "role": "Motion Designer",
         "location": "Douala",
-        "type": "CDI",
-        "salary": "22 – 35K EUR"
+        "type": "CDI"
       },
       {
         "role": "Stagiaire Front-end",
         "location": "Douala",
-        "type": "Stage 6 mois",
-        "salary": "Gratifié + bonus fin"
+        "type": "Stage 6 mois"
       }
     ],
+    "closed_title": "Pas de poste ouvert",
+    "closed_body": "Nous ne recrutons pas en ce moment. Cette page reste à jour : les postes y seront publiés dès leur ouverture.",
     "process_title_1": "Processus de",
     "process_title_2": "recrutement",
     "process_lead": "Retour sous 5 jours maximum, quelle que soit la décision.",

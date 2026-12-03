@@ -12,13 +12,8 @@ import { ProjectGallery } from './project-gallery'
 import { CaseStudyView } from './case-study'
 import { CASE_SLUGS, getCaseStudy, getNextCaseStudy } from '@/lib/projects-data'
 import { breadcrumbSchema, pageMetadata, SITE_URL } from '@/lib/seo'
-import { gqlClient } from '@/lib/graphql/client'
-import {
-  GET_PROJECT_BY_ID,
-  type GetProjectByIdRes,
-  type ShowcaseProject,
-  unwrapEdges,
-} from '@/lib/graphql/queries'
+import type { ShowcaseProject } from '@/lib/graphql/queries'
+import { findProject, visibleProjects } from '@/lib/content'
 
 // ── Video URL parser ──────────────────────────────────────────────────────────
 
@@ -34,64 +29,22 @@ function getVideoEmbed(url: string): { type: 'youtube' | 'vimeo' | 'direct'; emb
   return null
 }
 
-// ── Data fetcher (GraphQL → REST fallback) ────────────────────────────────────
+// ── Data lookup ───────────────────────────────────────────────────────────────
 
-async function fetchProject(id: string): Promise<ShowcaseProject | null> {
-  // 1. Try GraphQL
-  try {
-    const data = await gqlClient.request<GetProjectByIdRes>(GET_PROJECT_BY_ID, { id })
-    const result = unwrapEdges(data.showcase_projectsCollection?.edges)[0] ?? null
-    if (result) return result
-  } catch {
-    // fall through to REST
-  }
-
-  // 2. Fallback: REST
-  try {
-    const supabase = await createClient()
-    const { data } = await supabase
-      .from('showcase_projects')
-      .select('*')
-      .eq('id', id)
-      .eq('visible', true)
-      .single<ShowcaseProject>()
-    return data ?? null
-  } catch {
-    return null
-  }
+// Showcase projects are frozen in the repository, so this is a lookup rather
+// than a request: see src/lib/showcase-data.ts.
+function fetchProject(id: string): ShowcaseProject | null {
+  return findProject(id) ?? null
 }
 
 // ── generateStaticParams ──────────────────────────────────────────────────────
 
-export async function generateStaticParams() {
+export function generateStaticParams() {
   const locales = routing.locales
-  // The curated case studies are always pre-rendered; Supabase-managed
-  // showcase projects are appended when the build can reach them.
-  const staticParams = CASE_SLUGS.flatMap((slug) =>
-    locales.map((locale) => ({ locale, id: slug })),
-  )
-
-  try {
-    // Direct Supabase client — no cookies/request context needed at build time
-    const { createClient: createSupabase } = await import('@supabase/supabase-js')
-    const sb = createSupabase(
-      process.env.SUPABASE_URL!,
-      process.env.SUPABASE_ANON_KEY!,
-    )
-    const { data } = await sb
-      .from('showcase_projects')
-      .select('id')
-      .eq('visible', true)
-
-    return [
-      ...staticParams,
-      ...(data ?? [])
-        .filter((p) => !CASE_SLUGS.includes(p.id))
-        .flatMap((p) => locales.map((locale) => ({ locale, id: p.id }))),
-    ]
-  } catch {
-    return staticParams
-  }
+  // Curated case studies plus the frozen showcase projects; a showcase row that
+  // reuses a case-study slug is skipped, the case study wins.
+  const ids = [...CASE_SLUGS, ...visibleProjects.map((p) => p.id).filter((id) => !CASE_SLUGS.includes(id))]
+  return ids.flatMap((id) => locales.map((locale) => ({ locale, id })))
 }
 
 // ── generateMetadata ──────────────────────────────────────────────────────────
@@ -120,7 +73,7 @@ export async function generateMetadata({
     })
   }
 
-  const project = await fetchProject(id)
+  const project = fetchProject(id)
 
   if (!project) {
     return {
@@ -220,7 +173,7 @@ export default async function ProjetDetailPage({
     )
   }
 
-  const project = await fetchProject(id)
+  const project = fetchProject(id)
   if (!project) notFound()
 
   const allImages = [

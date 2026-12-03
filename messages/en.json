@@ -671,7 +671,7 @@
       },
       "yvan-kana": {
         "role": "Chief Technology Officer",
-        "bio": "Software engineer passionate about building innovative solutions."
+        "bio": "Chief Technology Officer at OverBrand, senior full-stack developer and DevOps engineer."
       },
       "franck-djoya": {
         "role": "Marketing Director",
@@ -687,6 +687,7 @@
     "meta_title": "Careers — Join OverBrand in Douala",
     "meta_description": "OverBrand is hiring designers, developers and strategists in Douala, Yaoundé and remote. See the open roles and how the team works.",
     "eyebrow": "Careers — 2026 · 5 roles open",
+    "closed_eyebrow": "Careers — no hiring under way",
     "title_1": "Build",
     "title_2": "the best projects",
     "title_3": "on the",
@@ -720,34 +721,31 @@
       {
         "role": "Senior React/Next.js Developer",
         "location": "Douala / Remote Africa",
-        "type": "Permanent",
-        "salary": "35 – 55K EUR"
+        "type": "Permanent"
       },
       {
         "role": "Brand Designer",
         "location": "Douala",
-        "type": "Permanent",
-        "salary": "25 – 40K EUR"
+        "type": "Permanent"
       },
       {
         "role": "Growth Lead",
         "location": "Remote",
-        "type": "Permanent",
-        "salary": "30 – 45K EUR"
+        "type": "Permanent"
       },
       {
         "role": "Motion Designer",
         "location": "Douala",
-        "type": "Permanent",
-        "salary": "22 – 35K EUR"
+        "type": "Permanent"
       },
       {
         "role": "Front-end Intern",
         "location": "Douala",
-        "type": "6-month internship",
-        "salary": "Paid + completion bonus"
+        "type": "6-month internship"
       }
     ],
+    "closed_title": "No open role",
+    "closed_body": "We are not hiring at the moment. This page stays current: roles appear here as soon as they open.",
     "process_title_1": "Our hiring",
     "process_title_2": "process",
     "process_lead": "An answer within five days at most, whatever the decision.",
